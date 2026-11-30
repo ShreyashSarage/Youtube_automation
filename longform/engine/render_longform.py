@@ -92,7 +92,9 @@ def prompt_text(d): return f"dev@ubuntu:{S.PROMPT_DIR[d]}$ "
 
 # Channel intro + quiet lead-in (owner, Nov 30): a short branded intro, then the first shot holds for LEAD_IN
 # seconds before the narration starts.
-INTRO_DUR = 3.5 if getattr(S, "CHANNEL_INTRO", True) else 0.0
+INTRO_LINE = getattr(S, "INTRO_LINE", "Hey there, welcome to Learn Tech by Building, where we learn tech by actually building it!")
+INTRO_VO = voice_for(INTRO_LINE, "channel_intro") if getattr(S, "CHANNEL_INTRO", True) and INTRO_LINE else None
+INTRO_DUR = (max(3.5, 0.9 + len(INTRO_VO[0]) / INTRO_VO[1] + 0.7) if INTRO_VO else 3.5) if getattr(S, "CHANNEL_INTRO", True) else 0.0
 LEAD_IN = getattr(S, "LEAD_IN", 2.0)
 def schedule():
     t = INTRO_DUR; last_dir = {1: "home", 2: "proj"}
@@ -910,11 +912,13 @@ def build_audio():
     # no background music in the clean style (owner, Nov 30: the music bed under the voice sounded like an echo)
     use_music = getattr(S, "MUSIC", not CLEAN)
     if INTRO_DUR:  # soft two-note chime + low swell under the channel intro
-        for (tn, f0, g) in ((0.35, 659.25, 0.10), (0.75, 987.77, 0.08), (0.75, 1318.5, 0.03)):
+        for (tn, f0, g) in ((0.10, 659.25, 0.07), (0.40, 987.77, 0.06), (0.40, 1318.5, 0.02)):
             L = int(2.4 * SR); tl = np.arange(L) / SR; i0 = int(tn * SR)
             fx[i0:i0 + L] += (np.sin(2 * np.pi * f0 * tl) * np.minimum(1, tl / 0.01) * np.exp(-tl * 2.2) * g)[: max(0, N - i0)].astype(np.float32)
         L = int(INTRO_DUR * SR); tl = np.arange(L) / SR
         fx[:L] += (np.sin(2 * np.pi * 110 * tl) * np.sin(np.pi * tl / INTRO_DUR) * 0.04).astype(np.float32)
+    if INTRO_VO:  # spoken channel intro line over the intro card
+        a = rs(*INTRO_VO); i0 = int(0.9 * SR); voice[i0:i0 + len(a)] += a[: N - i0]
     voice = voice - 0.35 * lp(voice, 170).astype(np.float32)  # about -4 dB below 170 Hz: less boomy, less "bold"
     mix = voice * 1.0 + fx * 0.8 + (music * duck * fade if use_music else 0)
     sf.write(os.path.join(BUILD, "mix.wav"), np.stack([mix, mix], 1)[: int(TOTAL * SR)].astype(np.float32), SR)
