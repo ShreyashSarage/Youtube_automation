@@ -52,6 +52,14 @@
    "url": "https://www.youtube.com/watch?v=VE5-ck4kwL8",
    "title": "Rewrite the Linux wc Command in Rust (with Unit Tests) | Rust Projects #3",
    "publishAt": "2026-11-28T18:00:00+05:30"
+  },
+  {
+   "slug": "gpui-explainer",
+   "date": "2026-12-01",
+   "url": "https://www.youtube.com/watch?v=AVJG3LHFegY",
+   "title": "GPUI Explained: The Rust GUI Framework Behind Zed (GPU-Rendered)",
+   "publishAt": "2026-12-01T18:00:00+05:30",
+   "special": true
   }
  ]
 }
