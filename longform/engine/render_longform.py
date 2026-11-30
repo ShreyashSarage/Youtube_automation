@@ -31,7 +31,8 @@ def eout(t): t = clamp(t); return 1 - (1 - t) ** 3
 
 # ------------------------------------------------------------------ audio: narration
 # Voice (owner, Nov 30): calmer and less bold, with real pauses, and acronyms spelled letter by letter (G P U I).
-VOICE = getattr(S, "VOICE", "am_michael:0.6,am_puck:0.4"); VSPEED = getattr(S, "VOICE_SPEED", 1.0)
+VOICE = getattr(S, "VOICE", "am_fenrir"); VSPEED = getattr(S, "VOICE_SPEED", 1.15)  # owner picked Fenrir, Nov 30 (energetic)
+P_SENT, P_BEAT = getattr(S, "PAUSE_SENT", 0.18), getattr(S, "PAUSE_BEAT", 0.35)
 KEEP_WORDS = {"TOML", "JSON", "YAML", "NASA", "RAM", "ROM", "OK", "I", "A", "WASM", "SIMD", "LLVM"}
 def speakable(text):
     """Text as the TTS should read it (captions keep the original): script PRONOUNCE map, then ALL-CAPS acronyms
@@ -50,7 +51,7 @@ def _style(K):
     if len(parts) == 1 and len(parts[0]) == 1: return parts[0][0]
     return sum(K.get_voice_style(n) * float(w) for n, w in parts)
 def voice_for(text, key):
-    sig = f"{speakable(text)}|{VOICE}|{VSPEED}|v2"
+    sig = f"{speakable(text)}|{VOICE}|{VSPEED}|{P_SENT}|{P_BEAT}|v3"
     path = os.path.join(BUILD, f"vo_{key}_{hashlib.md5(sig.encode()).hexdigest()[:8]}.wav")
     import soundfile as sf
     if not os.path.exists(path):
@@ -59,12 +60,12 @@ def voice_for(text, key):
         if "_K" not in globals():
             kd = os.path.expanduser("~/.cache/kokoro"); _K = Kokoro(kd + "/kokoro-v1.0.onnx", kd + "/voices-v1.0.bin")
         st = _style(_K); pieces = []; sr = 24000
-        # one clip per sentence, joined with real silence: 0.35 s between sentences, 0.75 s at a "|" beat
+        # one clip per sentence, joined with short real silences: P_SENT between sentences, P_BEAT at a "|" beat
         for para in [p.strip() for p in text.split("|") if p.strip()]:
             for sent in [x for x in re.split(r"(?<=[.!?])\s+", para) if x.strip()]:
                 a, sr = _K.create(speakable(sent), voice=st, speed=VSPEED, lang="en-us")
-                pieces += [a, np.zeros(int(0.35 * sr), np.float32)]
-            pieces.append(np.zeros(int(0.40 * sr), np.float32))
+                pieces += [a, np.zeros(int(P_SENT * sr), np.float32)]
+            pieces.append(np.zeros(int(max(0, P_BEAT - P_SENT) * sr), np.float32))
         a = np.concatenate(pieces[:-2] if len(pieces) > 2 else pieces); sf.write(path, a, sr)
     a, sr = sf.read(path); return a.astype(np.float32), sr
 
@@ -207,7 +208,7 @@ def schedule():
             cur = start + 1.0 + max(b["value"] for b in sh["chart"]["bars"]) + 1.6
         else:
             cur = start + 1.0
-        dur = max(vdur + 1.4, cur - start + 0.8)
+        dur = max(vdur + 1.0, cur - start + 0.8)
         voice2 = None; voff2 = 0.0
         if sh.get("say2"):
             a2, sr2 = voice_for(sh["say2"], sh["id"] + "_2"); voff2 = max(cur - start + 0.3, vdur + 0.8)
