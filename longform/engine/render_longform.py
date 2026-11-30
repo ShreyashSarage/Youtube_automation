@@ -90,8 +90,12 @@ def type_times(text, cps, t0):
 TERM_POS = {"single": {1: (70, 64, 1780, 970)}, "split": {1: (30, 64, 920, 970), 2: (970, 64, 920, 970)}}
 def prompt_text(d): return f"dev@ubuntu:{S.PROMPT_DIR[d]}$ "
 
+# Channel intro + quiet lead-in (owner, Nov 30): a short branded intro, then the first shot holds for LEAD_IN
+# seconds before the narration starts.
+INTRO_DUR = 3.5 if getattr(S, "CHANNEL_INTRO", True) else 0.0
+LEAD_IN = getattr(S, "LEAD_IN", 2.0)
 def schedule():
-    t = 0.0; last_dir = {1: "home", 2: "proj"}
+    t = INTRO_DUR; last_dir = {1: "home", 2: "proj"}
     for si, sh in enumerate(S.SHOTS):
         a, sr = voice_for(sh["say"], sh["id"]); vdur = len(a) / sr
         start = t; cur = t + 0.6
@@ -214,7 +218,8 @@ def schedule():
             a2, sr2 = voice_for(sh["say2"], sh["id"] + "_2"); voff2 = max(cur - start + 0.3, vdur + 0.8)
             voice2 = (a2, sr2); dur = max(dur, voff2 + len(a2) / sr2 + 1.4)
         if scene == "title" and sh.get("outro"): dur += 2.0
-        SHOTS.append(dict(start=start, dur=dur, shot=sh, voice=(a, sr), voice2=voice2, voff2=voff2))
+        vo = 0.5 + (LEAD_IN if si == 0 else 0.0); dur += vo - 0.5
+        SHOTS.append(dict(start=start, dur=dur, shot=sh, voice=(a, sr), voice2=voice2, voff2=voff2, vo=vo))
         t = start + dur
     return t
 
@@ -787,7 +792,9 @@ def compose_base(t):
     return img, focus
 
 def render_frame(i):
-    t = i / FPS; img, _ = compose_base(t); d = ImageDraw.Draw(img)
+    t = i / FPS
+    if t < INTRO_DUR: return draw_intro(t).tobytes()
+    img, _ = compose_base(t); d = ImageDraw.Draw(img)
     si, s = shot_at(t)
     mx, my = MOUSE[i]
     n = bisect.bisect_right(EV["clicks"], t); click = 0.0
@@ -805,10 +812,37 @@ def render_frame(i):
     if si > 0 and SHOTS[si - 1]["shot"]["scene"] != s["shot"]["scene"] and lt < 0.25:
         prev = Image.frombytes("RGB", (W, H), FRAME_CACHE.get(i, b"")) if False else None
         img = Image.blend(Image.new("RGB", (W, H), (0, 0, 0)), img, 0.4 + 0.6 * lt / 0.25)
-    if t < 0.6: img = Image.blend(Image.new("RGB", (W, H)), img, t / 0.6)
+    if t - INTRO_DUR < 0.4: img = Image.blend(Image.new("RGB", (W, H)), img, clamp((t - INTRO_DUR) / 0.4))
     if TOTAL - t < 1.2: img = Image.blend(Image.new("RGB", (W, H)), img, clamp((TOTAL - t) / 1.2))
     return img.tobytes()
 FRAME_CACHE = {}
+
+def _cube(d, cx, cy, r, col):
+    """Isometric cube centered at (cx, cy), edge r: top, left and right faces in three shades of col."""
+    c30, s30 = r * math.cos(math.pi / 6), r * math.sin(math.pi / 6)
+    top = [(cx, cy - r), (cx + c30, cy - s30), (cx, cy), (cx - c30, cy - s30)]
+    left = [(cx - c30, cy - s30), (cx, cy), (cx, cy + r), (cx - c30, cy + s30)]
+    right = [(cx, cy), (cx + c30, cy - s30), (cx + c30, cy + s30), (cx, cy + r)]
+    sh = lambda k: tuple(int(v * k) for v in col)
+    for poly, k in ((left, 0.72), (right, 0.52), (top, 1.0)): d.polygon(poly, fill=sh(k), outline=(235, 240, 248))
+    d.line([top[0], top[1], (cx + c30, cy + s30), (cx, cy + r), (cx - c30, cy + s30), top[3], top[0]], fill=(235, 240, 248), width=3)
+    d.line([top[3], (cx, cy), top[1]], fill=(235, 240, 248), width=2); d.line([(cx, cy), (cx, cy + r)], fill=(235, 240, 248), width=2)
+_INTRO = None
+def draw_intro(t):
+    """Channel intro, same branding as the banner (cube logo, "Learn Tech by Building"); no face/photo."""
+    global _INTRO
+    if _INTRO is None:
+        img = Image.new("RGB", (W, H), CLEAN_BG); d = ImageDraw.Draw(img)
+        cy = 330; r = 74; c30 = r * math.cos(math.pi / 6)
+        for (dx, dy, col) in ((-c30, -r / 2, (150, 95, 235)), (-2 * c30, 0, (60, 190, 240)), (0, 0, (240, 125, 55)), (-c30, r / 2, (60, 190, 240))):
+            _cube(d, W / 2 + c30 + dx, cy + dy, r, col)
+        f = SANSB(92); s_ = "Learn Tech by Building"; d.text((W / 2 - d.textlength(s_, font=f) / 2, 500), s_, font=f, fill=(242, 244, 248))
+        f2 = SANSB(36); s2 = "CODE  ·  CLOUD  ·  CONTAINERS  ·  IoT  ·  AI"; d.text((W / 2 - d.textlength(s2, font=f2) / 2, 640), s2, font=f2, fill=(240, 130, 60))
+        f3 = SANSB(30); s3 = "Tutorials  ·  Shorts  ·  New videos every day"; tw = d.textlength(s3, font=f3)
+        d.rounded_rectangle((W / 2 - tw / 2 - 34, 735, W / 2 + tw / 2 + 34, 799), 32, fill=(240, 130, 60)); d.text((W / 2 - tw / 2, 748), s3, font=f3, fill=(14, 16, 21))
+        _INTRO = img
+    a = clamp(t / 0.5) * clamp((INTRO_DUR - t) / 0.45)
+    return Image.blend(Image.new("RGB", (W, H)), _INTRO, a) if a < 1 else _INTRO.copy()
 
 FOCUS = None; MOUSE = None; CAM = None
 def init_paths():
@@ -839,10 +873,10 @@ def build_audio():
         g = gcd(SR, sr); return resample_poly(a, SR // g, sr // g).astype(np.float32)
     for s in SHOTS:
         a, sr = s["voice"]; a = rs(a, sr)
-        i0 = int((s["start"] + 0.5) * SR); voice[i0:i0 + len(a)] += a[: N - i0]
+        i0 = int((s["start"] + s["vo"]) * SR); voice[i0:i0 + len(a)] += a[: N - i0]
         if s.get("voice2"):
             a2, sr2 = s["voice2"]; a2 = rs(a2, sr2)
-            j0 = int((s["start"] + 0.5 + s["voff2"]) * SR); voice[j0:j0 + len(a2)] += a2[: max(0, N - j0)]
+            j0 = int((s["start"] + s["vo"] + s["voff2"]) * SR); voice[j0:j0 + len(a2)] += a2[: max(0, N - j0)]
     r = np.random.default_rng(5); fx = np.zeros(N, np.float32)
     lp = lambda x, f: sosfilt(butter(2, f, "low", fs=SR, output="sos"), x); hp = lambda x, f: sosfilt(butter(2, f, "high", fs=SR, output="sos"), x)
     clicks = [hp(r.standard_normal(900), 1800) * np.exp(-np.arange(900) / 90) * 0.05 for _ in range(6)]
@@ -875,6 +909,12 @@ def build_audio():
     fade = np.clip(tt / 2, 0, 1) * np.clip((TOTAL - tt) / 3, 0, 1)
     # no background music in the clean style (owner, Nov 30: the music bed under the voice sounded like an echo)
     use_music = getattr(S, "MUSIC", not CLEAN)
+    if INTRO_DUR:  # soft two-note chime + low swell under the channel intro
+        for (tn, f0, g) in ((0.35, 659.25, 0.10), (0.75, 987.77, 0.08), (0.75, 1318.5, 0.03)):
+            L = int(2.4 * SR); tl = np.arange(L) / SR; i0 = int(tn * SR)
+            fx[i0:i0 + L] += (np.sin(2 * np.pi * f0 * tl) * np.minimum(1, tl / 0.01) * np.exp(-tl * 2.2) * g)[: max(0, N - i0)].astype(np.float32)
+        L = int(INTRO_DUR * SR); tl = np.arange(L) / SR
+        fx[:L] += (np.sin(2 * np.pi * 110 * tl) * np.sin(np.pi * tl / INTRO_DUR) * 0.04).astype(np.float32)
     voice = voice - 0.35 * lp(voice, 170).astype(np.float32)  # about -4 dB below 170 Hz: less boomy, less "bold"
     mix = voice * 1.0 + fx * 0.8 + (music * duck * fade if use_music else 0)
     sf.write(os.path.join(BUILD, "mix.wav"), np.stack([mix, mix], 1)[: int(TOTAL * SR)].astype(np.float32), SR)
@@ -884,8 +924,8 @@ def write_srt():
     out = []; n = 1
     segs = []
     for s in SHOTS:
-        segs.append((s["voice"], s["start"] + 0.5, caption_text(s["shot"]["say"])))
-        if s.get("voice2"): segs.append((s["voice2"], s["start"] + 0.5 + s["voff2"], caption_text(s["shot"]["say2"])))
+        segs.append((s["voice"], s["start"] + s["vo"], caption_text(s["shot"]["say"])))
+        if s.get("voice2"): segs.append((s["voice2"], s["start"] + s["vo"] + s["voff2"], caption_text(s["shot"]["say2"])))
     for (a, sr), a0, say in segs:
         dur = len(a) / sr
         sents = re.split(r"(?<=[.!?])\s+", say); chunks = []
