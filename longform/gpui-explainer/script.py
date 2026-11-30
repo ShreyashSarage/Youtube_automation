@@ -34,7 +34,7 @@ DIAGRAMS = {
              {"id": "el", "label": "Elements", "sub": "low level: custom layout + paint", "x": 1200, "y": 160, "w": 460, "h": 170, "color": "purple"}],
    "edges": [{"src": "ent", "dst": "view", "label": "renders", "color": "gray"},
              {"src": "view", "dst": "el", "label": "builds", "color": "gray"}],
-   "notes": [{"text": "Most of your code: Entities + Views", "x": 540, "y": 480, "color": "orange", "size": 32},
+   "notes": [{"text": "Most of your code: Entities + Views", "x": 830, "y": 480, "color": "orange", "size": 32},
              {"text": "Elements: when you need something div() can't do (Zed's editor text is one)", "x": 830, "y": 570, "color": "gray", "size": 26},
              {"text": "Plus: Actions for keyboard shortcuts · an async executor · #[gpui::test]", "x": 830, "y": 680, "color": "gray", "size": 26}]},
  "pipeline": {"title": "From state to pixels",

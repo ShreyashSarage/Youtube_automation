@@ -577,7 +577,11 @@ def draw_diagram(img, which, lt, dur):
     text_c(d, x + w / 2, by + 30, spec.get("title", ""), SANSB(40), ink)
     items = [("node", n) for n in spec.get("nodes", [])] + [("edge", e) for e in spec.get("edges", [])] + [("note", n) for n in spec.get("notes", [])]
     n_items = max(1, len(items)); pos = {}
-    for n in spec.get("nodes", []): pos[n["id"]] = (x + 40 + n["x"], by + 80 + n["y"], n.get("w", 300), n.get("h", 130))
+    ns = spec.get("nodes", [])
+    if ns:  # fit the nodes inside the window (1600 px usable) and center them horizontally
+        x0_ = min(n["x"] for n in ns); x1_ = max(n["x"] + n.get("w", 300) for n in ns); sc = min(1.0, 1600 / (x1_ - x0_))
+        off = (1600 - (x1_ - x0_) * sc) / 2
+    for n in ns: pos[n["id"]] = (x + 40 + off + (n["x"] - x0_) * sc, by + 80 + n["y"], n.get("w", 300) * sc, n.get("h", 130))
     for k, (kind, it) in enumerate(items):
         p = clamp((lt - 0.6 - k * (dur * 0.7 / n_items)) / 1.0)
         if p <= 0: continue
@@ -589,7 +593,8 @@ def draw_diagram(img, which, lt, dur):
                 while d.textlength(lab, font=f) > nw - 30 and f.size > 18: f = SANSB(f.size - 2)
                 text_c(d, nx + nw / 2, ny + (nh / 2 - 38 if it.get("sub") else nh / 2 - 18), lab, f, ink)
                 if it.get("sub"):
-                    f2 = MONO(22) if it.get("mono") else SANS(22)
+                    mk = MONO if it.get("mono") else SANS; f2 = mk(22)
+                    while d.textlength(it["sub"], font=f2) > nw - 24 and f2.size > 14: f2 = mk(f2.size - 1)
                     text_c(d, nx + nw / 2, ny + nh / 2 + 8, it["sub"], f2, (175, 180, 190) if CLEAN else (90, 90, 90))
         elif kind == "edge":
             ax, ay, aw, ah = pos[it["src"]]; cx_, cy_, cw_, ch_ = pos[it["dst"]]
