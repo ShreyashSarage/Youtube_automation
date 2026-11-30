@@ -30,16 +30,42 @@ def ease(t): t = clamp(t); return t * t * (3 - 2 * t)
 def eout(t): t = clamp(t); return 1 - (1 - t) ** 3
 
 # ------------------------------------------------------------------ audio: narration
+# Voice (owner, Nov 30): calmer and less bold, with real pauses, and acronyms spelled letter by letter (G P U I).
+VOICE = getattr(S, "VOICE", "am_michael:0.6,am_puck:0.4"); VSPEED = getattr(S, "VOICE_SPEED", 1.0)
+KEEP_WORDS = {"TOML", "JSON", "YAML", "NASA", "RAM", "ROM", "OK", "I", "A", "WASM", "SIMD", "LLVM"}
+def speakable(text):
+    """Text as the TTS should read it (captions keep the original): script PRONOUNCE map, then ALL-CAPS acronyms
+    spelled out (letter A as "eh", which Kokoro reads as the letter name). "|" marks an extra pause and is dropped."""
+    for k, v in {"README": "read me", **getattr(S, "PRONOUNCE", {})}.items(): text = re.sub(rf"(?<![\w.]){re.escape(k)}(?![\w])", v, text)
+    def spell(m):
+        w = m.group(1)
+        if w in KEEP_WORDS: return m.group(0)
+        parts = ["eh" if c == "A" else c for c in re.findall(r"[A-Z]|[0-9]+", w)]
+        if m.group(2): parts[-1] += "'s"
+        return " ".join(parts)
+    return re.sub(r"\b([A-Z][A-Z0-9]*[A-Z][A-Z0-9]*|[A-Z][0-9]+)(s?)\b", spell, text)
+def caption_text(text): return re.sub(r"\s*\|\s*", " ", text).strip()
+def _style(K):
+    parts = [p.split(":") for p in VOICE.split(",")]
+    if len(parts) == 1 and len(parts[0]) == 1: return parts[0][0]
+    return sum(K.get_voice_style(n) * float(w) for n, w in parts)
 def voice_for(text, key):
-    path = os.path.join(BUILD, f"vo_{key}_{hashlib.md5((text + '|1.08').encode()).hexdigest()[:8]}.wav")
+    sig = f"{speakable(text)}|{VOICE}|{VSPEED}|v2"
+    path = os.path.join(BUILD, f"vo_{key}_{hashlib.md5(sig.encode()).hexdigest()[:8]}.wav")
+    import soundfile as sf
     if not os.path.exists(path):
-        import soundfile as sf
         from kokoro_onnx import Kokoro
         global _K
         if "_K" not in globals():
             kd = os.path.expanduser("~/.cache/kokoro"); _K = Kokoro(kd + "/kokoro-v1.0.onnx", kd + "/voices-v1.0.bin")
-        a, sr = _K.create(text, voice="am_michael", speed=1.08, lang="en-us"); sf.write(path, a, sr)
-    import soundfile as sf
+        st = _style(_K); pieces = []; sr = 24000
+        # one clip per sentence, joined with real silence: 0.35 s between sentences, 0.75 s at a "|" beat
+        for para in [p.strip() for p in text.split("|") if p.strip()]:
+            for sent in [x for x in re.split(r"(?<=[.!?])\s+", para) if x.strip()]:
+                a, sr = _K.create(speakable(sent), voice=st, speed=VSPEED, lang="en-us")
+                pieces += [a, np.zeros(int(0.35 * sr), np.float32)]
+            pieces.append(np.zeros(int(0.40 * sr), np.float32))
+        a = np.concatenate(pieces[:-2] if len(pieces) > 2 else pieces); sf.write(path, a, sr)
     a, sr = sf.read(path); return a.astype(np.float32), sr
 
 # ------------------------------------------------------------------ timeline
@@ -504,6 +530,8 @@ def sketch_line(d, p0, p1, col, w=4, seed=0):
         j = lambda: r.uniform(-2.2, 2.2)
         d.line([(p0[0] + j(), p0[1] + j()), ((p0[0] + p1[0]) / 2 + j() * 1.5, (p0[1] + p1[1]) / 2 + j() * 1.5), (p1[0] + j(), p1[1] + j())], fill=col, width=w - k, joint="curve")
 def sketch_box(d, x0, y0, x1, y1, col, prog, seed, fill=None):
+    if CLEAN:  # precise: straight rounded rectangle (owner, Nov 30: the hand-drawn wobble looked childish)
+        d.rounded_rectangle((x0, y0, x1, y1), 12, fill=fill, outline=col, width=3); return
     if fill and prog > 0.99: d.rounded_rectangle((x0 + 3, y0 + 3, x1 - 3, y1 - 3), 10, fill=fill)
     pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1), (x0, y0)]
     for i in range(4):
@@ -512,6 +540,18 @@ def sketch_box(d, x0, y0, x1, y1, col, prog, seed, fill=None):
         a, b = pts[i], pts[i + 1]; sketch_line(d, a, (a[0] + (b[0] - a[0]) * p, a[1] + (b[1] - a[1]) * p), col, 4, seed + i)
 def sketch_arrow(d, a, b, col, prog, seed, label=None, lc=None):
     if prog <= 0: return
+    if CLEAN:  # precise: straight line + solid arrowhead, label on a small dark pill above the middle
+        ang = math.atan2(b[1] - a[1], b[0] - a[0]); tip = (b[0] - 4 * math.cos(ang), b[1] - 4 * math.sin(ang))
+        base = (tip[0] - 18 * math.cos(ang), tip[1] - 18 * math.sin(ang))
+        d.line([a, base], fill=col, width=3)
+        d.polygon([tip, (base[0] + 9 * math.cos(ang + math.pi / 2), base[1] + 9 * math.sin(ang + math.pi / 2)),
+                   (base[0] - 9 * math.cos(ang + math.pi / 2), base[1] - 9 * math.sin(ang + math.pi / 2))], fill=col)
+        if label:
+            f = SANS(21); tw = d.textlength(label, font=f); mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
+            vert = abs(b[0] - a[0]) < abs(b[1] - a[1])
+            lx, ly = (mx + 14, my - 14) if vert else (mx - tw / 2, my - 40)
+            d.rounded_rectangle((lx - 8, ly - 4, lx + tw + 8, ly + 28), 6, fill=(30, 32, 38)); d.text((lx, ly), label, font=f, fill=lc or col)
+        return
     e = (a[0] + (b[0] - a[0]) * prog, a[1] + (b[1] - a[1]) * prog); sketch_line(d, a, e, col, 4, seed)
     if prog > 0.95:
         ang = math.atan2(b[1] - a[1], b[0] - a[0])
@@ -525,14 +565,14 @@ def draw_diagram(img, which, lt, dur):
     """Generic sketchy whiteboard: S.DIAGRAMS[which] = {title, nodes:[{id,label,sub,x,y,w,h,color}], edges:[{src,dst,label,color}], notes:[{text,x,y,color,size}]}.
     Coordinates are on a 1680x890 board; nodes/edges/notes appear in list order over the shot."""
     spec = S.DIAGRAMS[which]
-    x, y, w, h = 120, 70, 1680, 960; bx, by = win_frame(img, x, y, w, h, f"{which} — Whiteboard", light=not CLEAN)
+    x, y, w, h = 120, 70, 1680, 960; bx, by = win_frame(img, x, y, w, h, f"{which} — {'Diagram' if CLEAN else 'Whiteboard'}", light=not CLEAN)
     d = ImageDraw.Draw(img); ink = (232, 234, 238) if CLEAN else (40, 40, 48)
     COL = {"orange": ((215, 90, 40), (255, 240, 230)), "blue": ((40, 110, 200), (240, 244, 255)), "green": ((60, 150, 80), (232, 248, 236)),
            "purple": ((130, 80, 190), (244, 238, 252)), "gray": ((120, 120, 130), (245, 245, 247)), "red": ((200, 60, 60), (253, 236, 236))}
     if CLEAN:  # dark board: brighter lines, dark tinted fills
         COL = {"orange": ((240, 130, 75), (52, 34, 26)), "blue": ((110, 165, 245), (26, 36, 56)), "green": ((110, 205, 125), (26, 46, 32)),
                "purple": ((185, 140, 240), (40, 32, 56)), "gray": ((170, 174, 184), (38, 40, 46)), "red": ((240, 110, 110), (56, 30, 30))}
-    for gx in range(bx + 40, x + w, 40):
+    for gx in ([] if CLEAN else range(bx + 40, x + w, 40)):
         for gy in range(by + 40, y + h, 40): d.point((gx, gy), fill=(48, 50, 58) if CLEAN else (215, 215, 220))
     text_c(d, x + w / 2, by + 30, spec.get("title", ""), SANSB(40), ink)
     items = [("node", n) for n in spec.get("nodes", [])] + [("edge", e) for e in spec.get("edges", [])] + [("note", n) for n in spec.get("notes", [])]
@@ -829,6 +869,7 @@ def build_audio():
     fade = np.clip(tt / 2, 0, 1) * np.clip((TOTAL - tt) / 3, 0, 1)
     # no background music in the clean style (owner, Nov 30: the music bed under the voice sounded like an echo)
     use_music = getattr(S, "MUSIC", not CLEAN)
+    voice = voice - 0.35 * lp(voice, 170).astype(np.float32)  # about -4 dB below 170 Hz: less boomy, less "bold"
     mix = voice * 1.0 + fx * 0.8 + (music * duck * fade if use_music else 0)
     sf.write(os.path.join(BUILD, "mix.wav"), np.stack([mix, mix], 1)[: int(TOTAL * SR)].astype(np.float32), SR)
 
@@ -837,8 +878,8 @@ def write_srt():
     out = []; n = 1
     segs = []
     for s in SHOTS:
-        segs.append((s["voice"], s["start"] + 0.5, s["shot"]["say"]))
-        if s.get("voice2"): segs.append((s["voice2"], s["start"] + 0.5 + s["voff2"], s["shot"]["say2"]))
+        segs.append((s["voice"], s["start"] + 0.5, caption_text(s["shot"]["say"])))
+        if s.get("voice2"): segs.append((s["voice2"], s["start"] + 0.5 + s["voff2"], caption_text(s["shot"]["say2"])))
     for (a, sr), a0, say in segs:
         dur = len(a) / sr
         sents = re.split(r"(?<=[.!?])\s+", say); chunks = []
@@ -873,10 +914,10 @@ if __name__ == "__main__":
     write_srt(); print("\n".join(chapters_txt())); build_audio()
     # two-pass loudnorm with linear=true: one fixed gain for the whole track. Single-pass (dynamic) loudnorm
     # pumps the level up in every pause, which made word tails sound like an echo.
-    _m = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+    _m = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "mix.wav"), "-af", "loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
                         capture_output=True, text=True).stderr
     _j = json.loads(_m[_m.rindex("{"):_m.rindex("}") + 1])
-    LOUD = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}"
+    LOUD = (f"loudnorm=I=-16:TP=-1.5:LRA=11:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}"
             f":measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true")
     OUT = os.path.join(BUILD, "video.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
