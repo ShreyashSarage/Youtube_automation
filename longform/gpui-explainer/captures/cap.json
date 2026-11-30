@@ -3,7 +3,7 @@
   "cmd": "cargo new gpui-demo",
   "out": "    Creating binary (application) `gpui-demo` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html",
   "code": 0,
-  "secs": 0.1
+  "secs": 0.2
  },
  "add": {
   "cmd": "cargo add gpui",
@@ -12,16 +12,16 @@
   "secs": 1.8
  },
  "build_fail": {
-  "cmd": "cargo build 2>&1 | grep -v '^ *Compiling' | tail -14",
-  "out": "    |\n424 |   pub const ENOSTR: c_int = 60;\n    |   ----------------------- similarly named constant `ENOSTR` defined here\n    |\n    = note: this error originates in the macro `platforms` (in Nightly builds, run with -Z macro-backtrace for more info)\nhelp: a constant with a similar name exists\n    |\n 12 -             pub const ENOATTR: ::libc::c_int = ::libc::ENOATTR;\n 12 +             pub const ENOATTR: ::libc::c_int = ::libc::ENOSTR;\n    |\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `xattr` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...",
+  "cmd": "cargo build 2>&1 | grep -A 8 '^error\\['",
+  "out": "error[E0425]: cannot find value `ENOATTR` in crate `::libc`\n   --> /root/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/xattr-0.2.3/src/sys/mod.rs:12:56\n    |\n 12 |               pub const ENOATTR: ::libc::c_int = ::libc::ENOATTR;\n    |                                                          ^^^^^^^\n...\n 37 | / platforms! {\n 38 | |     \"android\"; \"linux\"; \"macos\" => linux_macos,\n 39 | |     \"freebsd\"; \"netbsd\" => bsd",
   "code": 0,
-  "secs": 79.0
+  "secs": 84.9
  },
  "tree": {
   "cmd": "cargo tree -i xattr",
   "out": "xattr v0.2.3\n\u2514\u2500\u2500 zed-async-tar v0.5.0-zed\n    \u2514\u2500\u2500 gpui_http_client v0.2.2\n        \u2514\u2500\u2500 gpui v0.2.2\n            \u2514\u2500\u2500 gpui-demo v0.1.0 (/home/dev/gpui-demo)",
   "code": 0,
-  "secs": 0.4
+  "secs": 0.5
  },
  "copy": {
   "cmd": "cp -r ~/.cargo/registry/src/*/xattr-0.2.3 xattr-patched",
@@ -43,9 +43,9 @@
  },
  "build_ok": {
   "cmd": "cargo build --bins 2>&1 | tail -3",
-  "out": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 54.97s\nwarning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`",
+  "out": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 53.00s\nwarning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`",
   "code": 0,
-  "secs": 55.1
+  "secs": 53.1
  },
  "bins": {
   "cmd": "ls -lh target/debug/hello target/debug/counter | awk '{print $5, $9}'",
@@ -53,10 +53,22 @@
   "code": 0,
   "secs": 0.0
  },
+ "release": {
+  "cmd": "cargo build --release --bins 2>&1 | grep Finished",
+  "out": "    Finished `release` profile [optimized] target(s) in 4m 47s",
+  "code": 0,
+  "secs": 287.4
+ },
+ "rbins": {
+  "cmd": "ls -lh target/release/hello target/release/counter | awk '{print $5, $9}'",
+  "out": "24M target/release/counter\n24M target/release/hello",
+  "code": 0,
+  "secs": 0.0
+ },
  "run": {
   "cmd": "cargo run -q --bin counter",
-  "out": "\nthread 'main' (25365) panicked at src/bin/counter.rs:53:14:\ncalled `Result::unwrap()` on an `Err` value: neither DISPLAY nor WAYLAND_DISPLAY is set. You can run in headless mode\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "out": "\nthread 'main' (11998) panicked at src/bin/counter.rs:53:14:\ncalled `Result::unwrap()` on an `Err` value: neither DISPLAY nor WAYLAND_DISPLAY is set. You can run in headless mode\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
   "code": 101,
-  "secs": 0.4
+  "secs": 0.5
  }
 }
