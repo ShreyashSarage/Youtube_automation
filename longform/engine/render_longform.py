@@ -787,11 +787,15 @@ def build_audio():
     from scipy.signal import butter, sosfilt
     SR = 44100; N = int(TOTAL * SR) + SR
     voice = np.zeros(N, np.float32)
+    from math import gcd
+    from scipy.signal import resample_poly
+    def rs(a, sr):  # band-limited resample (linear interp left metallic/ringing artifacts)
+        g = gcd(SR, sr); return resample_poly(a, SR // g, sr // g).astype(np.float32)
     for s in SHOTS:
-        a, sr = s["voice"]; a = np.interp(np.arange(0, len(a) * SR / sr) * sr / SR, np.arange(len(a)), a).astype(np.float32)
+        a, sr = s["voice"]; a = rs(a, sr)
         i0 = int((s["start"] + 0.5) * SR); voice[i0:i0 + len(a)] += a[: N - i0]
         if s.get("voice2"):
-            a2, sr2 = s["voice2"]; a2 = np.interp(np.arange(0, len(a2) * SR / sr2) * sr2 / SR, np.arange(len(a2)), a2).astype(np.float32)
+            a2, sr2 = s["voice2"]; a2 = rs(a2, sr2)
             j0 = int((s["start"] + 0.5 + s["voff2"]) * SR); voice[j0:j0 + len(a2)] += a2[: max(0, N - j0)]
     r = np.random.default_rng(5); fx = np.zeros(N, np.float32)
     lp = lambda x, f: sosfilt(butter(2, f, "low", fs=SR, output="sos"), x); hp = lambda x, f: sosfilt(butter(2, f, "high", fs=SR, output="sos"), x)
@@ -823,7 +827,9 @@ def build_audio():
     music = lp(music, 3500)
     env = lp(np.abs(voice), 4); env = env / (np.percentile(env[env > 1e-4], 90) + 1e-9); duck = 1 - 0.65 * np.clip(env, 0, 1)
     fade = np.clip(tt / 2, 0, 1) * np.clip((TOTAL - tt) / 3, 0, 1)
-    mix = voice * 1.0 + fx * 0.8 + music * duck * fade * 1.0
+    # no background music in the clean style (owner, Nov 30: the music bed under the voice sounded like an echo)
+    use_music = getattr(S, "MUSIC", not CLEAN)
+    mix = voice * 1.0 + fx * 0.8 + (music * duck * fade if use_music else 0)
     sf.write(os.path.join(BUILD, "mix.wav"), np.stack([mix, mix], 1)[: int(TOTAL * SR)].astype(np.float32), SR)
 
 def write_srt():
@@ -865,9 +871,16 @@ if __name__ == "__main__":
         for k, im in enumerate(tiles): sheet.paste(im, ((k % cols) * 480, (k // cols) * 270))
         sheet.save(os.path.join(BUILD, "stills.png")); print("stills", os.path.join(BUILD, "stills.png")); sys.exit()
     write_srt(); print("\n".join(chapters_txt())); build_audio()
+    # two-pass loudnorm with linear=true: one fixed gain for the whole track. Single-pass (dynamic) loudnorm
+    # pumps the level up in every pause, which made word tails sound like an echo.
+    _m = subprocess.run(["ffmpeg", "-hide_banner", "-i", os.path.join(BUILD, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json", "-f", "null", "-"],
+                        capture_output=True, text=True).stderr
+    _j = json.loads(_m[_m.rindex("{"):_m.rindex("}") + 1])
+    LOUD = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={_j['input_i']}:measured_TP={_j['input_tp']}:measured_LRA={_j['input_lra']}"
+            f":measured_thresh={_j['input_thresh']}:offset={_j['target_offset']}:linear=true")
     OUT = os.path.join(BUILD, "video.mp4")
     p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                          "-i", os.path.join(BUILD, "mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-map", "0:v", "-map", "1:a",
+                          "-i", os.path.join(BUILD, "mix.wav"), "-af", LOUD, "-map", "0:v", "-map", "1:a",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-tune", "stillimage", "-pix_fmt", "yuv420p",
                           "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     with Pool(os.cpu_count() or 4) as pool:
