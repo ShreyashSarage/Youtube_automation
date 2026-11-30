@@ -1,0 +1,62 @@
+{
+ "new": {
+  "cmd": "cargo new gpui-demo",
+  "out": "    Creating binary (application) `gpui-demo` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html",
+  "code": 0,
+  "secs": 0.1
+ },
+ "add": {
+  "cmd": "cargo add gpui",
+  "out": "    Updating crates.io index\n      Adding gpui v0.2.2 to dependencies\n             Features:\n             + as-raw-xcb-connection\n             + ashpd\n             + blade-graphics\n             + blade-macros\n             + blade-util\n             + bytemuck\n             + calloop-wayland-source\n             + cosmic-text\n             + filedescriptor\n             + font-kit\n             + open\n             + wayland\n             + wayland-backend\n             + wayland-client\n             + wayland-cursor\n             + wayland-protocols\n             + wayland-protocols-plasma\n             + windows-manifest\n             + x11\n             + x11-clipboard\n             + x11rb\n             + xim\n             + xkbcommon\n             11 deactivated features\n    Updating crates.io index\n     Locking 708 packages to latest Rust 1.97.0 compatible versions\n      Adding cocoa v0.26.0 (available: v0.26.1)\n      Adding cocoa-foundation v0.2.0 (available: v0.2.1)\n      Adding core-foundation v0.10.0 (available: v0.10.1)\n      Adding generic-array v0.14.7 (available: v0.14.9)\n      Adding taffy v0.9.0 (available: v0.9.2)",
+  "code": 0,
+  "secs": 1.8
+ },
+ "build_fail": {
+  "cmd": "cargo build 2>&1 | grep -v '^ *Compiling' | tail -14",
+  "out": "    |\n424 |   pub const ENOSTR: c_int = 60;\n    |   ----------------------- similarly named constant `ENOSTR` defined here\n    |\n    = note: this error originates in the macro `platforms` (in Nightly builds, run with -Z macro-backtrace for more info)\nhelp: a constant with a similar name exists\n    |\n 12 -             pub const ENOATTR: ::libc::c_int = ::libc::ENOATTR;\n 12 +             pub const ENOATTR: ::libc::c_int = ::libc::ENOSTR;\n    |\n\nFor more information about this error, try `rustc --explain E0425`.\nerror: could not compile `xattr` (lib) due to 1 previous error\nwarning: build failed, waiting for other jobs to finish...",
+  "code": 0,
+  "secs": 79.0
+ },
+ "tree": {
+  "cmd": "cargo tree -i xattr",
+  "out": "xattr v0.2.3\n\u2514\u2500\u2500 zed-async-tar v0.5.0-zed\n    \u2514\u2500\u2500 gpui_http_client v0.2.2\n        \u2514\u2500\u2500 gpui v0.2.2\n            \u2514\u2500\u2500 gpui-demo v0.1.0 (/home/dev/gpui-demo)",
+  "code": 0,
+  "secs": 0.4
+ },
+ "copy": {
+  "cmd": "cp -r ~/.cargo/registry/src/*/xattr-0.2.3 xattr-patched",
+  "out": "",
+  "code": 0,
+  "secs": 0.0
+ },
+ "sed": {
+  "cmd": "sed -i 's/::libc::ENOATTR/::libc::ENODATA/' xattr-patched/src/sys/mod.rs && grep -n ENODATA xattr-patched/src/sys/mod.rs",
+  "out": "12:            pub const ENOATTR: ::libc::c_int = ::libc::ENODATA;",
+  "code": 0,
+  "secs": 0.0
+ },
+ "patch": {
+  "cmd": "printf '\\n[patch.crates-io]\\nxattr = { path = \"xattr-patched\" }\\n' >> Cargo.toml && cat Cargo.toml",
+  "out": "[package]\nname = \"gpui-demo\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\ngpui = \"0.2.2\"\n\n[patch.crates-io]\nxattr = { path = \"xattr-patched\" }",
+  "code": 0,
+  "secs": 0.0
+ },
+ "build_ok": {
+  "cmd": "cargo build --bins 2>&1 | tail -3",
+  "out": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 54.97s\nwarning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1\nnote: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`",
+  "code": 0,
+  "secs": 55.1
+ },
+ "bins": {
+  "cmd": "ls -lh target/debug/hello target/debug/counter | awk '{print $5, $9}'",
+  "out": "496M target/debug/counter\n495M target/debug/hello",
+  "code": 0,
+  "secs": 0.0
+ },
+ "run": {
+  "cmd": "cargo run -q --bin counter",
+  "out": "\nthread 'main' (25365) panicked at src/bin/counter.rs:53:14:\ncalled `Result::unwrap()` on an `Err` value: neither DISPLAY nor WAYLAND_DISPLAY is set. You can run in headless mode\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "code": 101,
+  "secs": 0.4
+ }
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "id": "new",
+  "project": "gpui-demo",
+  "cmd": "cargo new gpui-demo",
+  "cwd": "home"
+ },
+ {
+  "id": "add",
+  "cmd": "cargo add gpui"
+ },
+ {
+  "id": "build_fail",
+  "cmd": "cargo build 2>&1 | grep -A 8 '^error\\['",
+  "timeout": 1500,
+  "may_fail": true
+ },
+ {
+  "id": "tree",
+  "cmd": "cargo tree -i xattr"
+ },
+ {
+  "id": "copy",
+  "cmd": "cp -r ~/.cargo/registry/src/*/xattr-0.2.3 xattr-patched"
+ },
+ {
+  "id": "sed",
+  "cmd": "sed -i 's/::libc::ENOATTR/::libc::ENODATA/' xattr-patched/src/sys/mod.rs && grep -n ENODATA xattr-patched/src/sys/mod.rs"
+ },
+ {
+  "id": "patch",
+  "cmd": "printf '\\n[patch.crates-io]\\nxattr = { path = \"xattr-patched\" }\\n' >> Cargo.toml && cat Cargo.toml"
+ },
+ {
+  "id": "build_ok",
+  "cmd": "cargo build --bins 2>&1 | tail -3",
+  "write": [
+   "src/bin/hello.rs",
+   "src/bin/counter.rs"
+  ],
+  "delete": [
+   "src/main.rs"
+  ],
+  "timeout": 1500
+ },
+ {
+  "id": "bins",
+  "cmd": "ls -lh target/debug/hello target/debug/counter | awk '{print $5, $9}'"
+ },
+ {
+  "id": "release",
+  "cmd": "cargo build --release --bins 2>&1 | grep Finished",
+  "timeout": 2400
+ },
+ {
+  "id": "rbins",
+  "cmd": "ls -lh target/release/hello target/release/counter | awk '{print $5, $9}'"
+ },
+ {
+  "id": "run",
+  "cmd": "env -u DISPLAY -u WAYLAND_DISPLAY timeout 30 cargo run -q --bin counter",
+  "may_fail": true,
+  "shown": "cargo run -q --bin counter"
+ }
+]
