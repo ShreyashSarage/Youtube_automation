@@ -150,6 +150,17 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
    ]
+  },
+  {
+   "date": "2026-11-30",
+   "day": 14,
+   "topic": "Loop labels",
+   "title": "How to Break Out of Nested Loops in Rust (Loop Labels) 🦀 | Rust Day 14 #Shorts",
+   "url": "https://www.youtube.com/watch?v=9hh5eHXsF3o",
+   "publishAt": "2026-11-30T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
+   ]
   }
  ]
 }
