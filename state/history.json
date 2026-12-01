@@ -161,6 +161,18 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch03-05-control-flow.html"
    ]
+  },
+  {
+   "date": "2026-12-01",
+   "day": 15,
+   "topic": "Comments & doc comments",
+   "title": "How to Write Comments in Rust (//, /// and cargo doc) 🦀 | Rust Day 15 #Shorts",
+   "url": "https://www.youtube.com/watch?v=08zLLkVeT2w",
+   "publishAt": "2026-12-01T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch03-04-comments.html",
+    "https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html"
+   ]
   }
  ]
 }

@@ -1,0 +1,212 @@
+{
+ "day": 15,
+ "topic": "Comments & doc comments",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 15",
+ "crate": "comments",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch03-04-comments.html",
+  "https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "/// DOC",
+   "COMMENTS"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "// comment",
+     "out": [
+      "skipped"
+     ]
+    },
+    {
+     "name": "/// doc",
+     "out": [
+      "HTML docs"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Write Comments in Rust (//, /// and cargo doc) 🦀 | Rust Day 15 #Shorts",
+  "description": "How to write comments in Rust: // comments for people reading your code, /// doc comments that turn into HTML docs with cargo doc. Rust Day 15 of the Zero to Pro series.\n\n📌 In this short:\n✅ // starts a comment that runs to the end of the line (above the code or after it)\n✅ /// doc comments go right before the item they describe and support Markdown, like an # Examples section\n✅ cargo doc builds HTML docs into target/doc, cargo doc --open opens them, and in a library cargo test runs the examples\n✅ A /// with nothing after it is error E0585: use // instead\n\n💻 Code from the video:\n/// Adds one to a number.\nfn add_one(x: i32) → i32 {\n    x + 1 // the math\n}\n\nfn main() {\n    // say hi to the user\n    println!(\"{}\", add_one(5));\n}\n(→ is written as - followed by the greater-than sign in real code)\n\n📖 Learn more: https://doc.rust-lang.org/book/ch03-04-comments.html\n⏭️ Tomorrow: println! formatting\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #rustdoc #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 15",
+   "rustlang",
+   "rust comments",
+   "rust doc comments",
+   "cargo doc",
+   "rustdoc",
+   "E0585",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "compiler",
+   "file": "main.rs",
+   "output": "binary",
+   "top": "Rust Day 15",
+   "big": "Who reads comments?",
+   "sub": [],
+   "say": "The compiler skips your comments. But one kind becomes a whole website!"
+  },
+  {
+   "type": "code",
+   "heading": "Two kinds of comments",
+   "file": "main.rs",
+   "code": "/// Adds one to a number.\nfn add_one(x: i32) -> i32 {\n    x + 1 // the math\n}\n\nfn main() {\n    // say hi to the user\n    println!(\"{}\", add_one(5));\n}",
+   "expect": "6",
+   "steps": [
+    {
+     "lines": [
+      7
+     ],
+     "note": "// runs to end of line",
+     "at": "Two slashes"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "or after the code",
+     "at": "or after it"
+    },
+    {
+     "lines": [
+      1,
+      2
+     ],
+     "note": "/// documents add_one",
+     "at": "Three slashes"
+    }
+   ],
+   "say": "Two slashes start a comment. It runs to the end of the line. Put it above the code, or after it. Three slashes make a doc comment: it describes the item right below it, here add one.",
+   "captions": "Two slashes (//) start a comment. It runs to the end of the line. Put it above the code, or after it. Three slashes (///) make a doc comment: it describes the item right below it, here add_one."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "comments change nothing",
+   "say": "Run it: six. The comments changed nothing."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Comments are for people",
+   "file": "main.rs",
+   "output": "binary",
+   "say": "Why? The compiler throws comments away. They're only for people reading your code. Long comment? Put two slashes on every line.",
+   "captions": "Why? The compiler throws comments away. They're only for people reading your code. Long comment? Put // on every line."
+  },
+  {
+   "type": "code",
+   "heading": "Doc comments = Markdown",
+   "file": "main.rs",
+   "code": "/// Adds one to `x`.\n///\n/// # Examples\n///\n/// ```\n/// assert_eq!(add_one(5), 6);\n/// ```\nfn add_one(x: i32) -> i32 {\n    x + 1\n}",
+   "check": "/// Adds one to `x`.\n///\n/// # Examples\n///\n/// ```\n/// assert_eq!(add_one(5), 6);\n/// ```\nfn add_one(x: i32) -> i32 {\n    x + 1\n}\n\nfn main() {\n    println!(\"{}\", add_one(5));\n}",
+   "expect": "6",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "plain text, Markdown",
+     "at": "support Markdown"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "# Examples heading",
+     "at": "Examples"
+    },
+    {
+     "lines": [
+      5,
+      6,
+      7
+     ],
+     "note": "cargo test runs this",
+     "at": "cargo test"
+    }
+   ],
+   "say": "Doc comments support Markdown. Add a heading called Examples, and a code block. In a library, cargo test even runs that example as a test!"
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "cargo doc",
+   "root": "cargo doc",
+   "children": [
+    {
+     "name": "target/doc"
+    },
+    {
+     "name": "HTML pages"
+    },
+    {
+     "name": "--open"
+    }
+   ],
+   "say": "Now run cargo doc. Rust builds HTML pages into target slash doc. Add dash dash open, and they open in your browser.",
+   "captions": "Now run cargo doc. Rust builds HTML pages into target/doc. Add --open, and they open in your browser."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "a doc comment on nothing",
+   "file": "main.rs",
+   "code": "fn main() {\n    let x = 5;\n    println!(\"{x}\");\n    /// the end\n}",
+   "highlight": [
+    4
+   ],
+   "expect_error": "E0585",
+   "say": "Common mistake: a doc comment with nothing after it."
+  },
+  {
+   "type": "run",
+   "heading": "Documents nothing",
+   "from_code": 6,
+   "caption": "use // instead",
+   "say": "Error E zero five eight five: found a documentation comment that doesn't document anything. The fix: use two slashes.",
+   "captions": "Error E0585: found a documentation comment that doesn't document anything. The fix: use //."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "// notes for people",
+    "/// docs above an item",
+    "Markdown + # Examples",
+    "cargo doc --open"
+   ],
+   "say": "Recap: two slashes for notes, three slashes for docs above an item, and cargo doc dash dash open to see them.",
+   "captions": "Recap: // for notes, /// for docs above an item, and cargo doc --open to see them."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 15 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: println!",
+    "formatting"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: println formatting. Follow for daily Rust!"
+  }
+ ]
+}
