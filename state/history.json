@@ -173,6 +173,19 @@
     "https://doc.rust-lang.org/book/ch03-04-comments.html",
     "https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html"
    ]
+  },
+  {
+   "date": "2026-12-02",
+   "day": 16,
+   "topic": "println! formatting",
+   "title": "How to Format Output with println! in Rust ({:?}, {:.2}, {:5}) 🦀 | Rust Day 16 #Shorts",
+   "url": null,
+   "uplika_post": "post_961c9eddc57f30cb",
+   "publishAt": "2026-12-02T13:40:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/rust-by-example/hello/print.html",
+    "https://doc.rust-lang.org/std/fmt/"
+   ]
   }
  ]
 }

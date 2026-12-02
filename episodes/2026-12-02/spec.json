@@ -1,0 +1,219 @@
+{
+ "day": 16,
+ "topic": "println! formatting",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 16",
+ "crate": "printing",
+ "sources": [
+  "https://doc.rust-lang.org/rust-by-example/hello/print.html",
+  "https://doc.rust-lang.org/std/fmt/"
+ ],
+ "thumbnail": {
+  "lines": [
+   "PRINT LIKE",
+   "A PRO"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "{:.2}",
+     "out": [
+      "3.14"
+     ]
+    },
+    {
+     "name": "{:>5}",
+     "out": [
+      "   42"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Format Output with println! in Rust ({:?}, {:.2}, {:5}) 🦀 | Rust Day 16 #Shorts",
+  "description": "How to format output with println! in Rust: print variables inline, round to 2 decimals, pad and align, and print a Vec with {:?}. Rust Day 16 of the Zero to Pro series.\n\n📌 In this short:\n✅ {name} prints a variable right inside the string\n✅ {:.2} keeps 2 decimals, and a width like 5 with a right-align marker pads to 5 characters\n✅ {:?} is Debug formatting: use it for things like a Vec\n✅ println!(\"{}\", v) on a Vec is error E0277: Vec doesn't implement Display\n✅ eprintln! prints to standard error, with the same rules\n\n💻 Code from the video:\nlet name = \"Ferris\";\nlet pi = 3.14159;\nlet v = vec![1, 2, 3];\nprintln!(\"Hi {name}!\");\nprintln!(\"{:.2}\", pi);\nprintln!(\"{:?}\", v);\n\n📖 Learn more: https://doc.rust-lang.org/rust-by-example/hello/print.html\n⏭️ Tomorrow: Ownership: the 3 rules\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #println #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 16",
+   "rustlang",
+   "rust println",
+   "rust format",
+   "rust debug print",
+   "rust decimal places",
+   "E0277",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "items": [
+    {
+     "name": "pi",
+     "value": "3.14159"
+    },
+    {
+     "name": "v",
+     "value": "[1, 2, 3]"
+    }
+   ],
+   "top": "Rust Day 16",
+   "big": "3.14159 → 3.14?",
+   "sub": [],
+   "say": "Round pi to 3.14, line up numbers, and print a whole vector. Here's how.",
+   "captions": "Round pi to 3.14, line up numbers, and print a whole vector. Here's how."
+  },
+  {
+   "type": "code",
+   "heading": "Format specifiers",
+   "file": "main.rs",
+   "code": "fn main() {\n    let name = \"Ferris\";\n    let pi = 3.14159;\n    let v = vec![1, 2, 3];\n    println!(\"Hi {name}!\");\n    println!(\"{:.2}\", pi);\n    println!(\"[{:>5}]\", 42);\n    println!(\"{:?}\", v);\n}",
+   "expect": "Hi Ferris!\n3.14\n[   42]\n[1, 2, 3]",
+   "steps": [
+    {
+     "lines": [
+      5
+     ],
+     "note": "{name}: the variable",
+     "at": "inside curly braces"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "{:.2}: 2 decimals",
+     "at": "dot two"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "{:>5}: width 5, right",
+     "at": "greater than five"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "{:?}: Debug format",
+     "at": "question mark"
+    }
+   ],
+   "say": "Put a variable's name inside curly braces to print it. Colon dot two keeps two decimals. Colon greater than five pads to five characters, lined up on the right. And colon question mark is Debug formatting, for things like vectors.",
+   "captions": "Put a variable's name inside {} to print it. {:.2} keeps two decimals. {:>5} pads to five characters, lined up on the right. And {:?} is Debug formatting, for things like vectors."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "42 padded to 5",
+   "say": "Run it: Hi Ferris, three point one four, forty two with three spaces in front, and the vector in square brackets.",
+   "captions": "Run it: Hi Ferris, 3.14, 42 with three spaces in front, and the vector in square brackets."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Checked when you compile",
+   "file": "main.rs",
+   "output": "binary",
+   "say": "And Rust checks every format string when it compiles, not when your program runs."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "{} on a vector",
+   "file": "main.rs",
+   "code": "fn main() {\n    let v = vec![1, 2, 3];\n    println!(\"{}\", v);\n}",
+   "highlight": [
+    3
+   ],
+   "expect_error": "E0277",
+   "say": "Common mistake: plain curly braces on a vector.",
+   "captions": "Common mistake: plain {} on a vector."
+  },
+  {
+   "type": "run",
+   "heading": "No Display for Vec",
+   "from_code": 4,
+   "caption": "use {:?} instead",
+   "say": "Error E zero two seven seven: a vector doesn't implement Display. Rust even suggests the fix: colon question mark.",
+   "captions": "Error E0277: a Vec doesn't implement Display. Rust even suggests the fix: {:?}."
+  },
+  {
+   "type": "code",
+   "heading": "eprintln!",
+   "sub": "prints to standard error",
+   "file": "main.rs",
+   "code": "fn main() {\n    println!(\"result: {}\", 42);\n    eprintln!(\"warn: {}\", 7);\n}",
+   "expect": "result: 42",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "stdout: normal output",
+     "at": "println"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "stderr: errors, warnings",
+     "at": "eprintln"
+    }
+   ],
+   "say": "One more: println goes to standard output. eprintln bang goes to standard error, the place for error messages. Same format rules.",
+   "captions": "One more: println! goes to standard output. eprintln! goes to standard error, the place for error messages. Same format rules."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "Two output streams",
+   "items": [
+    {
+     "name": "stdout",
+     "value": "result: 42",
+     "plain": true
+    },
+    {
+     "name": "stderr",
+     "value": "warn: 7",
+     "plain": true
+    }
+   ],
+   "say": "Two separate streams, so errors can go somewhere else."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "{x}: print a variable",
+    "{:.2}: two decimals",
+    "{:>5}: pad to width 5",
+    "{:?}: Debug, like a Vec"
+   ],
+   "say": "Recap: a name in braces prints it, dot two rounds, greater than five pads, and question mark prints vectors.",
+   "captions": "Recap: {x} prints it, {:.2} rounds, {:>5} pads, and {:?} prints vectors."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 16 ✓",
+   "link": "doc.rust-lang.org/rust-by-example",
+   "question": [
+    "Tomorrow: Ownership,",
+    "the 3 rules"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: ownership, the three rules. Follow for daily Rust!"
+  }
+ ]
+}
