@@ -192,9 +192,9 @@
    "day": 17,
    "topic": "Ownership: the 3 rules",
    "title": "What is Ownership in Rust? The 3 Rules Explained 🦀 | Rust Day 17 #Shorts",
-   "url": null,
+   "url": "https://www.youtube.com/watch?v=jHJeZOV3o8s",
    "uplika_post": "post_555d35ee9adc6fd8",
-   "publishAt": "2026-12-03T13:35:00+05:30",
+   "publishAt": "2026-12-03T13:35:08+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
