@@ -1,0 +1,173 @@
+{
+ "day": 17,
+ "topic": "Ownership: the 3 rules",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 17",
+ "crate": "owners",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "OWNERSHIP",
+   "3 RULES"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "let s1",
+     "out": [
+      "owner"
+     ]
+    },
+    {
+     "name": "} end",
+     "out": [
+      "drop"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What is Ownership in Rust? The 3 Rules Explained 🦀 | Rust Day 17 #Shorts",
+  "description": "What is ownership in Rust? The 3 ownership rules every beginner needs, with a move, scope, and the E0425 error. Rust Day 17 of the Zero to Pro series.\n\n📌 In this short:\n✅ Rule 1: each value has an owner\n✅ Rule 2: there can only be one owner at a time (let s2 = s1 moves the String)\n✅ Rule 3: when the owner goes out of scope, the value is dropped\n✅ Using a variable after its block ended is error E0425: it was already dropped\n\n💻 Code from the video:\nlet s1 = String::from(\"hi\");\nlet s2 = s1; // moved\nprintln!(\"{s2}\");\n{\n    let t = vec![1, 2, 3];\n    println!(\"{t:?}\");\n} // t is dropped here\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html\n⏭️ Tomorrow: Stack vs heap (and moves in depth on Day 19)\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #ownership #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 17",
+   "rustlang",
+   "rust ownership",
+   "ownership rules",
+   "rust move",
+   "programming",
+   "coding",
+   "rust scope",
+   "E0425"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "ownership",
+   "a": "s1",
+   "b": "s2",
+   "value": "\"hi\"",
+   "mode": "move",
+   "top": "Rust Day 17",
+   "big": "Who owns this?",
+   "sub": [],
+   "say": "In Rust, every value has exactly one owner. Break that rule, and it won't compile."
+  },
+  {
+   "type": "bullets",
+   "heading": "The 3 rules",
+   "items": [
+    "Each value has an owner",
+    "One owner at a time",
+    "Owner out of scope: drop"
+   ],
+   "say": "The three rules. One: each value has an owner. Two: only one owner at a time. Three: when the owner goes out of scope, the value is dropped."
+  },
+  {
+   "type": "code",
+   "heading": "Rules in action",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s1 = String::from(\"hi\");\n    let s2 = s1;\n    println!(\"{s2}\");\n    {\n        let t = vec![1, 2, 3];\n        println!(\"{t:?}\");\n    } // t dropped here\n}",
+   "expect": "hi\n[1, 2, 3]",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "s1 owns \"hi\"",
+     "at": "s1 owns"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "moved: s2 is the owner",
+     "at": "moves"
+    },
+    {
+     "lines": [
+      6,
+      7
+     ],
+     "note": "t lives in this block",
+     "at": "Inside a block"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "rule 3: t is dropped",
+     "at": "closing brace"
+    }
+   ],
+   "say": "s1 owns the string hi. let s2 equals s1 moves it: now s2 is the only owner. Inside a block, t owns a vector. At the closing brace, t goes out of scope, and Rust drops it for you.",
+   "captions": "s1 owns the string \"hi\". let s2 = s1 moves it: now s2 is the only owner. Inside a block, t owns a vector. At the closing brace, t goes out of scope, and Rust drops it for you."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 2,
+   "caption": "no free() anywhere",
+   "say": "Run it: hi, then the vector. And we never freed memory by hand."
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "heading": "A move, not a copy",
+   "a": "s1",
+   "b": "s2",
+   "value": "\"hi\"",
+   "mode": "move",
+   "say": "A move copies the pointer, not the text, and s1 stops being valid. One value, one owner."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "using t after its scope",
+   "file": "main.rs",
+   "code": "fn main() {\n    {\n        let t = vec![1, 2, 3];\n    }\n    println!(\"{t:?}\");\n}",
+   "highlight": [
+    5
+   ],
+   "expect_error": "E0425",
+   "say": "Common mistake: using t after its block ended."
+  },
+  {
+   "type": "run",
+   "heading": "t is gone",
+   "from_code": 5,
+   "caption": "t was dropped at }",
+   "say": "Error E zero four two five: cannot find value t in this scope. Rule three: t was dropped at the closing brace.",
+   "captions": "Error E0425: cannot find value t in this scope. Rule three: t was dropped at the closing brace."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Why so strict?",
+   "label": "no double free",
+   "say": "Why so strict? If both owned it, both would free the same memory. That's a double free bug, and Rust blocks it."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 17 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Stack",
+    "vs heap"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: stack versus heap. Follow for daily Rust!"
+  }
+ ]
+}
