@@ -210,6 +210,18 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
+  },
+  {
+   "date": "2026-12-05",
+   "day": 19,
+   "topic": "Move semantics",
+   "title": "What is a Move in Rust? Why s1 Stops Working (E0382) 🦀 | Rust Day 19 #Shorts",
+   "url": null,
+   "uplika_post": "post_7cf6fcbf68ad16c2",
+   "publishAt": "2026-12-05T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+   ]
   }
  ]
 }
