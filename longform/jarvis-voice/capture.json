@@ -1,0 +1,65 @@
+[
+ {
+  "id": "new",
+  "project": "jarvis",
+  "cmd": "cargo new jarvis",
+  "cwd": "home"
+ },
+ {
+  "id": "add",
+  "cmd": "cargo add whisper-rs cpal hound serde_json 2>&1 | grep Adding && cargo add serde --features derive 2>&1 | grep Adding && cargo add reqwest --no-default-features --features blocking,json 2>&1 | grep 'Adding reqwest'",
+  "shown": "cargo add whisper-rs cpal hound serde_json serde reqwest"
+ },
+ {
+  "id": "model",
+  "cmd": "mkdir -p models && curl -sL -o models/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin && ls -lh models | tail -1 | awk '{print $5, $9}'",
+  "timeout": 600
+ },
+ {
+  "id": "pull",
+  "cmd": "ollama pull qwen2.5:1.5b 2>&1 | sed 's/\\x1b\\[[0-9;?]*[a-zA-Z]//g' | tr '\\r' '\\n' | grep -v '^ *$' | tail -1",
+  "shown": "ollama pull qwen2.5:1.5b"
+ },
+ {
+  "id": "try",
+  "cmd": "ollama run qwen2.5:1.5b 'In one short sentence: what is Rust?' < /dev/null 2>/dev/null",
+  "shown": "ollama run qwen2.5:1.5b 'In one short sentence: what is Rust?'"
+ },
+ {
+  "id": "api",
+  "cmd": "curl -s localhost:11434/api/chat -d '{\"model\": \"qwen2.5:1.5b\", \"stream\": false, \"messages\": [{\"role\": \"user\", \"content\": \"Say hi!\"}]}' | jq .message"
+ },
+ {
+  "id": "build",
+  "cmd": "cargo build --release 2>&1 | tail -1",
+  "write": [
+   "src/main.rs",
+   "src/ears.rs",
+   "src/brain.rs",
+   "src/mouth.rs",
+   "questions/q1.wav",
+   "questions/q2.wav",
+   "questions/q3.wav",
+   "questions/q4.wav"
+  ],
+  "timeout": 1500
+ },
+ {
+  "id": "run",
+  "cmd": "mkdir -p replies && JARVIS_SAVE=replies cargo run --release -q -- questions/*.wav",
+  "shown": "JARVIS_SAVE=replies cargo run --release -q -- questions/*.wav",
+  "timeout": 600
+ },
+ {
+  "id": "replies",
+  "cmd": "ls -lh replies | tail -n +2 | awk '{print $5, $9}'"
+ },
+ {
+  "id": "keep",
+  "cmd": "rm -rf /home/user/youtube_automation/longform/jarvis-voice/audio && mkdir -p /home/user/youtube_automation/longform/jarvis-voice/audio && cp replies/*.wav questions/*.wav /home/user/youtube_automation/longform/jarvis-voice/audio/"
+ },
+ {
+  "id": "toml",
+  "cmd": "cat Cargo.toml"
+ }
+]

@@ -1,0 +1,68 @@
+{
+ "new": {
+  "cmd": "cargo new jarvis",
+  "out": "    Creating binary (application) `jarvis` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html",
+  "code": 0,
+  "secs": 0.1
+ },
+ "add": {
+  "cmd": "cargo add whisper-rs cpal hound serde_json serde reqwest",
+  "out": "      Adding whisper-rs v0.16.0 to dependencies\n      Adding cpal v0.18.2 to dependencies\n      Adding hound v3.5.1 to dependencies\n      Adding serde_json v1.0.154 to dependencies\n      Adding serde v1.0.229 to dependencies\n      Adding reqwest v0.13.5 to dependencies\n      Adding reqwest v0.13.5",
+  "code": 0,
+  "secs": 1.6
+ },
+ "model": {
+  "cmd": "mkdir -p models && curl -sL -o models/ggml-base.en.bin https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin && ls -lh models | tail -1 | awk '{print $5, $9}'",
+  "out": "142M ggml-base.en.bin",
+  "code": 0,
+  "secs": 8.3
+ },
+ "pull": {
+  "cmd": "ollama pull qwen2.5:1.5b",
+  "out": "success ",
+  "code": 0,
+  "secs": 0.7
+ },
+ "try": {
+  "cmd": "ollama run qwen2.5:1.5b 'In one short sentence: what is Rust?'",
+  "out": "Rust is a systems programming language that emphasizes safety, speed, and concurrency.",
+  "code": 0,
+  "secs": 1.1
+ },
+ "api": {
+  "cmd": "curl -s localhost:11434/api/chat -d '{\"model\": \"qwen2.5:1.5b\", \"stream\": false, \"messages\": [{\"role\": \"user\", \"content\": \"Say hi!\"}]}' | jq .message",
+  "out": "{\n  \"role\": \"assistant\",\n  \"content\": \"Hello! How can I help you today?\"\n}",
+  "code": 0,
+  "secs": 0.6
+ },
+ "build": {
+  "cmd": "cargo build --release 2>&1 | tail -1",
+  "out": "    Finished `release` profile [optimized] target(s) in 52.74s",
+  "code": 0,
+  "secs": 52.8
+ },
+ "run": {
+  "cmd": "JARVIS_SAVE=replies cargo run --release -q -- questions/*.wav",
+  "out": "Jarvis is online. Say \"Jarvis\" to wake me up.\n\n> Playing questions/q1.wav\nYou said: Jarvis, what's the capital of Japan?\nJarvis: The capital of Japan is Tokyo.\n\n> Playing questions/q2.wav\nYou said: Hey, can you hear me?\n(no wake word, staying quiet)\n\n> Playing questions/q3.wav\nYou said: Jarvis, give me one quick tip for learning Rust.\nJarvis: Start by understanding Rust\u2019s memory safety and ownership system to write safer code.\n\n> Playing questions/q4.wav\nYou said: Jarvis, what was my first question?\nJarvis: Your first question was, \"What's the capital of Japan?\"",
+  "code": 0,
+  "secs": 7.7
+ },
+ "replies": {
+  "cmd": "ls -lh replies | tail -n +2 | awk '{print $5, $9}'",
+  "out": "99K reply1.wav\n232K reply2.wav\n172K reply3.wav",
+  "code": 0,
+  "secs": 0.0
+ },
+ "keep": {
+  "cmd": "rm -rf /home/user/youtube_automation/longform/jarvis-voice/audio && mkdir -p /home/user/youtube_automation/longform/jarvis-voice/audio && cp replies/*.wav questions/*.wav /home/user/youtube_automation/longform/jarvis-voice/audio/",
+  "out": "",
+  "code": 0,
+  "secs": 0.0
+ },
+ "toml": {
+  "cmd": "cat Cargo.toml",
+  "out": "[package]\nname = \"jarvis\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\ncpal = \"0.18.2\"\nhound = \"3.5.1\"\nreqwest = { version = \"0.13.5\", default-features = false, features = [\"blocking\", \"json\"] }\nserde = { version = \"1.0.229\", features = [\"derive\"] }\nserde_json = \"1.0.154\"\nwhisper-rs = \"0.16.0\"",
+  "code": 0,
+  "secs": 0.0
+ }
+}
