@@ -1,0 +1,202 @@
+{
+ "day": 18,
+ "topic": "Stack vs heap",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 18",
+ "crate": "memory",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "STACK",
+   "VS HEAP"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "i32",
+     "out": [
+      "stack"
+     ]
+    },
+    {
+     "name": "String",
+     "out": [
+      "heap"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Stack vs Heap in Rust: Where Does a String Live? 🦀 | Rust Day 18 #Shorts",
+  "description": "Stack vs heap in Rust: where your data actually lives, and why a String is split between the two. Rust Day 18 of the Zero to Pro series.\n\n📌 In this short:\n✅ Fixed-size data like an i32 lives on the stack\n✅ A String's text lives on the heap, because it can grow\n✅ On the stack, a String is 3 parts: pointer, length, capacity (24 bytes on 64-bit)\n✅ Growing a String that isn't mut is error E0596: use let mut\n\n💻 Code from the video:\nuse std::mem::size_of_val;\nfn main() {\n    let x: i32 = 5;\n    let s = String::from(\"hello\");\n    println!(\"{x} {s}\");\n    println!(\"len: {}\", s.len());\n    let cap = s.capacity();\n    println!(\"cap: {cap}\");\n    let n = size_of_val(&s);\n    println!(\"stack: {n} bytes\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html\n⏭️ Tomorrow: Move semantics\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #stackvsheap #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 18",
+   "rustlang",
+   "stack vs heap",
+   "rust stack heap",
+   "rust string memory",
+   "rust memory",
+   "string capacity",
+   "E0596",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "items": [
+    {
+     "name": "x",
+     "value": "5",
+     "type": "i32"
+    },
+    {
+     "name": "s",
+     "value": "\"hello\"",
+     "type": "String"
+    }
+   ],
+   "top": "Rust Day 18",
+   "big": "Where's my String?",
+   "sub": [],
+   "say": "Your String lives in two places at once: half on the stack, half on the heap."
+  },
+  {
+   "type": "code",
+   "heading": "Where data lives",
+   "file": "main.rs",
+   "code": "use std::mem::size_of_val;\nfn main() {\n    let x: i32 = 5;\n    let s = String::from(\"hello\");\n    println!(\"{x} {s}\");\n    println!(\"len: {}\", s.len());\n    let cap = s.capacity();\n    println!(\"cap: {cap}\");\n    let n = size_of_val(&s);\n    println!(\"stack: {n} bytes\");\n}",
+   "expect": "5 hello\nlen: 5\ncap: 5\nstack: 24 bytes",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "i32: fixed size, stack",
+     "at": "x is an i32"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "the text goes on the heap",
+     "at": "String from hello"
+    },
+    {
+     "lines": [
+      6,
+      7,
+      8
+     ],
+     "note": "bytes used, bytes reserved",
+     "at": "Length is"
+    },
+    {
+     "lines": [
+      9,
+      10
+     ],
+     "note": "what s takes on the stack",
+     "at": "size of val"
+    }
+   ],
+   "say": "x is an i32: a fixed size, so it lives on the stack. String from hello puts the text on the heap, because a String can grow. Length is the bytes in use. Capacity is the bytes reserved. And size of val shows what s itself takes on the stack.",
+   "captions": "x is an i32: a fixed size, so it lives on the stack. String::from(\"hello\") puts the text on the heap, because a String can grow. len() is the bytes in use. capacity() is the bytes reserved. And size_of_val shows what s itself takes on the stack."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "24 = pointer + len + cap",
+   "say": "Run it: five hello, length five, capacity five, and twenty four bytes on the stack."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "s on the stack",
+   "items": [
+    {
+     "name": "ptr",
+     "value": "→ heap",
+     "plain": true
+    },
+    {
+     "name": "len",
+     "value": "5",
+     "plain": true
+    },
+    {
+     "name": "cap",
+     "value": "5",
+     "plain": true
+    }
+   ],
+   "say": "Why twenty four? On the stack, s is three parts: a pointer to the heap, a length, and a capacity. Eight bytes each."
+  },
+  {
+   "type": "visual",
+   "visual": "layers",
+   "heading": "Stack vs heap",
+   "layers": [
+    "Heap: any size",
+    "Stack: fixed size"
+   ],
+   "highlight": 1,
+   "say": "The stack is fast, but everything on it needs a known, fixed size. The heap fits anything, but you follow a pointer to get there."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "growing a String that isn't mut",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hi\");\n    s.push_str(\" there\");\n}",
+   "highlight": [
+    3
+   ],
+   "expect_error": "E0596",
+   "say": "Common mistake: growing a String that isn't mut."
+  },
+  {
+   "type": "run",
+   "heading": "s is not mut",
+   "from_code": 5,
+   "caption": "fix: let mut s",
+   "say": "Error E zero five nine six: cannot borrow s as mutable. The heap can grow, but you must say let mut s.",
+   "captions": "Error E0596: cannot borrow s as mutable. The heap can grow, but you must say let mut s."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Fixed size: stack",
+    "String text: heap",
+    "s = ptr + len + cap",
+    "Grow it? let mut"
+   ],
+   "say": "Recap: fixed sizes on the stack, String text on the heap, and three parts on the stack pointing to it."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 18 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Move",
+    "semantics"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: move semantics. Follow for daily Rust!"
+  }
+ ]
+}

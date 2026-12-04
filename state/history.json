@@ -198,6 +198,18 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "day": 18,
+   "topic": "Stack vs heap",
+   "title": "Stack vs Heap in Rust: Where Does a String Live? 🦀 | Rust Day 18 #Shorts",
+   "url": null,
+   "uplika_post": "post_2c19ec81cac15aa6",
+   "publishAt": "2026-12-04T13:35:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+   ]
   }
  ]
 }
