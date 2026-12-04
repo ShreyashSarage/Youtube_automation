@@ -204,9 +204,9 @@
    "day": 18,
    "topic": "Stack vs heap",
    "title": "Stack vs Heap in Rust: Where Does a String Live? 🦀 | Rust Day 18 #Shorts",
-   "url": null,
+   "url": "https://www.youtube.com/watch?v=nA-rjpCu2hc",
    "uplika_post": "post_2c19ec81cac15aa6",
-   "publishAt": "2026-12-04T13:35:00+05:30",
+   "publishAt": "2026-12-04T13:35:11+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
@@ -216,7 +216,7 @@
    "day": 19,
    "topic": "Move semantics",
    "title": "What is a Move in Rust? Why s1 Stops Working (E0382) 🦀 | Rust Day 19 #Shorts",
-   "url": null,
+   "url": "https://www.youtube.com/watch?v=TnEq9JGn2Zk",
    "uplika_post": "post_7cf6fcbf68ad16c2",
    "publishAt": "2026-12-05T10:00:00+05:30",
    "sources": [
