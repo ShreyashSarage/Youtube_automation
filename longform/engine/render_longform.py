@@ -215,13 +215,23 @@ def schedule():
         else:
             cur = start + 1.0
         dur = max(vdur + 1.0, cur - start + 0.8)
+        clips = []  # real audio clips (e.g. a recorded question, then the program's own spoken reply) after the narration
+        if sh.get("clips"):
+            import soundfile as sf
+            off = max(vdur + 0.7, cur - start + 0.3)
+            for c in sh["clips"]:
+                ca, csr = sf.read(os.path.join(HERE, c["file"]), dtype="float32")
+                if ca.ndim > 1: ca = ca.mean(1)
+                rms = float(np.sqrt(np.mean(ca ** 2))) or 1.0; ca = ca * (c.get("rms", 0.07) / rms)  # match the narration level
+                clips.append(dict(a=ca, sr=csr, off=off, text=c.get("text", ""))); off += len(ca) / csr + c.get("gap", 0.6)
+            dur = max(dur, off + 0.8)
         voice2 = None; voff2 = 0.0
         if sh.get("say2"):
             a2, sr2 = voice_for(sh["say2"], sh["id"] + "_2"); voff2 = max(cur - start + 0.3, vdur + 0.8)
             voice2 = (a2, sr2); dur = max(dur, voff2 + len(a2) / sr2 + 1.4)
         if scene == "title" and sh.get("outro"): dur += 2.0
         vo = 0.5 + (LEAD_IN if si == 0 else 0.0); dur += vo - 0.5
-        SHOTS.append(dict(start=start, dur=dur, shot=sh, voice=(a, sr), voice2=voice2, voff2=voff2, vo=vo))
+        SHOTS.append(dict(start=start, dur=dur, shot=sh, voice=(a, sr), voice2=voice2, voff2=voff2, vo=vo, clips=clips))
         t = start + dur
     return t
 
@@ -879,6 +889,8 @@ def build_audio():
         if s.get("voice2"):
             a2, sr2 = s["voice2"]; a2 = rs(a2, sr2)
             j0 = int((s["start"] + s["vo"] + s["voff2"]) * SR); voice[j0:j0 + len(a2)] += a2[: max(0, N - j0)]
+        for c in s.get("clips", []):
+            a3 = rs(c["a"], c["sr"]); j0 = int((s["start"] + s["vo"] + c["off"]) * SR); voice[j0:j0 + len(a3)] += a3[: max(0, N - j0)]
     r = np.random.default_rng(5); fx = np.zeros(N, np.float32)
     lp = lambda x, f: sosfilt(butter(2, f, "low", fs=SR, output="sos"), x); hp = lambda x, f: sosfilt(butter(2, f, "high", fs=SR, output="sos"), x)
     clicks = [hp(r.standard_normal(900), 1800) * np.exp(-np.arange(900) / 90) * 0.05 for _ in range(6)]
@@ -930,6 +942,7 @@ def write_srt():
     for s in SHOTS:
         segs.append((s["voice"], s["start"] + s["vo"], caption_text(s["shot"]["say"])))
         if s.get("voice2"): segs.append((s["voice2"], s["start"] + s["vo"] + s["voff2"], caption_text(s["shot"]["say2"])))
+        segs += [((c["a"], c["sr"]), s["start"] + s["vo"] + c["off"], c["text"]) for c in s.get("clips", []) if c["text"]]
     for (a, sr), a0, say in segs:
         dur = len(a) / sr
         sents = re.split(r"(?<=[.!?])\s+", say); chunks = []
