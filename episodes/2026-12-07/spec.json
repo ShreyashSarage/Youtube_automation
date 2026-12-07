@@ -1,0 +1,203 @@
+{
+ "day": 20,
+ "topic": "Copy vs Clone",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 20",
+ "crate": "copies",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "COPY",
+   "VS CLONE"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "let y = x",
+     "out": [
+      "copy"
+     ]
+    },
+    {
+     "name": "s1.clone()",
+     "out": [
+      "deep copy"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Copy vs Clone in Rust: Why Integers Don't Move 🦀 | Rust Day 20 #Shorts",
+  "description": "Copy vs clone in Rust: why let y = x keeps x valid for integers, and how .clone() makes a real copy of a String. Rust Day 20 of the Zero to Pro series.\n\n📌 In this short:\n✅ Integers, bool, char and floats are Copy: assigning them copies the value, no move\n✅ .clone() deep-copies a String, heap text included, so both stay valid\n✅ A tuple is Copy only if everything inside is Copy: (i32, String) moves\n✅ Using the moved tuple is error E0382\n\n💻 Code from the video:\nfn main() {\n    let x = 5;\n    let y = x;\n    println!(\"x = {x}, y = {y}\");\n    let s1 = String::from(\"hi\");\n    let s2 = s1.clone();\n    println!(\"{s1} and {s2}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html\n⏭️ Tomorrow: Ownership & functions\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #ownership #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 20",
+   "rustlang",
+   "rust copy",
+   "rust clone",
+   "copy vs clone",
+   "copy trait",
+   "rust ownership",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "items": [
+    {
+     "name": "x",
+     "value": "5",
+     "type": "i32"
+    },
+    {
+     "name": "y",
+     "value": "5",
+     "type": "i32"
+    }
+   ],
+   "top": "Rust Day 20",
+   "big": "Why does x still work?",
+   "sub": [],
+   "say": "Copy a number, and both still work. Copy a String, and the first one dies. Why?"
+  },
+  {
+   "type": "code",
+   "heading": "Copy and clone",
+   "file": "main.rs",
+   "code": "fn main() {\n    let x = 5;\n    let y = x;\n    println!(\"x = {x}, y = {y}\");\n    let s1 = String::from(\"hi\");\n    let s2 = s1.clone();\n    println!(\"{s1} and {s2}\");\n}",
+   "expect": "x = 5, y = 5\nhi and hi",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "an i32 is copied, not moved",
+     "at": "let y equals x"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "x is still valid",
+     "at": "both work"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "clone: copies the heap text",
+     "at": "clone"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "two owners, two Strings",
+     "at": "Now s1"
+    }
+   ],
+   "say": "let y equals x. An integer lives fully on the stack, so Rust just copies it. Both work. For a String, call clone. That copies the heap text too. Now s1 and s2 each own their own String.",
+   "captions": "let y = x. An integer lives fully on the stack, so Rust just copies it. Both work. For a String, call .clone(). That copies the heap text too. Now s1 and s2 each own their own String."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "no moves, no errors",
+   "say": "Run it: x is five, y is five, and hi and hi."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "clone = a real copy",
+   "items": [
+    {
+     "name": "s1",
+     "value": "\"hi\"",
+     "type": "String"
+    },
+    {
+     "name": "s2",
+     "value": "\"hi\"",
+     "type": "String"
+    }
+   ],
+   "say": "With clone, there are two separate copies of the text on the heap. When you see clone, it might be slow: it copies everything."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Copy types",
+   "root": "Copy",
+   "children": [
+    {
+     "name": "int"
+    },
+    {
+     "name": "float"
+    },
+    {
+     "name": "char"
+    },
+    {
+     "name": "bool"
+    }
+   ],
+   "say": "Which types are Copy? Simple values that live on the stack: integers, floats, char and bool."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "a tuple with a String inside",
+   "file": "main.rs",
+   "code": "fn main() {\n    let a = (1, 2);\n    let b = a;\n    let s = String::from(\"hi\");\n    let c = (1, s);\n    let d = c;\n    println!(\"{a:?} {c:?}\");\n}",
+   "highlight": [
+    7
+   ],
+   "expect_error": "E0382",
+   "say": "Common mistake: thinking every tuple is Copy."
+  },
+  {
+   "type": "run",
+   "heading": "c was moved",
+   "from_code": 5,
+   "quiet": true,
+   "say": "Error E zero three eight two. a is fine, it's two integers. But c holds a String, so let d equals c moved it.",
+   "captions": "Error E0382. a is fine, it's two integers. But c holds a String, so let d = c moved it."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Integers, bool, char: Copy",
+    "String: moves",
+    ".clone() = deep copy",
+    "Tuple Copy if all parts are"
+   ],
+   "say": "Recap: simple stack values are Copy. A String moves, unless you clone it. And a tuple is Copy only if all its parts are."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 20 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Ownership",
+    "& functions"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: ownership and functions. Follow for daily Rust!"
+  }
+ ]
+}
