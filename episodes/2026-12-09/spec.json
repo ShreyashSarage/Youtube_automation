@@ -1,0 +1,184 @@
+{
+ "day": 22,
+ "topic": "References & borrowing",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 22",
+ "crate": "borrow",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "BORROW",
+   "WITH &"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "count(&s1)",
+     "out": [
+      "read"
+     ]
+    },
+    {
+     "name": "s1",
+     "out": [
+      "valid"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What is a Reference in Rust? Borrowing with & Explained 🦀 | Rust Day 22 #Shorts",
+  "description": "What is a reference in Rust: how &s1 lets a function borrow a String without taking ownership, so s1 still works after the call. Rust Day 22 of the Zero to Pro series.\n\n📌 In this short:\n✅ &s1 creates a reference: it points to s1 but does not own it\n✅ A function that takes &String borrows the value, nothing is moved or dropped\n✅ References are read-only by default: changing a borrowed String is error E0596\n✅ Rust guarantees a reference always points to a valid value\n\n💻 Code from the video (→ means the arrow, minus then greater-than):\nfn main() {\n    let s1 = String::from(\"hi\");\n    let n = count(&s1);\n    println!(\"{s1} is {n} long\");\n}\nfn count(s: &String) → usize {\n    s.len()\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html\n⏭️ Tomorrow: Mutable references\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #borrowing #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 22",
+   "rustlang",
+   "rust references",
+   "rust borrowing",
+   "references and borrowing",
+   "rust ownership",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "ownership",
+   "mode": "borrow",
+   "a": "s1",
+   "b": "s",
+   "value": "\"hi\"",
+   "note": "&s1 borrows",
+   "top": "Rust Day 22",
+   "big": "Borrow it?",
+   "sub": [],
+   "say": "Pass a String to a function and still use it after? One ampersand does it.",
+   "captions": "Pass a String to a function and still use it after? One & does it."
+  },
+  {
+   "type": "code",
+   "heading": "Borrow with &",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s1 = String::from(\"hi\");\n    let n = count(&s1);\n    println!(\"{s1} is {n} long\");\n}\nfn count(s: &String) -> usize {\n    s.len()\n}",
+   "expect": "hi is 2 long",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "s1 owns the String",
+     "at": "s1 owns"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "&s1: a reference, no move",
+     "at": "Calling count"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "&String: a borrowed String",
+     "at": "The parameter type"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "read through the reference",
+     "at": "reads through"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "s1 is still valid",
+     "at": "so s1 still works"
+    }
+   ],
+   "say": "s1 owns the String hi. Calling count of ampersand s1 passes a reference: it points to s1, but doesn't own it. The parameter type is ampersand String. s dot len reads through the reference. Nothing is dropped when the function ends, so s1 still works.",
+   "captions": "s1 owns the String \"hi\". Calling count(&s1) passes a reference: it points to s1, but doesn't own it. The parameter type is &String. s.len() reads through the reference. Nothing is dropped when the function ends, so s1 still works."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "s1 still works",
+   "say": "Run it: hi is two long."
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "mode": "borrow",
+   "heading": "Borrowing",
+   "a": "s1",
+   "b": "s",
+   "value": "\"hi\"",
+   "note": "s points to s1, owns nothing",
+   "say": "This is called borrowing. s1 keeps ownership; s just points to it. When you're done, you give it back."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "changing a borrowed String",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hi\");\n    change(&s);\n}\nfn change(t: &String) {\n    t.push_str(\"!\");\n}",
+   "highlight": [
+    6
+   ],
+   "expect_error": "E0596",
+   "say": "Common mistake: trying to change something you borrowed.",
+   "captions": "Common mistake: trying to change something you borrowed."
+  },
+  {
+   "type": "run",
+   "heading": "Read-only borrow",
+   "from_code": 4,
+   "quiet": true,
+   "say": "Error E zero five nine six. A plain reference is read-only, so t can't change the String.",
+   "captions": "Error E0596. A plain reference is read-only, so t can't change the String."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Always valid",
+   "label": "a reference never dangles",
+   "say": "A reference is like a pointer, but Rust guarantees it always points to a valid value."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "&s1 = a reference",
+    "Borrowing: no move",
+    "Owner stays valid",
+    "Read-only by default"
+   ],
+   "say": "Recap: ampersand makes a reference. Borrowing doesn't move. The owner stays valid. And references are read-only by default.",
+   "captions": "Recap: & makes a reference. Borrowing doesn't move. The owner stays valid. And references are read-only by default."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 22 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Mutable",
+    "references"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: mutable references, so you can change what you borrow. Follow for daily Rust!"
+  }
+ ]
+}

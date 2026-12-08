@@ -246,6 +246,18 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
+  },
+  {
+   "date": "2026-12-09",
+   "day": 22,
+   "topic": "References & borrowing",
+   "title": "What is a Reference in Rust? Borrowing with & Explained 🦀 | Rust Day 22 #Shorts",
+   "url": "https://www.youtube.com/watch?v=IRmwpivAqdA",
+   "uplika_post": "post_0d52859583f9cfba",
+   "publishAt": "2026-12-09T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+   ]
   }
  ]
 }
