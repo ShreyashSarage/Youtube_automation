@@ -258,6 +258,102 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
    ]
+  },
+  {
+   "date": "2026-12-10",
+   "day": 23,
+   "topic": "Mutable references",
+   "title": "Rust Mutable References (&mut) and Error E0499 Explained 🦀 | Rust Day 23 #Shorts",
+   "url": "https://www.youtube.com/watch?v=cXtwFOtmWEk",
+   "uplika_post": "post_b57370fbdc020129",
+   "publishAt": "2026-12-10T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+   ]
+  },
+  {
+   "date": "2026-12-11",
+   "day": 24,
+   "topic": "No dangling references",
+   "title": "What is a Dangling Reference in Rust? (Error E0106) 🦀 | Rust Day 24 #Shorts",
+   "url": "https://www.youtube.com/watch?v=kHTMnIix8wY",
+   "uplika_post": "post_4f095924e41739b2",
+   "publishAt": "2026-12-11T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+   ]
+  },
+  {
+   "date": "2026-12-12",
+   "day": 25,
+   "topic": "Slices",
+   "title": "Rust Slices Explained: &str and &s[0..2] 🦀 | Rust Day 25 #Shorts",
+   "url": "https://www.youtube.com/watch?v=SLjtNGEXY-w",
+   "uplika_post": "post_9aeb4bbd871e79e9",
+   "publishAt": "2026-12-12T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-03-slices.html"
+   ]
+  },
+  {
+   "date": "2026-12-13",
+   "day": 26,
+   "topic": "String vs &str",
+   "title": "String vs &str in Rust: What's the Difference? 🦀 | Rust Day 26 #Shorts",
+   "url": "https://www.youtube.com/watch?v=XCxS2F0u4J8",
+   "uplika_post": "post_b2e55e6e952c869c",
+   "publishAt": "2026-12-13T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-02-strings.html"
+   ]
+  },
+  {
+   "date": "2026-12-14",
+   "day": 27,
+   "topic": "Working with Strings",
+   "title": "How to Use Strings in Rust: push_str, format!, chars 🦀 | Rust Day 27 #Shorts",
+   "url": "https://www.youtube.com/watch?v=I8uTULS8_Cg",
+   "uplika_post": "post_6f6079570e702ccc",
+   "publishAt": "2026-12-14T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-02-strings.html"
+   ]
+  },
+  {
+   "date": "2026-12-15",
+   "day": 28,
+   "topic": "Structs",
+   "title": "How to Use Structs in Rust (Field Shorthand, ..update) 🦀 | Rust Day 28 #Shorts",
+   "url": "https://www.youtube.com/watch?v=3cdBuCNoPls",
+   "uplika_post": "post_b7fbb9a9b3fdc6e8",
+   "publishAt": "2026-12-15T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+   ]
+  },
+  {
+   "date": "2026-12-16",
+   "day": 29,
+   "topic": "Tuple structs & unit structs",
+   "title": "Tuple Structs and Unit Structs in Rust (Newtype) 🦀 | Rust Day 29 #Shorts",
+   "url": "https://www.youtube.com/watch?v=8Cc8nqN52Us",
+   "uplika_post": "post_91896a34323a603c",
+   "publishAt": "2026-12-16T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+   ]
+  },
+  {
+   "date": "2026-12-17",
+   "day": 30,
+   "topic": "Methods with impl",
+   "title": "How to Write Methods in Rust (impl, &self) 🦀 | Rust Day 30 #Shorts",
+   "url": "https://www.youtube.com/watch?v=IDaeMfRZgv0",
+   "uplika_post": "post_5b8158361b3485e8",
+   "publishAt": "2026-12-17T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+   ]
   }
  ]
 }
