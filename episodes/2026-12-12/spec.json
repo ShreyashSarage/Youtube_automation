@@ -1,0 +1,216 @@
+{
+ "day": 25,
+ "topic": "Slices",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 25",
+ "crate": "slices",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-03-slices.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "SLICES",
+   "IN RUST"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "&s[0..2]",
+     "out": [
+      "he"
+     ]
+    },
+    {
+     "name": "&s[3..]",
+     "out": [
+      "lo"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Slices Explained: &str and &s[0..2] 🦀 | Rust Day 25 #Shorts",
+  "description": "Rust slices explained: how &s[0..2] borrows part of a String without copying, why its type is &str, and how array slices work. Rust Day 25 of the Zero to Pro series.\n\n📌 In this short:\n✅ &s[0..2] is a string slice: a reference to part of a String\n✅ The start is included, the end is not; [3..] runs to the end\n✅ Array slices work the same: &a[1..3]\n✅ You can't clear a String while a slice of it is in use (E0502)\n\n💻 Code from the video:\nfn main() {\n    let s = String::from(\"hello\");\n    let he = &s[0..2];\n    let lo = &s[3..];\n    println!(\"{he} {lo}\");\n    let a = [1, 2, 3, 4];\n    let mid = &a[1..3];\n    println!(\"{mid:?}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-03-slices.html\n⏭️ Tomorrow: String vs &str\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #slices #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 25",
+   "rustlang",
+   "rust slices",
+   "rust string slice",
+   "rust &str",
+   "rust array slice",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "pipeline",
+   "top": "Rust Day 25",
+   "big": "Slice it?",
+   "sub": [],
+   "say": "Need just part of a String, without copying it? That's a slice.",
+   "stages": [
+    {
+     "name": "\"hello\"",
+     "out": [
+      "h",
+      "e",
+      "l",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "name": "&s[0..2]",
+     "out": [
+      "h",
+      "e"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "String slices",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hello\");\n    let he = &s[0..2];\n    let lo = &s[3..];\n    println!(\"{he} {lo}\");\n    let a = [1, 2, 3, 4];\n    let mid = &a[1..3];\n    println!(\"{mid:?}\");\n}",
+   "say": "ampersand s, zero dot dot two, is a string slice: a reference to bytes zero and one. The start is included, the end is not. three dot dot runs to the end. Arrays work too: ampersand a, one dot dot three, gives two and three.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "bytes 0 and 1",
+     "at": "zero dot dot two"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "[3..] = from 3 to the end",
+     "at": "three dot dot runs"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "an array slice",
+     "at": "Arrays work too"
+    }
+   ],
+   "expect": "he lo\n[2, 3]",
+   "captions": "&s[0..2] is a string slice: a reference to bytes 0 and 1. The start is included, the end is not. [3..] runs to the end. Arrays work too: &a[1..3] gives 2 and 3."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: he, lo, and two, three.",
+   "caption": "no text was copied",
+   "captions": "Run it: he, lo, and [2, 3]."
+  },
+  {
+   "type": "visual",
+   "visual": "pipeline",
+   "heading": "A view, not a copy",
+   "say": "A slice doesn't copy anything. It stores where it starts and how long it is.",
+   "stages": [
+    {
+     "name": "\"hello\"",
+     "out": [
+      "h",
+      "e",
+      "l",
+      "l",
+      "o"
+     ]
+    },
+    {
+     "name": "[0..2]",
+     "out": [
+      "h",
+      "e"
+     ]
+    },
+    {
+     "name": "[3..]",
+     "out": [
+      "l",
+      "o"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut s = String::new();\n    s.push_str(\"hello\");\n    let w = &s[0..2];\n    s.clear();\n    println!(\"{w}\");\n}",
+   "say": "Common mistake: clearing a String while a slice of it is still in use.",
+   "sub": "clear() while sliced",
+   "expect_error": "E0502",
+   "highlight": [
+    5
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Still borrowed",
+   "from_code": 4,
+   "say": "Error E zero five zero two. w borrows s, so clear, which needs a mutable borrow, is refused. The slice can never point at erased text.",
+   "quiet": true,
+   "captions": "Error E0502. w borrows s, so clear(), which needs a mutable borrow, is refused. The slice can never point at erased text."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "The &str type",
+   "say": "A string slice has the type ampersand str. And string literals? They're slices too, pointing into your program.",
+   "items": [
+    {
+     "name": "he",
+     "value": "\"he\"",
+     "type": "&str"
+    },
+    {
+     "name": "s",
+     "value": "\"hello\"",
+     "type": "String"
+    }
+   ],
+   "captions": "A string slice has the type &str. And string literals? They're slices too, pointing into your program."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "&s[0..2]: bytes 0 and 1",
+    "&str = a string slice",
+    "&a[1..3]: array slice",
+    "No clear() while sliced"
+   ],
+   "say": "Recap: a slice borrows part of a String or array. Its type is ampersand str. No copying.",
+   "captions": "Recap: a slice borrows part of a String or array. Its type is &str. No copying."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 25 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: String",
+    "vs &str"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: String versus ampersand str, and when to use which. Follow for daily Rust!"
+  }
+ ]
+}

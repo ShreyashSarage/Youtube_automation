@@ -1,0 +1,194 @@
+{
+ "day": 29,
+ "topic": "Tuple structs & unit structs",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 29",
+ "crate": "tuple_structs",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch05-01-defining-structs.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "TUPLE",
+   "STRUCTS"
+  ],
+  "visual": "layers",
+  "params": {
+   "layers": [
+    "u32",
+    "Meters(u32)",
+    "type checked"
+   ],
+   "highlight": 1
+  }
+ },
+ "youtube": {
+  "title": "Tuple Structs and Unit Structs in Rust (Newtype) 🦀 | Rust Day 29 #Shorts",
+  "description": "Tuple structs and unit structs in Rust: structs without field names, structs with no fields, and the newtype idea for safer types. Rust Day 29 of the Zero to Pro series.\n\n📌 In this short:\n✅ A tuple struct names the whole tuple: struct Point(i32, i32);\n✅ Read its parts by position: p.0, p.1\n✅ A unit struct has no fields: struct Marker;\n✅ Newtype: Meters(u32) and Feet(u32) are different types, so mixing them is error E0308\n\n💻 Code from the video:\nstruct Point(i32, i32);\nstruct Meters(u32);\nstruct Marker;\nfn main() {\n    let p = Point(3, 4);\n    let d = Meters(100);\n    let _m = Marker;\n    println!(\"{} {}\", p.0, p.1);\n    println!(\"{} m\", d.0);\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch05-01-defining-structs.html\n⏭️ Tomorrow: Methods with impl\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #structs #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 29",
+   "rustlang",
+   "rust tuple struct",
+   "rust unit struct",
+   "rust newtype",
+   "rust structs",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "top": "Rust Day 29",
+   "big": "No names?",
+   "sub": [],
+   "say": "A struct without field names? Rust has those, and even structs with no fields at all.",
+   "items": [
+    {
+     "name": "p",
+     "value": "Point(3, 4)",
+     "plain": true
+    },
+    {
+     "name": "m",
+     "value": "Marker",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Tuple & unit structs",
+   "file": "main.rs",
+   "code": "struct Point(i32, i32);\nstruct Meters(u32);\nstruct Marker;\nfn main() {\n    let p = Point(3, 4);\n    let d = Meters(100);\n    let _m = Marker;\n    println!(\"{} {}\", p.0, p.1);\n    println!(\"{} m\", d.0);\n}",
+   "say": "A tuple struct has a name, but no field names: Point holds two i32s. Read the parts with dot zero and dot one. Meters wraps one number: that's the newtype idea. And Marker is a unit struct, with no fields at all.",
+   "steps": [
+    {
+     "lines": [
+      1,
+      5
+     ],
+     "note": "a named tuple",
+     "at": "A tuple struct"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "fields by position",
+     "at": "dot zero"
+    },
+    {
+     "lines": [
+      2,
+      6
+     ],
+     "note": "newtype: wrap one value",
+     "at": "Meters wraps"
+    },
+    {
+     "lines": [
+      3,
+      7
+     ],
+     "note": "unit struct: no fields",
+     "at": "Marker is a unit struct"
+    }
+   ],
+   "expect": "3 4\n100 m",
+   "captions": "A tuple struct has a name, but no field names: Point holds two i32s. Read the parts with .0 and .1. Meters wraps one number: that's the newtype idea. And Marker is a unit struct, with no fields at all."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: three four, and one hundred meters.",
+   "caption": "fields by position",
+   "captions": "Run it: 3 4, and 100 m."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "Fields by position",
+   "say": "Fields are reached by position, like a tuple. But Point is its own type, not just any pair of numbers.",
+   "items": [
+    {
+     "name": "p.0",
+     "value": "3",
+     "plain": true
+    },
+    {
+     "name": "p.1",
+     "value": "4",
+     "plain": true
+    },
+    {
+     "name": "d.0",
+     "value": "100",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "struct Meters(u32);\nstruct Feet(u32);\nfn walk(_m: Meters) {}\nfn main() {\n    walk(Feet(5));\n}",
+   "say": "Common mistake: thinking same-shaped types are interchangeable.",
+   "sub": "Feet is not Meters",
+   "expect_error": "E0308",
+   "highlight": [
+    5
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Mismatched types",
+   "from_code": 4,
+   "say": "Error E zero three zero eight: expected Meters, found Feet. Both wrap a u32, but they're different types. No mixing units by accident.",
+   "quiet": true,
+   "captions": "Error E0308: expected Meters, found Feet. Both wrap a u32, but they're different types. No mixing units by accident."
+  },
+  {
+   "type": "visual",
+   "visual": "layers",
+   "heading": "The newtype idea",
+   "say": "Wrapping a value in a one-field tuple struct gives it a new name and a new type the compiler checks.",
+   "layers": [
+    "u32",
+    "Meters(u32)",
+    "type checked"
+   ],
+   "highlight": 1
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "struct P(i32, i32);",
+    "Read with .0 and .1",
+    "struct Marker; no fields",
+    "Newtype: same data, new type"
+   ],
+   "say": "Recap: tuple structs read by position, unit structs have no fields, and newtypes keep units apart."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 29 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Methods",
+    "with impl"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: methods with impl. Follow for daily Rust!"
+  }
+ ]
+}

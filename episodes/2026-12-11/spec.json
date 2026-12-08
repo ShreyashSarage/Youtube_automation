@@ -1,0 +1,169 @@
+{
+ "day": 24,
+ "topic": "No dangling references",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 24",
+ "crate": "dangle",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "DANGLING",
+   "REFS?"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "return &s",
+     "out": [
+      "E0106"
+     ]
+    },
+    {
+     "name": "return s",
+     "out": [
+      "ok"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What is a Dangling Reference in Rust? (Error E0106) 🦀 | Rust Day 24 #Shorts",
+  "description": "What is a dangling reference in Rust: why returning a reference to a local variable fails with E0106, and the fix: return the owned value. Rust Day 24 of the Zero to Pro series.\n\n📌 In this short:\n✅ A local String is dropped when its function ends\n✅ So a reference to it can't be returned: Rust stops it with error E0106\n✅ The fix: return the String itself, which moves ownership to the caller\n✅ Rust guarantees references never point at freed memory\n\n💻 Code from the video (→ means the arrow, minus then greater-than):\nfn main() {\n    let s = no_dangle();\n    println!(\"{s}\");\n}\nfn no_dangle() → String {\n    let s = String::from(\"hi\");\n    s\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html\n⏭️ Tomorrow: Slices\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #borrowing #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 24",
+   "rustlang",
+   "rust dangling reference",
+   "E0106",
+   "rust references",
+   "rust ownership",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "shield",
+   "top": "Rust Day 24",
+   "big": "Return &s?",
+   "sub": [],
+   "say": "Return a reference to a local variable? In C that's a bug. Rust won't compile it.",
+   "label": "no dangling pointers"
+  },
+  {
+   "type": "code",
+   "heading": "Return the owner",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = no_dangle();\n    println!(\"{s}\");\n}\nfn no_dangle() -> String {\n    let s = String::from(\"hi\");\n    s\n}",
+   "say": "no dangle builds a String inside the function. Returning s moves ownership out to main, so the text lives on. Nothing is freed until main's s goes out of scope.",
+   "steps": [
+    {
+     "lines": [
+      6
+     ],
+     "note": "a local String",
+     "at": "builds a String"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "return s: ownership moves out",
+     "at": "Returning s"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "main owns it now",
+     "at": "out to main"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "still valid here",
+     "at": "Nothing is freed"
+    }
+   ],
+   "expect": "hi",
+   "captions": "no_dangle() builds a String inside the function. Returning s moves ownership out to main, so the text lives on. Nothing is freed until main's s goes out of scope."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: hi.",
+   "caption": "the String moved out safely"
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "heading": "Moved out",
+   "say": "Ownership moves out of the function, so the heap text isn't dropped when the function ends.",
+   "a": "local s",
+   "b": "main s",
+   "value": "\"hi\"",
+   "note": "returned: main owns it"
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let r = dangle();\n}\nfn dangle() -> &String {\n    let s = String::from(\"hi\");\n    &s\n}",
+   "say": "Common mistake: returning a reference to a local String.",
+   "sub": "returning &s",
+   "expect_error": "E0106",
+   "highlight": [
+    4,
+    6
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Missing lifetime",
+   "from_code": 4,
+   "say": "Error E zero one zero six, missing lifetime specifier. s is dropped when dangle ends, so the reference would point at freed memory. The fix: return the String itself.",
+   "quiet": true,
+   "captions": "Error E0106, missing lifetime specifier. s is dropped when dangle() ends, so the reference would point at freed memory. The fix: return the String itself."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Always valid",
+   "say": "That's Rust's guarantee: a reference can never outlive the data it points to.",
+   "label": "no dangling references"
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Locals drop at the end",
+    "&local can't escape",
+    "Return the owned value",
+    "Dangling: E0106"
+   ],
+   "say": "Recap: local values are dropped when the function ends. A reference to them can't escape. Return the owned value instead."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 24 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Slices"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: slices, a reference to part of a String. Follow for daily Rust!"
+  }
+ ]
+}

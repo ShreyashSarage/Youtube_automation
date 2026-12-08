@@ -1,0 +1,204 @@
+{
+ "day": 26,
+ "topic": "String vs &str",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 26",
+ "crate": "strs",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-02-strings.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "STRING",
+   "VS &STR"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "String",
+     "out": [
+      "owns"
+     ]
+    },
+    {
+     "name": "&str",
+     "out": [
+      "borrows"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "String vs &str in Rust: What's the Difference? 🦀 | Rust Day 26 #Shorts",
+  "description": "String vs &str in Rust: String owns its text and can grow, &str borrows text. When to use which, and how to convert. Rust Day 26 of the Zero to Pro series.\n\n📌 In this short:\n✅ String is owned and growable; &str is a borrowed string slice\n✅ .to_string() or String::from turns a &str into a String\n✅ A function taking &str accepts both: &String turns into &str automatically\n✅ A literal is a &str, so let s: String = \"hi\" is error E0308\n\n💻 Code from the video:\nfn main() {\n    let a: &str = \"hi\";\n    let mut b = a.to_string();\n    b.push_str(\"!\");\n    greet(&b);\n    greet(a);\n}\nfn greet(name: &str) {\n    println!(\"hey {name}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-02-strings.html\n⏭️ Tomorrow: Working with Strings\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #strings #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 26",
+   "rustlang",
+   "string vs str",
+   "rust string",
+   "rust &str",
+   "rust strings",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "top": "Rust Day 26",
+   "big": "Which one?",
+   "sub": [],
+   "say": "Rust has two string types, String and ampersand str. Which one do you use?",
+   "items": [
+    {
+     "name": "a",
+     "value": "\"hi\"",
+     "type": "&str"
+    },
+    {
+     "name": "b",
+     "value": "\"hi\"",
+     "type": "String"
+    }
+   ],
+   "captions": "Rust has two string types, String and &str. Which one do you use?"
+  },
+  {
+   "type": "code",
+   "heading": "String and &str",
+   "file": "main.rs",
+   "code": "fn main() {\n    let a: &str = \"hi\";\n    let mut b = a.to_string();\n    b.push_str(\"!\");\n    greet(&b);\n    greet(a);\n}\nfn greet(name: &str) {\n    println!(\"hey {name}\");\n}",
+   "say": "a is a string slice, type ampersand str: borrowed, fixed text. to string makes an owned String you can grow, so push str works. greet takes ampersand str, and ampersand b works too: Rust turns ampersand String into ampersand str.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "&str: borrowed text",
+     "at": "a is a string slice"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "String: owned copy",
+     "at": "to string makes"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "a String can grow",
+     "at": "push str works"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "take &str in params",
+     "at": "greet takes"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "&String works as &str",
+     "at": "ampersand b works"
+    }
+   ],
+   "expect": "hey hi!\nhey hi",
+   "captions": "a is a string slice, type &str: borrowed, fixed text. .to_string() makes an owned String you can grow, so push_str works. greet takes &str, and &b works too: Rust turns &String into &str."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: hey hi bang, and hey hi.",
+   "caption": "one function, both types",
+   "captions": "Run it: hey hi!, and hey hi."
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "heading": "Owned vs borrowed",
+   "say": "A String owns its heap text. An ampersand str just borrows text that something else owns.",
+   "mode": "borrow",
+   "a": "b",
+   "b": "name",
+   "value": "\"hi!\"",
+   "note": "&str borrows from a String",
+   "captions": "A String owns its heap text. A &str just borrows text that something else owns."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s: String = \"hi\";\n    println!(\"{s}\");\n}",
+   "say": "Common mistake: putting a string literal in a String variable.",
+   "sub": "a literal is a &str",
+   "expect_error": "E0308",
+   "highlight": [
+    2
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Mismatched types",
+   "from_code": 4,
+   "say": "Error E zero three zero eight: expected String, found ampersand str. The fix is right there: add to string.",
+   "quiet": true,
+   "captions": "Error E0308: expected String, found &str. The fix is right there: add .to_string()."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "Rule of thumb",
+   "say": "Rule of thumb: store a String when you own the data. Take ampersand str in parameters, so callers can pass either.",
+   "items": [
+    {
+     "name": "field",
+     "value": "String",
+     "plain": true
+    },
+    {
+     "name": "param",
+     "value": "&str",
+     "plain": true
+    }
+   ],
+   "captions": "Rule of thumb: store a String when you own the data. Take &str in parameters, so callers can pass either."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "String: owned, growable",
+    "&str: borrowed slice",
+    "to_string() converts",
+    "Take &str in params"
+   ],
+   "say": "Recap: String owns, ampersand str borrows. Convert with to string. Take ampersand str in functions.",
+   "captions": "Recap: String owns, &str borrows. Convert with .to_string(). Take &str in functions."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 26 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Working",
+    "with Strings"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: working with Strings: push, plus, format, and chars. Follow for daily Rust!"
+  }
+ ]
+}

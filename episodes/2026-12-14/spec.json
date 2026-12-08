@@ -1,0 +1,223 @@
+{
+ "day": 27,
+ "topic": "Working with Strings",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 27",
+ "crate": "strings",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-02-strings.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "STRINGS",
+   "S[0]? NO"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "s[0]",
+     "out": [
+      "E0277"
+     ]
+    },
+    {
+     "name": ".chars()",
+     "out": [
+      "h",
+      "i"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Use Strings in Rust: push_str, format!, chars 🦀 | Rust Day 27 #Shorts",
+  "description": "How to use Strings in Rust: push_str, push, + and format!, why s[0] doesn't compile, and chars vs bytes. Rust Day 27 of the Zero to Pro series.\n\n📌 In this short:\n✅ push_str adds text, push adds one char\n✅ + joins Strings but takes ownership of the left one; format! borrows\n✅ s[0] doesn't compile (E0277): one letter can take several bytes\n✅ Use .chars() for letters and .bytes() for raw UTF-8 bytes\n\n💻 Code from the video:\nfn main() {\n    let mut s = String::new();\n    s.push_str(\"hi\");\n    s.push('!');\n    let t = s + \" you\";\n    let u = format!(\"{t}?\");\n    println!(\"{u}\");\n    let n = \"né\".chars().count();\n    let b = \"né\".bytes().count();\n    println!(\"{n} {b}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-02-strings.html\n⏭️ Tomorrow: Structs\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #strings #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 27",
+   "rustlang",
+   "rust strings",
+   "rust push_str",
+   "rust format",
+   "rust chars",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "pipeline",
+   "top": "Rust Day 27",
+   "big": "s[0]? No!",
+   "sub": [],
+   "say": "Get the first letter with s, index zero? Rust says no. Here's how Strings work.",
+   "stages": [
+    {
+     "name": "s[0]",
+     "out": [
+      "E0277"
+     ]
+    },
+    {
+     "name": "s.chars()",
+     "out": [
+      "h",
+      "i"
+     ]
+    }
+   ],
+   "captions": "Get the first letter with s[0]? Rust says no. Here's how Strings work."
+  },
+  {
+   "type": "code",
+   "heading": "Building Strings",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut s = String::new();\n    s.push_str(\"hi\");\n    s.push('!');\n    let t = s + \" you\";\n    let u = format!(\"{t}?\");\n    println!(\"{u}\");\n    let n = \"né\".chars().count();\n    let b = \"né\".bytes().count();\n    println!(\"{n} {b}\");\n}",
+   "say": "push str adds text, push adds one char. Plus joins, but it takes ownership of s. format bang joins without taking anything. Now chars versus bytes: n e with an accent is two chars, but three bytes.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "push_str: add text",
+     "at": "push str adds"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "push: add one char",
+     "at": "push adds one"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "+ moves s",
+     "at": "Plus joins"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "format! only borrows",
+     "at": "format bang"
+    },
+    {
+     "lines": [
+      8,
+      9
+     ],
+     "note": "chars vs bytes",
+     "at": "chars versus bytes"
+    }
+   ],
+   "expect": "hi! you?\n2 3",
+   "captions": "push_str adds text, push adds one char. + joins, but it takes ownership of s. format! joins without taking anything. Now chars versus bytes: \"né\" is two chars, but three bytes."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: hi, you. Then two chars, and three bytes.",
+   "caption": "é takes 2 bytes",
+   "captions": "Run it: hi! you? Then 2 chars, and 3 bytes."
+  },
+  {
+   "type": "visual",
+   "visual": "pipeline",
+   "heading": "Growing a String",
+   "say": "Each step grows the same String. Plus takes s and hands back the longer String, which is why s is moved.",
+   "stages": [
+    {
+     "name": "push_str",
+     "out": [
+      "hi"
+     ]
+    },
+    {
+     "name": "push",
+     "out": [
+      "hi!"
+     ]
+    },
+    {
+     "name": "+ \" you\"",
+     "out": [
+      "hi! you"
+     ]
+    }
+   ],
+   "captions": "Each step grows the same String. + takes s and hands back the longer String, which is why s is moved."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hi\");\n    let c = s[0];\n}",
+   "say": "Common mistake: grabbing the first letter with s, index zero.",
+   "sub": "indexing a String",
+   "expect_error": "E0277",
+   "highlight": [
+    3
+   ],
+   "captions": "Common mistake: grabbing the first letter with s[0]."
+  },
+  {
+   "type": "run",
+   "heading": "No indexing",
+   "from_code": 4,
+   "say": "Error E zero two seven seven: a string can't be indexed by an integer. One letter can be several bytes, so Rust refuses.",
+   "quiet": true,
+   "captions": "Error E0277: a string can't be indexed by an integer. One letter can be several bytes, so Rust refuses."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "chars vs bytes",
+   "say": "That's why chars and bytes exist: chars gives you letters, bytes gives you the raw bytes.",
+   "items": [
+    {
+     "name": "chars",
+     "value": "2",
+     "plain": true
+    },
+    {
+     "name": "bytes",
+     "value": "3",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "push_str / push",
+    "+ moves the left String",
+    "format! only borrows",
+    "No s[0]: use .chars()"
+   ],
+   "say": "Recap: push str and push to grow. Plus moves, format borrows. No indexing: use chars.",
+   "captions": "Recap: push_str and push to grow. + moves, format! borrows. No indexing: use .chars()."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 27 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Structs"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: structs, your own data types. Follow for daily Rust!"
+  }
+ ]
+}

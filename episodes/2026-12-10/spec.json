@@ -1,0 +1,184 @@
+{
+ "day": 23,
+ "topic": "Mutable references",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 23",
+ "crate": "mut_ref",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "&MUT",
+   "ONE ONLY"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "&mut s",
+     "out": [
+      "ok"
+     ]
+    },
+    {
+     "name": "&mut s again",
+     "out": [
+      "E0499"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Mutable References (&mut) and Error E0499 Explained 🦀 | Rust Day 23 #Shorts",
+  "description": "Rust mutable references: how &mut lets a function change a borrowed String, and why Rust allows only one at a time (E0499). Rust Day 23 of the Zero to Pro series.\n\n📌 In this short:\n✅ &mut s lends a value so the borrower can change it\n✅ A function that takes &mut String can call push_str on it\n✅ Only one mutable reference at a time: two at once is error E0499\n✅ You can't mix & and &mut to the same value while both are in use\n\n💻 Code from the video:\nfn main() {\n    let mut s = String::new();\n    add(&mut s);\n    add(&mut s);\n    println!(\"{s}\");\n}\nfn add(t: &mut String) {\n    t.push_str(\"ha\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html\n⏭️ Tomorrow: No dangling references\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #borrowing #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 23",
+   "rustlang",
+   "rust mutable reference",
+   "rust &mut",
+   "rust borrowing",
+   "E0499",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "ownership",
+   "top": "Rust Day 23",
+   "big": "Change it?",
+   "sub": [],
+   "say": "Borrow a String and change it? Rust allows it, but only one at a time.",
+   "mode": "borrow",
+   "a": "s",
+   "b": "t",
+   "value": "\"haha\"",
+   "note": "&mut s"
+  },
+  {
+   "type": "code",
+   "heading": "Borrow with &mut",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut s = String::new();\n    add(&mut s);\n    add(&mut s);\n    println!(\"{s}\");\n}\nfn add(t: &mut String) {\n    t.push_str(\"ha\");\n}",
+   "say": "s starts as an empty, mutable String. add of ampersand mut s lends it out so it can be changed. The parameter type is ampersand mut String, so push str can change it. Call it twice: each borrow ends before the next one starts.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "s must be mut",
+     "at": "s starts"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "&mut s: a mutable borrow",
+     "at": "lends it out"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "&mut String parameter",
+     "at": "The parameter type"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "change it through t",
+     "at": "push str"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "one borrow at a time: ok",
+     "at": "Call it twice"
+    }
+   ],
+   "expect": "haha",
+   "captions": "s starts as an empty, mutable String. add(&mut s) lends it out so it can be changed. The parameter type is &mut String, so push_str can change it. Call it twice: each borrow ends before the next one starts."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: ha ha.",
+   "caption": "changed through &mut",
+   "captions": "Run it: haha."
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "heading": "A mutable borrow",
+   "say": "s still owns the text. t borrows it with write access, and gives it back when add ends.",
+   "mode": "borrow",
+   "a": "s",
+   "b": "t",
+   "value": "\"haha\"",
+   "note": "&mut: t can change it"
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut s = String::new();\n    let r1 = &mut s;\n    let r2 = &mut s;\n    println!(\"{r1} {r2}\");\n}",
+   "say": "Common mistake: two mutable references to s, both in use.",
+   "sub": "two &mut at once",
+   "expect_error": "E0499",
+   "highlight": [
+    4
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "One at a time",
+   "from_code": 4,
+   "say": "Error E zero four nine nine: cannot borrow s as mutable more than once at a time.",
+   "quiet": true,
+   "captions": "Error E0499: cannot borrow s as mutable more than once at a time."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "No data races",
+   "say": "This rule stops data races at compile time. And no mixing: while a plain reference is in use, you can't take ampersand mut.",
+   "label": "one &mut at a time",
+   "captions": "This rule stops data races at compile time. And no mixing: while a plain reference is in use, you can't take &mut."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "&mut: borrow to change",
+    "One &mut at a time",
+    "No mixing & and &mut",
+    "Two at once: E0499"
+   ],
+   "say": "Recap: ampersand mut borrows to change. Only one at a time. And don't mix it with plain references.",
+   "captions": "Recap: &mut borrows to change. Only one at a time. And don't mix it with plain references."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 23 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: No dangling",
+    "references"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: dangling references, and how Rust prevents them. Follow for daily Rust!"
+  }
+ ]
+}

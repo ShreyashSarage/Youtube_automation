@@ -1,0 +1,195 @@
+{
+ "day": 30,
+ "topic": "Methods with impl",
+ "theme": "matrix",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 30",
+ "crate": "methods",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "METHODS",
+   "WITH IMPL"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "impl Rect",
+     "out": [
+      "area()"
+     ]
+    },
+    {
+     "name": "r.area()",
+     "out": [
+      "12"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Write Methods in Rust (impl, &self) 🦀 | Rust Day 30 #Shorts",
+  "description": "How to write methods in Rust: impl blocks, &self vs &mut self vs self, and calling methods with a dot. Rust Day 30 of the Zero to Pro series.\n\n📌 In this short:\n✅ impl Rect { ... } adds methods to the Rect type\n✅ &self borrows to read, &mut self borrows to change, self takes ownership\n✅ r.area() is the same as Rect::area(&r): Rust adds the & for you\n✅ Calling a &mut self method on a value that isn't mut is error E0596\n\n💻 Code from the video (→ means the arrow, minus then greater-than):\nstruct Rect { w: u32, h: u32 }\nimpl Rect {\n    fn area(&self) → u32 {\n        self.w * self.h\n    }\n}\nfn main() {\n    let r = Rect { w: 3, h: 4 };\n    println!(\"{}\", r.area());\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch05-03-method-syntax.html\n⏭️ Tomorrow: Associated functions & new()\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #structs #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 30",
+   "rustlang",
+   "rust methods",
+   "rust impl",
+   "rust self",
+   "rust structs",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "compiler",
+   "top": "Rust Day 30",
+   "big": "r.area()?",
+   "sub": [],
+   "say": "How does r dot area work, when Rust has no classes? Meet impl.",
+   "file": "Rect",
+   "output": "12",
+   "badge": "r.area()",
+   "captions": "How does r.area() work, when Rust has no classes? Meet impl."
+  },
+  {
+   "type": "code",
+   "heading": "Add a method",
+   "file": "main.rs",
+   "code": "struct Rect { w: u32, h: u32 }\nimpl Rect {\n    fn area(&self) -> u32 {\n        self.w * self.h\n    }\n}\nfn main() {\n    let r = Rect { w: 3, h: 4 };\n    println!(\"{}\", r.area());\n}",
+   "say": "impl Rect opens a block of methods for Rect. area takes ampersand self: it borrows the rect, read-only. Inside, self dot w times self dot h. Call it with a dot: r dot area. Rust passes ampersand r for you.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "methods for Rect",
+     "at": "impl Rect opens"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "&self: borrow to read",
+     "at": "area takes"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "use the fields",
+     "at": "Inside"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "call with a dot",
+     "at": "Call it with a dot"
+    }
+   ],
+   "expect": "12",
+   "captions": "impl Rect opens a block of methods for Rect. area takes &self: it borrows the rect, read-only. Inside, self.w * self.h. Call it with a dot: r.area(). Rust passes &r for you."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: twelve.",
+   "caption": "3 × 4 = 12"
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Three kinds of self",
+   "say": "Three kinds of self: ampersand self to read, ampersand mut self to change, and plain self to take ownership, which is rare.",
+   "root": "self",
+   "children": [
+    {
+     "name": "&self",
+     "children": [
+      "read"
+     ]
+    },
+    {
+     "name": "&mut self",
+     "children": [
+      "change"
+     ]
+    },
+    {
+     "name": "self",
+     "children": [
+      "take"
+     ]
+    }
+   ],
+   "captions": "Three kinds of self: &self to read, &mut self to change, and plain self to take ownership, which is rare."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "struct Counter { n: u32 }\nimpl Counter {\n    fn bump(&mut self) {\n        self.n += 1;\n    }\n}\nfn main() {\n    let c = Counter { n: 0 };\n    c.bump();\n}",
+   "say": "Common mistake: calling an ampersand mut self method on a value that isn't mut.",
+   "sub": "&mut self needs let mut",
+   "expect_error": "E0596",
+   "highlight": [
+    9
+   ],
+   "captions": "Common mistake: calling a &mut self method on a value that isn't mut."
+  },
+  {
+   "type": "run",
+   "heading": "Not mutable",
+   "from_code": 4,
+   "say": "Error E zero five nine six: cannot borrow c as mutable. bump needs ampersand mut self, so declare c with let mut.",
+   "quiet": true,
+   "captions": "Error E0596: cannot borrow c as mutable. bump needs &mut self, so declare c with let mut."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Just a function",
+   "say": "Behind the scenes, r dot area is the same as Rect double colon area of ampersand r. Rust adds the ampersand automatically.",
+   "file": "r.area()",
+   "output": "area(&r)",
+   "badge": "auto &",
+   "captions": "Behind the scenes, r.area() is the same as Rect::area(&r). Rust adds the & automatically."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "impl Type { fn ... }",
+    "&self: read",
+    "&mut self: change",
+    "self: take ownership"
+   ],
+   "say": "Recap: impl adds methods. Ampersand self reads, ampersand mut self changes, self takes.",
+   "captions": "Recap: impl adds methods. &self reads, &mut self changes, self takes."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 30 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: Associated",
+    "functions & new()"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: associated functions and new. Follow for daily Rust!"
+  }
+ ]
+}
