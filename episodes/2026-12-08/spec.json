@@ -1,0 +1,193 @@
+{
+ "day": 21,
+ "topic": "Ownership & functions",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 21",
+ "crate": "owner_fn",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "FUNCTIONS",
+   "TAKE IT"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "echo(s)",
+     "out": [
+      "in"
+     ]
+    },
+    {
+     "name": "return t",
+     "out": [
+      "back"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Ownership and Functions: Why Passing a String Moves It 🦀 | Rust Day 21 #Shorts",
+  "description": "Rust ownership and functions: why passing a String to a function moves it, and how returning it gives ownership back. Rust Day 21 of the Zero to Pro series.\n\n📌 In this short:\n✅ Passing a value to a function moves or copies it, just like let b = a\n✅ A String passed in is owned by the parameter, so the caller can't use it after\n✅ Returning a value gives ownership back to the caller\n✅ Using a String after passing it is error E0382\n\n💻 Code from the video (→ means the arrow, minus then greater-than):\nfn main() {\n    let s = String::from(\"hi\");\n    let s2 = echo(s);\n    println!(\"{s2}\");\n}\nfn echo(t: String) → String {\n    println!(\"got {t}\");\n    t\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html\n⏭️ Tomorrow: References & borrowing\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #ownership #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 21",
+   "rustlang",
+   "rust ownership",
+   "rust functions",
+   "ownership and functions",
+   "rust move",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "ownership",
+   "a": "s",
+   "b": "t",
+   "value": "\"hi\"",
+   "note": "echo(s) moves s",
+   "top": "Rust Day 21",
+   "big": "Where's s?",
+   "sub": [],
+   "say": "Pass a String to a function, and you can't use it anymore. Here's why."
+  },
+  {
+   "type": "code",
+   "heading": "Move in, give back",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hi\");\n    let s2 = echo(s);\n    println!(\"{s2}\");\n}\nfn echo(t: String) -> String {\n    println!(\"got {t}\");\n    t\n}",
+   "expect": "got hi\nhi",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "s owns the String",
+     "at": "s owns"
+    },
+    {
+     "lines": [
+      3,
+      6
+     ],
+     "note": "s moves into t",
+     "at": "Calling echo"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "t is the owner now",
+     "at": "Inside echo"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "return t: ownership goes back",
+     "at": "Returning t"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "s2 owns it now",
+     "at": "s2 is"
+    }
+   ],
+   "say": "s owns the String hi. Calling echo of s moves it into the parameter t, just like let t equals s. Inside echo, t is the owner. Returning t hands ownership back out. s2 is the new owner.",
+   "captions": "s owns the String \"hi\". Calling echo(s) moves it into the parameter t, just like let t = s. Inside echo, t is the owner. Returning t hands ownership back out. s2 is the new owner."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "moved in, then given back",
+   "say": "Run it: got hi, then hi."
+  },
+  {
+   "type": "visual",
+   "visual": "ownership",
+   "heading": "A call is a move",
+   "a": "s",
+   "b": "t",
+   "value": "\"hi\"",
+   "note": "echo(s): t owns it now",
+   "say": "A function call works like assignment. The heap text stays put; only the owner changes, from s to t."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "sub": "passing s to drop()",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = String::from(\"hi\");\n    drop(s);\n    let t = s;\n}",
+   "highlight": [
+    4
+   ],
+   "expect_error": "E0382",
+   "say": "Common mistake: drop is a function too. Pass s to drop, then use s again.",
+   "captions": "Common mistake: drop() is a function too. Pass s to drop(), then use s again."
+  },
+  {
+   "type": "run",
+   "heading": "s was moved",
+   "from_code": 4,
+   "quiet": true,
+   "say": "Error E zero three eight two, use of moved value. drop took ownership of s and freed it. Clone it if you need two.",
+   "captions": "Error E0382, use of moved value. drop() took ownership of s and freed it. Clone it if you need two."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "What does a call do?",
+   "kind": "match",
+   "input": "f(s)",
+   "arms": [
+    {
+     "pattern": "i32",
+     "result": "copied"
+    },
+    {
+     "pattern": "String",
+     "result": "moved"
+    }
+   ],
+   "hit": 1,
+   "say": "Integers, bool and char are Copy, so the function gets a copy. A String moves. To keep it, return it."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Passing a String moves it",
+    "Copy types are copied",
+    "Returning gives it back",
+    "Use after move: E0382"
+   ],
+   "say": "Recap: passing a String moves it. Copy types get copied. Returning a value gives ownership back."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 21 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: References",
+    "& borrowing"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: references, so a function can use a value without taking it. Follow for daily Rust!"
+  }
+ ]
+}

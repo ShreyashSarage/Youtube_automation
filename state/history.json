@@ -234,6 +234,18 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
    ]
+  },
+  {
+   "date": "2026-12-08",
+   "day": 21,
+   "topic": "Ownership & functions",
+   "title": "Rust Ownership and Functions: Why Passing a String Moves It 🦀 | Rust Day 21 #Shorts",
+   "url": "https://www.youtube.com/watch?v=bOna1M-s9Q4",
+   "uplika_post": "post_121bdcdd643eedc3",
+   "publishAt": "2026-12-08T10:10:18+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html"
+   ]
   }
  ]
 }
