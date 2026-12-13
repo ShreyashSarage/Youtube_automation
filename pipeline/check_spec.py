@@ -57,8 +57,9 @@ if len(sc) > 10: errs.append("use at most 10 scenes so the Short stays under 1:2
 from collections import Counter
 for vname, cnt in Counter(x.get("visual") for x in sc if x.get("visual")).items():
     if cnt > 2: errs.append(f"visual '{vname}' is used {cnt} times; use each at most twice")
-if not any(x.get("type") == "run" for x in sc): errs.append("add a 'run' scene (from_code) so viewers see the real program output or compiler error")
-if not any(x.get("type") == "code" and x.get("steps") for x in sc): errs.append("at least one code scene needs 'steps' (line-by-line walkthrough)")
+STORY = s.get("story")  # owner, Dec 13: no-code storytelling Shorts (news, facts) skip the code/run rules
+if not STORY and not any(x.get("type") == "run" for x in sc): errs.append("add a 'run' scene (from_code) so viewers see the real program output or compiler error")
+if not STORY and not any(x.get("type") == "code" and x.get("steps") for x in sc): errs.append("at least one code scene needs 'steps' (line-by-line walkthrough)")
 LIM = {"heading": 30, "sub": 40, "caption": 34, "top": 22}
 for i, x in enumerate(sc):
     for f_, n_ in LIM.items():
