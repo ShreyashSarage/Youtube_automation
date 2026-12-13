@@ -60,6 +60,15 @@
    "title": "GPUI Explained: The Rust GUI Framework Behind Zed (GPU-Rendered)",
    "publishAt": "2026-12-01T18:00:00+05:30",
    "special": true
+  },
+  {
+   "slug": "rust-robotics",
+   "date": "2026-12-14",
+   "url": "https://www.youtube.com/watch?v=iQ7iaiSpEho",
+   "title": "Why Rust for Robotics? Memory Safety, Real-Time and ROS 2 Explained",
+   "publishAt": "2026-12-14T18:00:00+05:30",
+   "special": true,
+   "post": "post_c8cb929a8cc3a6fd"
   }
  ]
 }
