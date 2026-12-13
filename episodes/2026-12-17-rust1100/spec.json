@@ -1,0 +1,142 @@
+{
+ "story": true,
+ "topic": "Rust 1.100 and the never type",
+ "theme": "gold",
+ "style": "clean",
+ "brand": "RUST  ·  NEWS",
+ "crate": "rust1100",
+ "sources": [
+  "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+  "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/"
+ ],
+ "thumbnail": {
+  "lines": [
+   "RUST 1.100",
+   "10 YEARS"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "Rust 1.0",
+     "out": [
+      "May 2015"
+     ]
+    },
+    {
+     "name": "Rust 1.100",
+     "out": [
+      "Nov 2026"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust 1.100 Is Out: One Character Took 10 Years (Never Type) 🦀 #Shorts",
+  "description": "Rust 1.100 is out, and it finally stabilizes the never type, written as a single exclamation mark. The official release post says it took 10 years and 5 failed stabilization attempts.\n\n📌 In this short:\n✅ Rust 1.0 shipped in May 2015; a new version comes out every 6 weeks; Rust 1.100.0 shipped on November 12, 2026\n✅ The never type (!) is the type of code that never returns, like exiting the program or looping forever\n✅ Also new: the Allocator API (custom allocators for Vec and Box), Cargo reports unused dependencies, and Cargo min-publish-age\n✅ Rust 1.100.1 followed on November 27, 2026 with a regression fix\n\n📖 Official release post: https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/\n\n🧩 Riddle: a function returns the never type. What runs after you call it? Answer in the comments 👇\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n\n#rust #rustlang #programming #coding #rustnews #shorts",
+  "tags": [
+   "rust",
+   "rust 1.100",
+   "rust release",
+   "never type",
+   "rust news",
+   "rust 2026",
+   "allocator api",
+   "cargo",
+   "programming",
+   "rustlang"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "gauge",
+   "value": 10,
+   "max": 10,
+   "unit": " years",
+   "label": "for one character",
+   "top": "Rust 1.100",
+   "big": "10 years?!",
+   "say": "One single character took Rust ten years, and five failed attempts. Which one?"
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Version 1.100",
+   "sub": "November 12, 2026",
+   "file": "rustc",
+   "output": "1.100.0",
+   "badge": "stable",
+   "say": "Rust 1.0 shipped in May 2015. Since then, a new version every six weeks. On November 12th, 2026, the counter hit one hundred.",
+   "captions": "Rust 1.0 shipped in May 2015. Since then, a new version every 6 weeks. On November 12, 2026, the counter hit 100."
+  },
+  {
+   "type": "cards",
+   "heading": "The character: !",
+   "cards": [
+    {
+     "title": "The never type",
+     "text": "a value that can never exist"
+    },
+    {
+     "title": "Used for",
+     "text": "code that never returns"
+    },
+    {
+     "title": "Like",
+     "text": "exiting, or looping forever"
+    }
+   ],
+   "say": "The character is the exclamation mark: the never type. It means a value that can never exist, for code that never returns, like exiting the program, or looping forever."
+  },
+  {
+   "type": "timeline",
+   "heading": "A 10-year saga",
+   "points": [
+    {
+     "top": "5 tries",
+     "bottom": "rolled back"
+    },
+    {
+     "top": "Risk",
+     "bottom": "old code breaks"
+    },
+    {
+     "top": "1.100",
+     "bottom": "stable!"
+    }
+   ],
+   "say": "Why so long? It changes how Rust guesses types, and that can break old code. The release post says: ten years, and five failed attempts. In 1.100, it's finally stable."
+  },
+  {
+   "type": "bullets",
+   "heading": "Also in 1.100",
+   "items": [
+    "Custom allocators",
+    "Cargo flags unused deps",
+    "Cargo min-publish-age"
+   ],
+   "say": "Also new: the Allocator API, so libraries can choose how Vec and Box get their memory. Cargo now reports unused dependencies. And there's min publish age."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Why wait?",
+   "sub": "Cargo min-publish-age",
+   "label": "time to catch bad releases",
+   "say": "It lets Cargo skip crate versions that are brand new. A short wait gives everyone time to catch a bad or malicious release, before it lands in your project."
+  },
+  {
+   "type": "cta",
+   "heading": "Riddle",
+   "link": "fn returns  !",
+   "question": [
+    "What runs after",
+    "you call it?"
+   ],
+   "sub": "Answer in the comments",
+   "say": "Riddle time. A function returns the never type. What runs after you call it? Answer in the comments, and follow for more Rust."
+  }
+ ]
+}

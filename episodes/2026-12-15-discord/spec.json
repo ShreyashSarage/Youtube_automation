@@ -1,0 +1,153 @@
+{
+ "story": true,
+ "topic": "Discord rewrites its app in Rust",
+ "theme": "neon",
+ "style": "clean",
+ "brand": "RUST  ·  NEWS",
+ "crate": "discord",
+ "sources": [
+  "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+  "https://www.gpui.rs/",
+  "https://www.windowslatest.com/2026/11/05/discord-is-killing-its-electron-app-that-can-eat-4gb-of-ram-on-windows-11-and-the-rust-rebuild-uses-just-290mb/"
+ ],
+ "thumbnail": {
+  "lines": [
+   "DISCORD",
+   "IN RUST"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "Go",
+     "out": [
+      "GC spikes"
+     ]
+    },
+    {
+     "name": "Rust",
+     "out": [
+      "no spikes"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Why Discord Rewrote Its App in Rust (the 2-Minute Mystery) 🦀 #Shorts",
+  "description": "Why Discord is rewriting its app in Rust, and the old mystery that started it: a Discord service that slowed down every 2 minutes, like clockwork.\n\n📌 In this short:\n✅ 2020: Discord's Read States service (written in Go) had latency spikes about every 2 minutes, caused by Go's garbage collector\n✅ Discord rewrote it in Rust, which has no garbage collector, and reported no more latency spikes\n✅ Nov 4, 2026: Discord's CTO said the Discord app is being rebuilt in Rust, with GPUI (from the Zed editor team), not Electron or Tauri\n✅ One early build was reported at about 290 MB of RAM (an early figure, not an official benchmark)\n\n📖 Sources:\nDiscord engineering blog: https://discord.com/blog/why-discord-is-switching-from-go-to-rust\nGPUI: https://www.gpui.rs/\n\n🧩 Riddle: Rust has no garbage collector. So who frees the memory? Answer in the comments 👇\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n\n#rust #rustlang #discord #programming #coding #softwareengineering #shorts",
+  "tags": [
+   "rust",
+   "discord",
+   "discord rust",
+   "rust rewrite",
+   "go vs rust",
+   "garbage collection",
+   "gpui",
+   "electron",
+   "programming",
+   "rust news"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "gauge",
+   "value": 2,
+   "max": 3,
+   "unit": " min",
+   "label": "a slowdown, like clockwork",
+   "top": "Discord, 2020",
+   "big": "Why 2 min?",
+   "say": "Every two minutes, one of Discord's services slowed down. Like clockwork. Why?"
+  },
+  {
+   "type": "visual",
+   "visual": "network",
+   "heading": "Read States",
+   "sub": "which messages you've read",
+   "center": "Read States",
+   "nodes": [
+    "connect",
+    "send",
+    "read",
+    "client",
+    "client",
+    "read",
+    "send",
+    "client",
+    "connect"
+   ],
+   "say": "The service was called Read States. It tracks which messages you've read, so it runs every time you connect, send, or read. It was written in Go."
+  },
+  {
+   "type": "bullets",
+   "heading": "The culprit",
+   "items": [
+    "Go's garbage collector",
+    "Forced every 2 minutes",
+    "Scans the whole cache"
+   ],
+   "say": "The culprit: Go's garbage collector. Discord found that Go forces a collection at least every two minutes, and each time it had to scan their giant cache."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "The fix: Rust",
+   "sub": "no garbage collector",
+   "label": "freed the moment it's unused",
+   "say": "So they rewrote it in Rust. Rust has no garbage collector. Memory is freed the moment it's no longer used. Discord reported: no more latency spikes."
+  },
+  {
+   "type": "timeline",
+   "heading": "Six years later",
+   "points": [
+    {
+     "top": "2020",
+     "bottom": "a service"
+    },
+    {
+     "top": "Nov 2026",
+     "bottom": "the whole app"
+    },
+    {
+     "top": "Next",
+     "bottom": "user tests"
+    }
+   ],
+   "say": "That was 2020. Then, on November 4th, 2026, Discord's CTO posted that the Discord app itself is being rebuilt in Rust.",
+   "captions": "That was 2020. Then, on November 4, 2026, Discord's CTO posted that the Discord app itself is being rebuilt in Rust."
+  },
+  {
+   "type": "cards",
+   "heading": "The new app",
+   "cards": [
+    {
+     "title": "Rust + GPUI",
+     "text": "not Electron, not Tauri"
+    },
+    {
+     "title": "GPUI",
+     "text": "from the Zed editor team"
+    },
+    {
+     "title": "~290 MB RAM",
+     "text": "one early build"
+    }
+   ],
+   "say": "And no, it's not Tauri. In his words: it's GPUI, the GPU powered UI framework from the team behind the Zed editor. One early build showed about 290 megabytes of RAM.",
+   "captions": "And no, it's not Tauri. In his words: it's GPUI, the GPU-powered UI framework from the team behind the Zed editor. One early build showed about 290 MB of RAM."
+  },
+  {
+   "type": "cta",
+   "heading": "Riddle",
+   "link": "No garbage collector...",
+   "question": [
+    "So who frees",
+    "the memory?"
+   ],
+   "sub": "Answer in the comments",
+   "say": "Here's your riddle. Rust has no garbage collector. So who frees the memory? Answer in the comments, and follow for more Rust."
+  }
+ ]
+}
