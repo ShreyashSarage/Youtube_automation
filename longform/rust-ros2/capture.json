@@ -1,0 +1,16 @@
+[
+ {"id": "new", "project": "ros2-demo", "cmd": "cargo new ros2-demo --lib", "cwd": "home"},
+ {"id": "add", "cmd": "cargo add ros2-client serde --features serde/derive && cargo add smol futures async-io 2>&1 | grep -v '^ *[-+]' "},
+ {"id": "tree", "cmd": "cargo tree --depth 1 -e normal | head -12"},
+ {"id": "rcl", "cmd": "cargo tree -e normal | grep -ciE 'rcl|rclcpp|fastrtps|cyclone' || true"},
+ {"id": "test", "cmd": "cargo test --lib 2>&1 | grep -E 'test |result'", "write": ["src/lib.rs", "src/bin/teleop.rs", "src/bin/robot.rs"], "timeout": 900},
+ {"id": "build", "cmd": "cargo build --bins 2>&1 | tail -2"},
+ {"id": "robot", "cmd": "cargo run -q --bin robot", "background": true, "wait": 3},
+ {"id": "teleop", "cmd": "cargo run -q --bin teleop"},
+ {"sleep": 2},
+ {"kill": "robot"},
+ {"id": "race", "cmd": "cargo run -q --example race 2>&1 | grep -B2 -A12 '^error\\['", "write": ["examples/race.rs", "examples/safe.rs"], "may_fail": true},
+ {"id": "safe", "cmd": "cargo run -q --example safe"},
+ {"id": "release", "cmd": "cargo build --release --bins 2>&1 | tail -1 && ls -lh target/release/robot target/release/teleop | awk '{print $5, $9}'", "timeout": 900},
+ {"id": "cargo_toml", "cmd": "cat Cargo.toml"}
+]

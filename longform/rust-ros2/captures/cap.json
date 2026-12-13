@@ -1,0 +1,73 @@
+{
+ "new": {
+  "cmd": "cargo new ros2-demo --lib",
+  "out": "    Creating library `ros2-demo` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html",
+  "code": 0,
+  "secs": 0.1
+ },
+ "add": {
+  "cmd": "cargo add ros2-client serde --features serde/derive && cargo add smol futures async-io 2>&1 | grep -v '^ *[-+]' ",
+  "out": "    Updating crates.io index\n      Adding ros2-client v0.12.1 to dependencies\n             Features:\n             + dds\n             + galactic\n             + humble\n             + iron\n             + jazzy\n             + mio_06\n             + mio_1\n             - kilted\n             - lyrical\n             - security\n             - zenoh\n      Adding serde v1.0.230 to dependencies\n             Features:\n             + derive\n             + serde_derive\n             + std\n             - alloc\n             - rc\n             - unstable\n    Updating crates.io index\n     Locking 170 packages to latest Rust 1.97.0 compatible versions\n    Updating crates.io index\n      Adding smol v2.0.2 to dependencies\n      Adding futures v0.3.34 to dependencies\n             Features:\n      Adding async-io v2.6.0 to dependencies\n             Features:\n    Updating crates.io index\n     Locking 17 packages to latest Rust 1.97.0 compatible versions\n      Adding async-executor v1.14.1\n      Adding async-fs v2.3.0\n      Adding async-io v2.6.0\n      Adding async-lock v3.5.0\n      Adding async-net v2.0.0\n      Adding async-process v2.6.0\n      Adding async-signal v0.2.15\n      Adding async-task v4.8.0\n      Adding atomic-waker v1.1.2\n      Adding blocking v1.7.0\n      Adding fastrand v2.5.0\n      Adding futures-lite v2.7.0\n      Adding hermit-abi v0.5.3\n      Adding piper v0.2.5\n      Adding polling v3.12.0\n      Adding signal-hook-registry v1.4.9\n      Adding smol v2.0.2",
+  "code": 0,
+  "secs": 1.6
+ },
+ "tree": {
+  "cmd": "cargo tree --depth 1 -e normal | head -12",
+  "out": "ros2-demo v0.1.0 (/home/dev/ros2-demo)\n\u251c\u2500\u2500 async-io v2.6.0\n\u251c\u2500\u2500 futures v0.3.34\n\u251c\u2500\u2500 ros2-client v0.12.1\n\u251c\u2500\u2500 serde v1.0.230\n\u2514\u2500\u2500 smol v2.0.2",
+  "code": 0,
+  "secs": 0.2
+ },
+ "rcl": {
+  "cmd": "cargo tree -e normal | grep -ciE 'rcl|rclcpp|fastrtps|cyclone' || true",
+  "out": "0",
+  "code": 0,
+  "secs": 0.2
+ },
+ "test": {
+  "cmd": "cargo test --lib 2>&1 | grep -E 'test |result'",
+  "out": "test tests::drives_straight_ahead ... ok\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "code": 0,
+  "secs": 26.2
+ },
+ "build": {
+  "cmd": "cargo build --bins 2>&1 | tail -2",
+  "out": "   Compiling ros2-demo v0.1.0 (/home/dev/ros2-demo)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.87s",
+  "code": 0,
+  "secs": 2.9
+ },
+ "robot": {
+  "cmd": "cargo run -q --bin robot",
+  "out": "robot: waiting on /cmd_vel ...\nrobot: x=0.25 m  y=0.04 m  heading=0.15 rad\nrobot: x=0.49 m  y=0.11 m  heading=0.30 rad\nrobot: x=0.71 m  y=0.22 m  heading=0.45 rad\nrobot: x=0.92 m  y=0.36 m  heading=0.60 rad\nrobot: x=1.10 m  y=0.53 m  heading=0.75 rad\n",
+  "code": 0
+ },
+ "teleop": {
+  "cmd": "cargo run -q --bin teleop",
+  "out": "teleop: sent #1: forward 0.5 m/s, turn 0.3 rad/s\nteleop: sent #2: forward 0.5 m/s, turn 0.3 rad/s\nteleop: sent #3: forward 0.5 m/s, turn 0.3 rad/s\nteleop: sent #4: forward 0.5 m/s, turn 0.3 rad/s\nteleop: sent #5: forward 0.5 m/s, turn 0.3 rad/s",
+  "code": 0,
+  "secs": 4.7
+ },
+ "race": {
+  "cmd": "cargo run -q --example race 2>&1 | grep -B2 -A12 '^error\\['",
+  "out": "error[E0277]: `Rc<RefCell<f64>>` cannot be sent between threads safely\n --> examples/race.rs:9:27\n  |\n9 |     let h = thread::spawn(move || *p.borrow_mut() += 1.0);\n  |             ------------- -------^^^^^^^^^^^^^^^^^^^^^^^\n  |             |             |\n  |             |             `Rc<RefCell<f64>>` cannot be sent between threads safely\n  |             |             within this `{closure@examples/race.rs:9:27: 9:34}`\n  |             required by a bound introduced by this call\n  |\n  = help: within `{closure@examples/race.rs:9:27: 9:34}`, the trait `Send` is not implemented for `Rc<RefCell<f64>>`\nnote: required because it's used within this closure\n --> examples/race.rs:9:27",
+  "code": 0,
+  "secs": 0.2
+ },
+ "safe": {
+  "cmd": "cargo run -q --example safe",
+  "out": "x = 1",
+  "code": 0,
+  "secs": 0.3
+ },
+ "release": {
+  "cmd": "cargo build --release --bins 2>&1 | tail -1 && ls -lh target/release/robot target/release/teleop | awk '{print $5, $9}'",
+  "out": "    Finished `release` profile [optimized] target(s) in 49.89s\n5.7M target/release/robot\n5.7M target/release/teleop",
+  "code": 0,
+  "secs": 49.9
+ },
+ "cargo_toml": {
+  "cmd": "cat Cargo.toml",
+  "out": "[package]\nname = \"ros2-demo\"\nversion = \"0.1.0\"\nedition = \"2024\"\n\n[dependencies]\nasync-io = \"2.6.0\"\nfutures = \"0.3.34\"\nros2-client = \"0.12.1\"\nserde = { version = \"1.0.230\", features = [\"derive\"] }\nsmol = \"2.0.2\"",
+  "code": 0,
+  "secs": 0.0
+ }
+}

@@ -1,0 +1,11 @@
+[package]
+name = "ros2-demo"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+async-io = "2.6.0"
+futures = "0.3.34"
+ros2-client = "0.12.1"
+serde = { version = "1.0.230", features = ["derive"] }
+smol = "2.0.2"
