@@ -1,0 +1,242 @@
+{
+ "day": 33,
+ "topic": "Enums",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 33",
+ "crate": "enums",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "RUST",
+   "ENUMS"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "a",
+     "value": "Dir::Up",
+     "plain": true
+    },
+    {
+     "name": "b",
+     "value": "Dir::Down",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What Is an Enum in Rust? (enum, variants, ::) 🦀 | Rust Day 33 #Shorts",
+  "description": "What is an enum in Rust: a type whose value is exactly one of a few variants, and variants can even carry data. (Rust Day 33 of the Zero to Pro series)\n\n📌 In this short:\n✅ enum Dir { Up, Down } lists every possible value; each one is a variant\n✅ Variants live inside the enum: create one with Dir::Up\n✅ Variants can hold data: nothing (Quit), named fields (Move { x, y }) or a value (Write(String))\n✅ Writing just Up gives error E0425: cannot find value Up\n\n💻 Code from the video:\n#[derive(Debug)]\nenum Msg {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\nfn main() {\n    let m = Msg::Write(\n        String::from(\"hi\"));\n    println!(\"{m:?}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html\n⏭️ Tomorrow: Option: no more null\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #enums #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 33",
+   "rustlang",
+   "rust enum",
+   "rust enums",
+   "rust enum variants",
+   "rust enum with data",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 33",
+   "big": "Which one?",
+   "sub": [],
+   "input": "Dir",
+   "kind": "enum",
+   "arms": [
+    {
+     "pattern": "Up",
+     "result": "✓"
+    },
+    {
+     "pattern": "Down",
+     "result": "✓"
+    }
+   ],
+   "hit": 0,
+   "say": "A value that's always exactly one of a few choices? Rust calls it an enum."
+  },
+  {
+   "type": "code",
+   "heading": "enum + variants",
+   "file": "main.rs",
+   "code": "#[derive(Debug)]\nenum Dir {\n    Up,\n    Down,\n}\nfn main() {\n    let d = Dir::Up;\n    println!(\"{d:?}\");\n}",
+   "check": "#![allow(dead_code)] #[derive(Debug)]\nenum Dir {\n    Up,\n    Down,\n}\nfn main() {\n    let d = Dir::Up;\n    println!(\"{d:?}\");\n}",
+   "expect": "Up",
+   "say": "enum Dir lists every possible value: Up or Down. These are called variants. Create one with Dir double colon Up. Derive Debug from yesterday lets us print it.",
+   "captions": "enum Dir lists every possible value: Up or Down. These are called variants. Create one with Dir::Up. #[derive(Debug)] from yesterday lets us print it.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "enum lists the options",
+     "at": "enum Dir lists"
+    },
+    {
+     "lines": [
+      3,
+      4
+     ],
+     "note": "variants: Up, Down",
+     "at": "These are called"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "Dir::Up picks one",
+     "at": "Create one"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "{:?} from Day 32",
+     "at": "Derive Debug"
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "Up",
+   "say": "Run it: Up."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Exactly one",
+   "root": "enum Dir",
+   "children": [
+    {
+     "name": "Up"
+    },
+    {
+     "name": "Down"
+    }
+   ],
+   "say": "A Dir is always exactly one variant. Never both, never something else."
+  },
+  {
+   "type": "code",
+   "heading": "Variants with data",
+   "file": "main.rs",
+   "code": "#[derive(Debug)]\nenum Msg {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\nfn main() {\n    let m = Msg::Write(\n        String::from(\"hi\"));\n    println!(\"{m:?}\");\n}",
+   "check": "#![allow(dead_code)] #[derive(Debug)]\nenum Msg {\n    Quit,\n    Move { x: i32, y: i32 },\n    Write(String),\n}\nfn main() {\n    let m = Msg::Write(\n        String::from(\"hi\"));\n    println!(\"{m:?}\");\n}",
+   "expect": "Write(\"hi\")",
+   "say": "Variants can carry data. Quit has none. Move has named fields, like a struct. Write holds a String. And all of them are one type: Msg.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "no data",
+     "at": "Quit has none"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "named fields",
+     "at": "Move has"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "holds a String",
+     "at": "Write holds"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "all one type: Msg",
+     "at": "And all of them"
+    }
+   ]
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Which variant?",
+   "input": "Write(\"hi\")",
+   "kind": "variant",
+   "arms": [
+    {
+     "pattern": "Quit",
+     "result": "no data"
+    },
+    {
+     "pattern": "Move",
+     "result": "x, y"
+    },
+    {
+     "pattern": "Write",
+     "result": "String"
+    }
+   ],
+   "hit": 2,
+   "say": "So a Msg value is exactly one of these, and it remembers which one, with its data."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "enum Dir {\n    Up,\n    Down,\n}\nfn main() {\n    let d = Up;\n}",
+   "expect_error": "E0425",
+   "highlight": [
+    6
+   ],
+   "sub": "missing the enum name",
+   "say": "Common mistake: writing just Up, without the enum name."
+  },
+  {
+   "type": "run",
+   "heading": "Not found",
+   "from_code": 6,
+   "quiet": true,
+   "say": "Error E zero four two five: cannot find value Up. Variants live inside the enum, so write Dir double colon Up.",
+   "captions": "Error E0425: cannot find value Up. Variants live inside the enum, so write Dir::Up."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "enum lists variants",
+    "Pick one: Dir::Up",
+    "Variants can hold data",
+    "All one type"
+   ],
+   "say": "Recap: an enum lists its variants. Pick one with double colon. Variants can hold data. And every variant is the same type.",
+   "captions": "Recap: an enum lists its variants. Pick one with ::  Variants can hold data. And every variant is the same type."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 33 ✓",
+   "question": [
+    "Tomorrow: Option,",
+    "no more null"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: Option, Rust's answer to null. Follow for daily Rust!"
+  }
+ ]
+}

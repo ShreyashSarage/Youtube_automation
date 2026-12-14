@@ -408,6 +408,19 @@
    ],
    "post_id": "post_8b5bf6b7c9c24b52",
    "mascot": true
+  },
+  {
+   "date": "2026-12-20",
+   "day": 33,
+   "topic": "Enums",
+   "title": "What Is an Enum in Rust? (enum, variants, ::) 🦀 | Rust Day 33 #Shorts",
+   "url": "https://www.youtube.com/watch?v=tNngcu9FiRU",
+   "publishAt": "2026-12-20T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+   ],
+   "post_id": "post_dc2c6cd01b211a82",
+   "mascot": true
   }
  ]
 }
