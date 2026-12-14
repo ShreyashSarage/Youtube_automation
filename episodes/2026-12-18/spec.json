@@ -1,0 +1,201 @@
+{
+ "day": 31,
+ "topic": "Associated functions & new()",
+ "theme": "ocean",
+ "style": "clean",
+ "brand": "RUST  ·  DAY 31",
+ "crate": "assoc",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "ASSOCIATED",
+   "FUNCTIONS"
+  ],
+  "visual": "pipeline",
+  "params": {
+   "stages": [
+    {
+     "name": "Rect::square(3)",
+     "out": [
+      "Rect 3×3"
+     ]
+    },
+    {
+     "name": "Counter::new()",
+     "out": [
+      "n = 0"
+     ]
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Associated Functions & new() Explained (Type::new) 🦀 | Rust Day 31 #Shorts",
+  "description": "Associated functions in Rust: why it's String::from and Rect::square(3) with a double colon, and how to write your own new() constructor. (Rust Day 31 of the Zero to Pro series)\n\n📌 In this short:\n✅ A function in an impl block with no self is an associated function, called with Type::name\n✅ Self means \"this type\", so fn square(n: u32) → Self returns a Rect\n✅ new() is not a keyword, just the usual name for a constructor\n✅ Calling an associated function with a dot is error E0599; a type can also have several impl blocks\n\n💻 Code from the video (→ means the arrow, minus then greater-than):\nstruct Rect { w: u32, h: u32 }\nimpl Rect {\n    fn square(n: u32) → Self {\n        Self { w: n, h: n }\n    }\n}\nfn main() {\n    let s = Rect::square(3);\n    println!(\"{}\", s.w * s.h);\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch05-03-method-syntax.html\n⏭️ Tomorrow: #[derive(Debug)] & dbg!\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #structs #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 31",
+   "rustlang",
+   "rust associated functions",
+   "rust new",
+   "rust constructor",
+   "rust impl",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "compiler",
+   "top": "Rust Day 31",
+   "big": "Why :: ?",
+   "sub": [],
+   "file": "",
+   "output": "String::from",
+   "badge": "no self",
+   "say": "Why is it String double colon from, and not a dot? Meet associated functions.",
+   "captions": "Why is it String::from, and not a dot? Meet associated functions."
+  },
+  {
+   "type": "code",
+   "heading": "No self, no dot",
+   "file": "main.rs",
+   "code": "struct Rect { w: u32, h: u32 }\nimpl Rect {\n    fn square(n: u32) -> Self {\n        Self { w: n, h: n }\n    }\n}\nfn main() {\n    let s = Rect::square(3);\n    println!(\"{}\", s.w * s.h);\n}",
+   "expect": "9",
+   "say": "square has no self at all. That makes it an associated function. It returns Self, meaning Rect. It builds a Rect with both sides n. Call it with the type and double colon: Rect double colon square of three.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "no self: associated fn",
+     "at": "square has no self"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "Self means Rect",
+     "at": "It returns Self"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "build the Rect",
+     "at": "It builds"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "call with Type::",
+     "at": "Call it with the type"
+    }
+   ],
+   "captions": "square has no self at all. That makes it an associated function. It returns Self, meaning Rect. It builds a Rect with both sides n. Call it with the type and :: Rect::square(3)."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "3 × 3 = 9",
+   "say": "Run it: nine. A three by three square."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Two kinds in impl",
+   "root": "impl Rect",
+   "children": [
+    {
+     "name": "methods",
+     "children": [
+      "&self"
+     ]
+    },
+    {
+     "name": "associated",
+     "children": [
+      "no self"
+     ]
+    }
+   ],
+   "say": "So impl holds two kinds. Methods take self and use a dot. Associated functions have no self and use double colon.",
+   "captions": "So impl holds two kinds. Methods take self and use a dot. Associated functions have no self and use ::"
+  },
+  {
+   "type": "code",
+   "heading": "The new() convention",
+   "file": "main.rs",
+   "code": "struct Counter { n: u32 }\nimpl Counter {\n    fn new() -> Self {\n        Self { n: 0 }\n    }\n}\nfn main() {\n    let c = Counter::new();\n    println!(\"{}\", c.n);\n}",
+   "expect": "0",
+   "highlight": [
+    3,
+    8
+   ],
+   "say": "The most common one is new. Not a keyword, just the usual name for a constructor. Counter double colon new starts at zero.",
+   "captions": "The most common one is new. Not a keyword, just the usual name for a constructor. Counter::new() starts at 0."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "struct Rect { w: u32, h: u32 }\nimpl Rect {\n    fn square(n: u32) -> Self {\n        Self { w: n, h: n }\n    }\n}\nfn main() {\n    let r = Rect { w: 1, h: 1 };\n    let s = r.square(3);\n}",
+   "expect_error": "E0599",
+   "highlight": [
+    9
+   ],
+   "sub": "associated fns need Type::",
+   "say": "Common mistake: calling square with a dot, on a value.",
+   "captions": "Common mistake: calling square with a dot, on a value."
+  },
+  {
+   "type": "run",
+   "heading": "Not a method",
+   "from_code": 5,
+   "quiet": true,
+   "say": "Error E zero five nine nine: no method named square. It's an associated function, so write Rect double colon square.",
+   "captions": "Error E0599: no method named square. It's an associated function, so write Rect::square."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Many impl blocks",
+   "file": "impl ×2",
+   "output": "one Rect",
+   "badge": "valid",
+   "say": "Bonus: a type can have several impl blocks. Rust combines them. Valid, just rarely needed."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "No self: associated fn",
+    "Call with Type::name",
+    "Self = this type",
+    "new() is a convention"
+   ],
+   "say": "Recap: no self means associated function. Call it with the type and double colon. Self means this type. New is a convention.",
+   "captions": "Recap: no self means associated function. Call it with Type::name. Self means this type. new() is a convention."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 31 ✓",
+   "link": "doc.rust-lang.org/book",
+   "question": [
+    "Tomorrow: derive(Debug)",
+    "& dbg!"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: derive Debug, and dbg. Follow for daily Rust!"
+  }
+ ]
+}
