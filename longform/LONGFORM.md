@@ -91,3 +91,8 @@ categoryId: "28", defaultLanguage: "en", containsSyntheticMedia: false}` (if 18:
 Append `{"slug", "date", "url", "title"}` to `state/longform_history.json`; commit `longform/<slug>/`
 (project, capture.json, captures/, script.py, thumbnail; not build/) and push to `main`.
 Final report: project, title, link, public time, and anything to check.
+
+## Bolt, the channel robot (owner, Dec 14)
+Set `MASCOT = True` in a project's `script.py`. Bolt stands big at the bottom-left and each shot (title, diagram, chart,
+terminal...) is shown shrunk inside a thought cloud that fills the rest of the frame. A shot can override Bolt with
+`"bolt": {"pose": "...", "face": "..."}`. Preview any project with it: `BOLT=1 python3 longform/engine/render_longform.py longform/<slug> --stills`.

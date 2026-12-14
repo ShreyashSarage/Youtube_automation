@@ -734,7 +734,7 @@ def lower_third(d, t):
         lt = t - ct
         if 0 <= lt < 4.2:
             a = 1.0 if CLEAN else eout(lt / 0.45) * (1 - ease((lt - 3.6) / 0.6)); tw = d.textlength(text, font=SANSB(30))
-            x0 = 60 - (1 - a) * 500; y0 = H - 140
+            x0 = (60 if not MASCOT else 520) - (1 - a) * 500; y0 = H - 140 if not MASCOT else H - 72
             d.rounded_rectangle((x0, y0, x0 + tw + 70, y0 + 64), 14, fill=(215, 90, 40)); d.rectangle((x0, y0, x0 + 10, y0 + 64), fill=(255, 220, 190))
             d.text((x0 + 38, y0 + 14), text, font=SANSB(30), fill=(255, 255, 255))
 
@@ -803,6 +803,67 @@ def compose_base(t):
         draw_chart(img, sh, lt, s["dur"])
     return img, focus
 
+# ------------------------------------------------------------------ Bolt (owner, Dec 14): script.py MASCOT = True puts the channel robot
+# bottom-left, big, "thinking" each shot: the shot is shrunk into a thought cloud that fills the rest of the frame.
+MASCOT = bool(getattr(S, "MASCOT", False)) or os.environ.get("BOLT") == "1"
+if MASCOT:
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pipeline")); import mascot as BOLT
+    BOLT_ACC = (222, 105, 50); BOLT_SIZE = 400; BOLT_XY = (40, H - 520)
+    CLOUD_BOX = (450, 28, 1896, 1000); CLOUD_IN = (512, 92, 1836, 938)
+    def _cloud():
+        m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); x0, y0, x1, y1 = CLOUD_BOX; r = 44
+        d.rounded_rectangle((x0 + r, y0 + r, x1 - r, y1 - r), 60, fill=255)
+        nx, ny = 14, 9
+        for i in range(nx + 1):
+            x = x0 + r + (x1 - x0 - 2 * r) * i / nx
+            for y in (y0 + r, y1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+        for j in range(ny + 1):
+            y = y0 + r + (y1 - y0 - 2 * r) * j / ny
+            for x in (x0 + r, x1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+        for (cx, cy, rr) in ((404, 640, 18), (368, 664, 12)):  # thought trail down to Bolt's head
+            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=255)
+        edge = m.filter(ImageFilter.MaxFilter(9))
+        ea = np.asarray(edge, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
+        bg = np.array(CLEAN_BG, np.float32); line = np.array([v * 0.75 for v in BOLT_ACC], np.float32); fill = np.array((24, 29, 39), np.float32)
+        return bg + ea * (line - bg) + ma * (fill - line)
+    CLOUD_ARR = _cloud(); BG_ARR = np.asarray(WALL, np.float32)
+    _BBOX = {}
+    def _shot_bbox(si):
+        if si not in _BBOX:
+            s = SHOTS[si]; box = None
+            for f in (0.1, 0.4, 0.7, 0.98):
+                im, _ = compose_base(s["start"] + s["dur"] * f)
+                b = Image.fromarray(np.clip(np.abs(np.asarray(im, np.int16) - np.asarray(WALL, np.int16)).max(2) * 8, 0, 255).astype(np.uint8)).getbbox()
+                if b: box = b if not box else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+            _BBOX[si] = box or (0, 0, W, H)
+        return _BBOX[si]
+    def _talk(s, t):
+        lt = t - s["start"] - s["vo"]
+        for pair, off in ((s["voice"], 0.0), (s.get("voice2"), s.get("voff2", 0.0))):
+            if not pair: continue
+            a, sr = pair; a = np.asarray(a, np.float32)
+            k = int((lt - off) * sr); n = sr // FPS
+            if 0 <= k < len(a) - n:
+                seg = a[k:k + n]; seg = seg if seg.ndim == 1 else seg.mean(1)
+                return float(min(1.0, np.sqrt(np.mean(seg ** 2)) / 0.08))
+        return 0.0
+    def _pose(s, t):
+        sh = s["shot"]; lt = t - s["start"]; sc = sh["scene"]
+        if sc == "title" and sh.get("outro"): pf = ("wave", "wink")
+        elif sc == "title": pf = ("wave", "happy") if lt < 2.0 else ("talk", "normal")
+        elif sc == "chart": pf = ("talk", "stars") if lt > 1.5 else ("think", "surprised")
+        else: pf = ("talk", "normal")
+        o = sh.get("bolt", {}); return o.get("pose", pf[0]), o.get("face", pf[1])
+    def bolt_frame(img, t, si, s):
+        bx = _shot_bbox(si); bw, bh = bx[2] - bx[0], bx[3] - bx[1]
+        iw, ih = CLOUD_IN[2] - CLOUD_IN[0], CLOUD_IN[3] - CLOUD_IN[1]; k = min(iw / bw, ih / bh, 1.0); nw, nh = int(bw * k), int(bh * k)
+        content = np.asarray(img.crop(bx).resize((nw, nh), Image.LANCZOS), np.float32) - np.array(CLEAN_BG, np.float32)
+        out = CLOUD_ARR.copy(); x0 = int((CLOUD_IN[0] + CLOUD_IN[2] - nw) / 2); y0 = int((CLOUD_IN[1] + CLOUD_IN[3] - nh) / 2)
+        out[y0:y0 + nh, x0:x0 + nw] += np.clip(content, 0, 255)
+        img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); pose, face = _pose(s, t)
+        BOLT.paste(img, t, pose, BOLT_XY[0], BOLT_XY[1], BOLT_SIZE, _talk(s, t) if pose == "talk" else 0.0, BOLT_ACC, face)
+        return img
+
 def render_frame(i):
     t = i / FPS
     if t < INTRO_DUR: return draw_intro(t).tobytes()
@@ -812,6 +873,7 @@ def render_frame(i):
     n = bisect.bisect_right(EV["clicks"], t); click = 0.0
     if n and t - EV["clicks"][n - 1] < 0.35: click = 1 - (t - EV["clicks"][n - 1]) / 0.35
     if CLEAN:
+        if MASCOT: img = bolt_frame(img, t, si, s)
         d = ImageDraw.Draw(img); lower_third(d, t); badges(d, t); return img.tobytes()
     if s["shot"]["scene"] not in ("title", "chart", "codes"): draw_cursor(d, mx, my, click)
     zx, zy, zs = CAM[i]

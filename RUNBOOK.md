@@ -41,6 +41,12 @@ Required top level:
 }
 ```
 
+### Bolt, the channel robot (owner, Dec 14)
+Always set top-level `"mascot": true`. Bolt stands big in the centre; in every scene except `hook` and `cta` the scene
+(heading, code, terminal, diagram) is shown shrunk inside a thought cloud above Bolt's head, as if Bolt is thinking it.
+Bolt's face follows the scene type (sad on a mistake, star eyes after a successful run); override per scene with
+`"bolt": {"pose": "...", "face": "..."}` (poses/faces in `pipeline/mascot.py`). Keep the hook `big` ≤ 11 chars so it stays on one line above Bolt.
+
 ### Look: clean (owner, Nov 26)
 Every Short uses the **clean** style (the default; `"style": "clean"`): a plain dark background, no moving background, no camera moves,
 flashes or glow, and every scene shown finished (no pop-in or slide-in). The only motion is the code-line highlight that follows the voice,
