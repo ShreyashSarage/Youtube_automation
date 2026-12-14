@@ -234,7 +234,7 @@ def sc_code(d, t, s, dur):
     fs = int(min(46, (W - 230) / (longest * 0.602)))
     f = M(fs); lh = fs * 1.5
     e = 1.0 if CLEAN else ease((t - 0.4) / 0.6); x0, x1 = 60, W - 60
-    top = max(y + 50, 560); hgt = 120 + lh * len(lines)
+    top = (y + 40) if MASCOT else max(y + 50, 560); hgt = 120 + lh * len(lines)
     steps = s.get("steps", [])
     reveal = min(1.6, dur * 0.25) if steps else dur * 0.6
     if e > 0.02:
@@ -299,7 +299,7 @@ def sc_run(d, t, s, dur):
             out.append(l[:cut]); l = "    " + l[cut:].lstrip()
         out.append(l)
     out = out[:18]; f = M(fs); lh = fs * 1.42
-    e = ease((t - 0.4) / 0.6); x0, x1 = 40, W - 40; top = max(y + 40, 520); hgt = 110 + lh * (len(out) + 1)
+    e = ease((t - 0.4) / 0.6); x0, x1 = 40, W - 40; top = (y + 30) if MASCOT else max(y + 40, 520); hgt = 110 + lh * (len(out) + 1)
     if e > 0.02:
         d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=(14, 16, 22), outline=(70, 80, 95), width=3)
         for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
@@ -450,7 +450,9 @@ def render(idx):
     if CLEAN:
         # finished state of the scene; code scenes keep real time so the explained line is highlighted with the voice
         TYPES[sc["type"]](ImageDraw.Draw(layer), t if sc["type"] == "code" else max(dur - 0.05, 0.0), sc, dur)
-        out = out + np.asarray(layer, np.float32) + hud(T)
+        if MASCOT and sc["type"] not in HERO:  # Bolt is "thinking" the scene: content shrinks into a thought cloud
+            out = out + CLOUD_ARR + np.asarray(into_cloud(layer, si, dur), np.float32) + hud(T)
+        else: out = out + np.asarray(layer, np.float32) + hud(T)
         frame = np.clip(out, 0, 255).astype(np.uint8)
         if CAPS: frame = burn_caption(frame, T)
         if MASCOT: frame = burn_bolt(frame, T, sc, t)
@@ -484,7 +486,7 @@ def render(idx):
 CAPS = []
 _cp = os.path.join(BUILD, "captions_burn.json")
 if SPEC.get("captions", True) and os.path.exists(_cp): CAPS = json.load(open(_cp))
-CAP_Y = 1505
+CAP_Y = 1520 if MASCOT else 1505
 def burn_caption(frame, T):
     cur = next((c for c in CAPS if c[0] <= T < c[1] + 0.08), None)
     if not cur: return frame
@@ -517,21 +519,58 @@ if MASCOT:
     _a = _a.reshape(-1, _ch).mean(1); _hop = _sr // FPS
     TALK = np.array([np.sqrt(np.mean(_a[i * _hop:(i + 1) * _hop] ** 2)) for i in range(len(_a) // _hop)] or [0.0])
     TALK = np.clip(TALK / (np.percentile(TALK, 95) + 1e-9), 0, 1)
+HERO = ("hook", "cta")
+# thought-cloud layout (1080x1920): cloud on top, trail of dots, big Bolt below, captions under Bolt
+CLOUD_BOX = (30, 108, 1050, 1000); CLOUD_IN = (76, 178, 1004, 948); BOLT_SIZE, BOLT_Y = 400, 1040
+def _cloud():
+    m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); x0, y0, x1, y1 = CLOUD_BOX; r = 46
+    d.rounded_rectangle((x0 + r, y0 + r, x1 - r, y1 - r), 60, fill=255)
+    nx, ny = 9, 8
+    for i in range(nx + 1):
+        x = x0 + r + (x1 - x0 - 2 * r) * i / nx
+        for y in (y0 + r, y1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    for j in range(ny + 1):
+        y = y0 + r + (y1 - y0 - 2 * r) * j / ny
+        for x in (x0 + r, x1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
+    for (cx, cy, rr) in ((590, 1024, 17), (566, 1052, 11)):  # thought trail down to Bolt's head
+        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=255)
+    edge = m.filter(ImageFilter.MaxFilter(9))
+    arr = np.zeros((H, W, 3), np.float32)
+    ea = np.asarray(edge, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
+    line = np.array([v * 0.75 for v in RUST], np.float32); fill = np.array((24, 29, 39), np.float32)
+    arr += ea * (line - np.array(CLEAN_BG, np.float32)); arr += ma * (fill - line)
+    return arr
+CLOUD_ARR = _cloud() if MASCOT else None
+_BBOX = {}
+def into_cloud(layer, si, dur):
+    """Shrink the scene (heading + code/terminal/diagram) to fit inside the cloud; same scale for the whole scene."""
+    if si not in _BBOX:
+        sc = SCENES[si]; box = None
+        for f in (0.05, 0.3, 0.55, 0.8, 0.99):
+            tmp = Image.new("RGB", (W, H)); TYPES[sc["type"]](ImageDraw.Draw(tmp), dur * f if sc["type"] == "code" else max(dur - 0.05, 0.0), sc, dur)
+            b = tmp.crop((0, 150, W, H)).getbbox()
+            if b: b = (b[0], b[1] + 150, b[2], b[3] + 150); box = b if not box else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+        _BBOX[si] = box or (0, 150, W, 1450)
+    bx = _BBOX[si]; bw, bh = bx[2] - bx[0], bx[3] - bx[1]; iw, ih = CLOUD_IN[2] - CLOUD_IN[0], CLOUD_IN[3] - CLOUD_IN[1]
+    k = min(iw / bw, ih / bh, 1.0); nw, nh = int(bw * k), int(bh * k)
+    out = Image.new("RGB", (W, H))
+    out.paste(layer.crop(bx).resize((nw, nh), Image.LANCZOS), (int((CLOUD_IN[0] + CLOUD_IN[2] - nw) / 2), int((CLOUD_IN[1] + CLOUD_IN[3] - nh) / 2)))
+    return out
 def bolt_pose(sc, t):
     """(pose, face) for a scene; a scene can override with "bolt": {"pose": .., "face": ..}."""
     ty = sc["type"]; run_ok = RUNS.get(str(SCENES.index(sc)), {}).get("ok", True)
     if ty == "hook": pf = ("shrug", "surprised") if t < 1.8 else ("talk", "normal")
     elif ty == "cta": pf = ("wave", "wink")
-    elif ty == "code" and sc.get("expect_error"): pf = ("think", "normal")
+    elif ty == "code" and sc.get("expect_error"): pf = ("talk", "sad")
     elif ty == "run" and not run_ok: pf = ("talk", "angry")
     elif ty == "run": pf = ("celebrate", "happy") if t < 2.2 else ("talk", "stars")
     else: pf = ("talk", "normal")
     o = sc.get("bolt", {}); return o.get("pose", pf[0]), o.get("face", pf[1])
 def burn_bolt(frame, T, sc, t):
     pose, face = bolt_pose(sc, t); i = int(T * FPS); talk = float(TALK[min(i, len(TALK) - 1)])
-    if sc["type"] == "hook": size, y = 400, 700
-    elif sc["type"] == "cta": size, y = 290, 745
-    else: size, y = 220, 1612
+    if sc["type"] == "hook": size, y = 470, 665
+    elif sc["type"] == "cta": size, y = 330, 712
+    else: size, y = BOLT_SIZE, BOLT_Y
     img = Image.fromarray(frame); BOLT.paste(img, T, pose, W / 2 - size / 2, y, size, talk, RUST, face)
     return np.asarray(img)
 

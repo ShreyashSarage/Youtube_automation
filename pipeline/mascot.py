@@ -113,7 +113,7 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=(222, 105, 50), face=None
                 s_ = -side if face == "angry" else side
                 d.line((ex - 6 * U, cy - 10 * U - 2.5 * U * s_, ex + 6 * U, cy - 10 * U + 2.5 * U * s_), fill=EYE, width=int(2 * U))
     my = cy + 12 * U
-    if state == "talk" and face in ("normal", "angry", "stars"):
+    if state == "talk" and face in ("normal", "angry", "stars", "sad"):
         o = 1.2 * U + 5.5 * U * max(0.0, min(1.0, talk))
         d.rounded_rectangle((cx - 7 * U, my - o / 2, cx + 7 * U, my + o / 2), int(2 * U), fill=EYE)
     elif face == "surprised":
