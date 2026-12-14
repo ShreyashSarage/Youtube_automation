@@ -47,6 +47,9 @@ CLEAN_BG = (14, 16, 21)
 RUST = TH["A"]; BLUE = TH["A2"]; BLUE_BAR = tuple(int(c * 0.65) for c in TH["A2"])
 import visuals as VIS
 VIS.setpal(A=RUST, A2=BLUE)
+# Bolt, the channel robot (owner, Dec 14): spec "mascot": true puts it centred on screen,
+# big in the hook and cta, small under the captions elsewhere. Mouth follows the voice.
+MASCOT = bool(SPEC.get("mascot"))
 
 def clamp(t): return max(0.0, min(1.0, t))
 def ease(t): t = clamp(t); return 1 - (1 - t) ** 3
@@ -99,7 +102,7 @@ def sc_visual(d, t, s, dur):
 
 def sc_hook(d, t, s, dur):
     if s.get("visual"):
-        dimmed_visual(d, s["visual"], t, dur, s, 0.3)
+        if not MASCOT: dimmed_visual(d, s["visual"], t, dur, s, 0.3)
         a, dy = appear(t, 0.1); ybig = 470
         if s.get("top"):
             lines, f, sz = wrap(d, s["top"], MB, 90, 960, 1, 40)
@@ -450,6 +453,7 @@ def render(idx):
         out = out + np.asarray(layer, np.float32) + hud(T)
         frame = np.clip(out, 0, 255).astype(np.uint8)
         if CAPS: frame = burn_caption(frame, T)
+        if MASCOT: frame = burn_bolt(frame, T, sc, t)
         return frame.tobytes()
     TYPES[sc["type"]](ImageDraw.Draw(layer), t, sc, dur)
     last = si == len(SCENES) - 1
@@ -502,6 +506,33 @@ def burn_caption(frame, T):
             d.rounded_rectangle((x - 12, y - 6, x + wd + 12, y + size * 1.16), 16, fill=RUST)
         d.text((x, y), w_, font=f, fill=(10, 10, 14) if on else WHITE, stroke_width=0 if on else 6, stroke_fill=(0, 0, 0))
         x += wd + sp
+    return np.asarray(img)
+
+TALK = np.zeros(1)
+if MASCOT:
+    import mascot as BOLT, wave as _wave
+    with _wave.open(os.path.join(BUILD, "voice.wav")) as _w:
+        _sr, _ch, _sw = _w.getframerate(), _w.getnchannels(), _w.getsampwidth()
+        _a = np.frombuffer(_w.readframes(_w.getnframes()), {2: np.int16, 4: np.int32}[_sw]).astype(np.float32)
+    _a = _a.reshape(-1, _ch).mean(1); _hop = _sr // FPS
+    TALK = np.array([np.sqrt(np.mean(_a[i * _hop:(i + 1) * _hop] ** 2)) for i in range(len(_a) // _hop)] or [0.0])
+    TALK = np.clip(TALK / (np.percentile(TALK, 95) + 1e-9), 0, 1)
+def bolt_pose(sc, t):
+    """(pose, face) for a scene; a scene can override with "bolt": {"pose": .., "face": ..}."""
+    ty = sc["type"]; run_ok = RUNS.get(str(SCENES.index(sc)), {}).get("ok", True)
+    if ty == "hook": pf = ("shrug", "surprised") if t < 1.8 else ("talk", "normal")
+    elif ty == "cta": pf = ("wave", "wink")
+    elif ty == "code" and sc.get("expect_error"): pf = ("think", "normal")
+    elif ty == "run" and not run_ok: pf = ("talk", "angry")
+    elif ty == "run": pf = ("celebrate", "happy") if t < 2.2 else ("talk", "stars")
+    else: pf = ("talk", "normal")
+    o = sc.get("bolt", {}); return o.get("pose", pf[0]), o.get("face", pf[1])
+def burn_bolt(frame, T, sc, t):
+    pose, face = bolt_pose(sc, t); i = int(T * FPS); talk = float(TALK[min(i, len(TALK) - 1)])
+    if sc["type"] == "hook": size, y = 400, 700
+    elif sc["type"] == "cta": size, y = 290, 745
+    else: size, y = 220, 1612
+    img = Image.fromarray(frame); BOLT.paste(img, T, pose, W / 2 - size / 2, y, size, talk, RUST, face)
     return np.asarray(img)
 
 # ---------------- thumbnail (cover frame) ----------------

@@ -20,7 +20,7 @@ recheck = "--recheck" in args  # re-check an already-posted episode's content; s
 
 # 1. never post twice in a day, never repeat a day
 if not recheck and any(h.get("date") == today for h in hist): errs.append(f"history.json already has a post dated {today}: stop, do not publish")
-done = {h["day"] for h in hist}
+done = {h["day"] for h in hist if h.get("day") is not None}  # special (non-curriculum) Shorts have no day
 if not recheck and day in done: errs.append(f"day {day} is already in history.json")
 nxt = next((l for l in cur if l["day"] not in done), None)
 if not recheck and nxt and day != nxt["day"]: errs.append(f"spec is day {day} but the next unposted lesson is day {nxt['day']} ({nxt['title']})")
