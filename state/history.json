@@ -395,6 +395,19 @@
    ],
    "spec": "episodes/2026-12-17-rust1100/spec.json",
    "post": "post_ab66e1e2b2ab2fc1"
+  },
+  {
+   "date": "2026-12-19",
+   "day": 32,
+   "topic": "#[derive(Debug)] & dbg!",
+   "title": "How to Print a Struct in Rust (derive Debug & dbg!) 🦀 | Rust Day 32 #Shorts",
+   "url": "https://www.youtube.com/watch?v=QNBCqQ06JXs",
+   "publishAt": "2026-12-19T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch05-02-example-structs.html"
+   ],
+   "post_id": "post_2a86891b88e447e3",
+   "mascot": true
   }
  ]
 }

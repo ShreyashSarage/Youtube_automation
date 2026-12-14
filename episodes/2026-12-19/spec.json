@@ -1,0 +1,199 @@
+{
+ "day": 32,
+ "topic": "#[derive(Debug)] & dbg!",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 32",
+ "crate": "dbgdemo",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch05-02-example-structs.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "PRINT ANY",
+   "STRUCT"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "r.w",
+     "value": "30",
+     "plain": true
+    },
+    {
+     "name": "r.h",
+     "value": "50",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Print a Struct in Rust (derive Debug & dbg!) 🦀 | Rust Day 32 #Shorts",
+  "description": "How to print a struct in Rust: add derive(Debug), print with {:?}, and debug any value with dbg!. (Rust Day 32 of the Zero to Pro series)\n\n📌 In this short:\n✅ derive(Debug) above a struct lets you print it with {:?} (or {:#?} for one field per line)\n✅ Forgetting it gives error E0277: Rect doesn't implement Debug\n✅ dbg! prints the file, line, the expression and its value, then hands the value back\n✅ dbg! writes to stderr, println! to stdout; pass &r so dbg! doesn't take ownership\n\n💻 Code from the video:\n#[derive(Debug)]\nstruct Rect { w: u32, h: u32 }\nfn main() {\n    let scale = 2;\n    let r = Rect {\n        w: dbg!(30 * scale),\n        h: 50,\n    };\n    dbg!(&r);\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch05-02-example-structs.html\n⏭️ Tomorrow: Enums\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #debugging #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 32",
+   "rustlang",
+   "rust derive debug",
+   "rust dbg macro",
+   "rust print struct",
+   "rust debugging",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "compiler",
+   "top": "Rust Day 32",
+   "big": "Can't print?",
+   "sub": [],
+   "file": "Rect",
+   "output": "{:?}",
+   "badge": "Debug",
+   "say": "Why won't Rust print your struct? One line fixes it."
+  },
+  {
+   "type": "code",
+   "heading": "derive(Debug)",
+   "file": "main.rs",
+   "code": "#[derive(Debug)]\nstruct Rect {\n    w: u32,\n    h: u32,\n}\nfn main() {\n    let r = Rect { w: 30, h: 50 };\n    println!(\"{r:?}\");\n}",
+   "expect": "Rect { w: 30, h: 50 }",
+   "say": "Put hash derive Debug right above the struct. Now Rust can show every field. Then print with colon question mark in the braces: the debug format, made for developers.",
+   "captions": "Put #[derive(Debug)] right above the struct. Now Rust can show every field. Then print with {:?} in the braces: the debug format, made for developers.",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "one line: derive Debug",
+     "at": "Put hash derive"
+    },
+    {
+     "lines": [
+      2,
+      3,
+      4
+     ],
+     "note": "every field shown",
+     "at": "Now Rust can show"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "{:?} = debug format",
+     "at": "Then print"
+    }
+   ],
+   "check": "#![allow(dead_code)] #[derive(Debug)]\nstruct Rect {\n    w: u32,\n    h: u32,\n}\nfn main() {\n    let r = Rect { w: 30, h: 50 };\n    println!(\"{r:?}\");\n}"
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "Rect { w: 30, h: 50 }",
+   "say": "Run it: Rect, w thirty, h fifty."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "struct Rect {\n    w: u32,\n    h: u32,\n}\nfn main() {\n    let r = Rect { w: 30, h: 50 };\n    println!(\"{r:?}\");\n}",
+   "expect_error": "E0277",
+   "highlight": [
+    7
+   ],
+   "sub": "error E0277: not Debug",
+   "say": "Common mistake: forget the derive line. Error E zero two seven seven: Rect doesn't implement Debug.",
+   "captions": "Common mistake: forget the derive line. Error E0277: Rect doesn't implement Debug."
+  },
+  {
+   "type": "code",
+   "heading": "dbg! macro",
+   "file": "main.rs",
+   "code": "#[derive(Debug)]\nstruct Rect { w: u32, h: u32 }\nfn main() {\n    let scale = 2;\n    let r = Rect {\n        w: dbg!(30 * scale),\n        h: 50,\n    };\n    dbg!(&r);\n}",
+   "say": "Even faster: dbg bang. Wrap any expression, like thirty times scale. Pass ampersand r to look at the struct without moving it.",
+   "captions": "Even faster: dbg! Wrap any expression, like 30 * scale. Pass &r to look at the struct without moving it.",
+   "steps": [
+    {
+     "lines": [
+      6
+     ],
+     "note": "wrap any expression",
+     "at": "Wrap any expression"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "&r: don't move it",
+     "at": "Pass ampersand"
+    }
+   ],
+   "check": "#![allow(dead_code)] #[derive(Debug)]\nstruct Rect { w: u32, h: u32 }\nfn main() {\n    let scale = 2;\n    let r = Rect {\n        w: dbg!(30 * scale),\n        h: 50,\n    };\n    dbg!(&r);\n}"
+  },
+  {
+   "type": "run",
+   "heading": "File, line, value",
+   "from_code": 4,
+   "say": "It prints the file, line and column, the code, and the value. The struct comes out pretty, one field per line."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Goes to stderr",
+   "file": "dbg!(&r)",
+   "output": "stderr",
+   "badge": "file:line",
+   "say": "And it goes to standard error, not standard output, so it stays apart from your program's real output."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "dbg! gives it back",
+   "items": [
+    {
+     "name": "scale",
+     "value": "2",
+     "kw": "let"
+    },
+    {
+     "name": "r.w",
+     "value": "60",
+     "plain": true
+    }
+   ],
+   "say": "dbg also hands the value back. So w still gets sixty."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "#[derive(Debug)]",
+    "{:?} debug print",
+    "{:#?} pretty print",
+    "dbg!: file, line, value"
+   ],
+   "say": "Recap: derive Debug, then colon question mark. Colon hash question mark prints pretty. dbg bang shows file, line and value.",
+   "captions": "Recap: #[derive(Debug)], then {:?}. {:#?} prints pretty. dbg! shows file, line and value."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 32 ✓",
+   "question": [
+    "Tomorrow: Enums"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: enums. Follow for daily Rust!"
+  }
+ ]
+}
