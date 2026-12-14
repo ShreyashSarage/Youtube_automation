@@ -354,6 +354,47 @@
    "sources": [
     "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
    ]
+  },
+  {
+   "date": "2026-12-18",
+   "day": 31,
+   "topic": "Associated functions & new()",
+   "title": "Rust Associated Functions & new() Explained (Type::new) 🦀 | Rust Day 31 #Shorts",
+   "url": "https://www.youtube.com/watch?v=3sooogcXUHs",
+   "publishAt": "2026-12-18T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch05-03-method-syntax.html"
+   ],
+   "post": "post_64deda9c46be75f4"
+  },
+  {
+   "date": "2026-12-15",
+   "special": true,
+   "topic": "Discord rewrites its app in Rust",
+   "title": "Why Discord Rewrote Its App in Rust (the 2-Minute Mystery) 🦀 #Shorts",
+   "url": "https://www.youtube.com/watch?v=b5Tg0DGxRGs",
+   "publishAt": "2026-12-15T18:00:00+05:30",
+   "sources": [
+    "https://discord.com/blog/why-discord-is-switching-from-go-to-rust",
+    "https://www.gpui.rs/",
+    "https://www.windowslatest.com/2026/11/05/discord-is-killing-its-electron-app-that-can-eat-4gb-of-ram-on-windows-11-and-the-rust-rebuild-uses-just-290mb/"
+   ],
+   "spec": "episodes/2026-12-15-discord/spec.json",
+   "post": "post_e5413036cddf13f1"
+  },
+  {
+   "date": "2026-12-17",
+   "special": true,
+   "topic": "Rust 1.100 and the never type",
+   "title": "Rust 1.100 Is Out: One Character Took 10 Years (Never Type) 🦀 #Shorts",
+   "url": "https://www.youtube.com/watch?v=IWQAzdl1ZjQ",
+   "publishAt": "2026-12-17T18:00:00+05:30",
+   "sources": [
+    "https://blog.rust-lang.org/2026/11/12/Rust-1.100.0/",
+    "https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/"
+   ],
+   "spec": "episodes/2026-12-17-rust1100/spec.json",
+   "post": "post_ab66e1e2b2ab2fc1"
   }
  ]
 }

@@ -69,6 +69,15 @@
    "publishAt": "2026-12-14T18:00:00+05:30",
    "special": true,
    "post": "post_c8cb929a8cc3a6fd"
+  },
+  {
+   "slug": "rust-tiobe-2027",
+   "date": "2026-12-16",
+   "url": "https://www.youtube.com/watch?v=L3zOYyjQVls",
+   "title": "Rust Is Now Top 10 on TIOBE: Should You Learn Rust in 2027? (The 1.69% Puzzle)",
+   "publishAt": "2026-12-16T18:00:00+05:30",
+   "special": true,
+   "post": "post_8756ccd585cad492"
   }
  ]
 }
