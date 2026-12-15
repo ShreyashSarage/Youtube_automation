@@ -1,0 +1,223 @@
+{
+ "day": 35,
+ "topic": "match",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 35",
+ "crate": "matching",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch06-02-match.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "RUST MATCH"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Dime",
+     "value": "10",
+     "plain": true
+    },
+    {
+     "name": "Some(5)",
+     "value": "Some(6)",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How match Works in Rust (Patterns, Some, _ Catch-All) 🦀 | Rust Day 35 #Shorts",
+  "description": "How match works in Rust: compare a value against patterns, pull data out of enums, and let the compiler check you handled every case. (Rust Day 35 of the Zero to Pro series)\n\n📌 In this short:\n✅ match tests patterns top to bottom; each arm is pattern ⇒ code\n✅ Some(i) ⇒ Some(i + 1) binds the value inside the Option to i\n✅ match must be exhaustive: forget None and you get error E0004\n✅ _ is the catch-all: it matches anything not listed (put it last)\n\n💻 Code from the video (→ and ⇒ stand for the arrows; YouTube blocks angle brackets):\nenum Coin { Penny, Nickel, Dime }\nfn value(c: Coin) → u8 {\n    match c {\n        Coin::Penny ⇒ 1,\n        Coin::Nickel ⇒ 5,\n        Coin::Dime ⇒ 10,\n    }\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch06-02-match.html\n⏭️ Tomorrow: if let & let else\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #patternmatching #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 35",
+   "rustlang",
+   "rust match",
+   "rust pattern matching",
+   "rust match option",
+   "rust exhaustive match",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 35",
+   "big": "All cases?",
+   "sub": [],
+   "input": "Coin",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Penny",
+     "result": "1"
+    },
+    {
+     "pattern": "Dime",
+     "result": "10"
+    }
+   ],
+   "hit": 1,
+   "say": "Forget one case, and Rust refuses to compile. Meet match."
+  },
+  {
+   "type": "code",
+   "heading": "match",
+   "file": "main.rs",
+   "code": "enum Coin { Penny, Nickel, Dime }\nfn value(c: Coin) -> u8 {\n    match c {\n        Coin::Penny => 1,\n        Coin::Nickel => 5,\n        Coin::Dime => 10,\n    }\n}\nfn main() {\n    let v = value(Coin::Dime);\n    println!(\"{v}\");\n}",
+   "check": "#![allow(dead_code)] enum Coin { Penny, Nickel, Dime }\nfn value(c: Coin) -> u8 {\n    match c {\n        Coin::Penny => 1,\n        Coin::Nickel => 5,\n        Coin::Dime => 10,\n    }\n}\nfn main() {\n    let v = value(Coin::Dime);\n    println!(\"{v}\");\n}",
+   "expect": "10",
+   "say": "match compares a value against patterns, top to bottom. Each arm is a pattern, an arrow, and code. Dime matches the third arm, so value returns ten.",
+   "captions": "match compares a value against patterns, top to bottom. Each arm is a pattern, =>, and code. Dime matches the third arm, so value returns 10.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "match the value",
+     "at": "match compares"
+    },
+    {
+     "lines": [
+      4,
+      5,
+      6
+     ],
+     "note": "arms: pattern => code",
+     "at": "Each arm"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "Dime => 10",
+     "at": "Dime matches"
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "10",
+   "say": "Run it: ten."
+  },
+  {
+   "type": "code",
+   "heading": "Arms grab data",
+   "file": "main.rs",
+   "code": "fn plus_one(x: Option<i32>)\n    -> Option<i32> {\n    match x {\n        None => None,\n        Some(i) => Some(i + 1),\n    }\n}\nfn main() {\n    let r = plus_one(Some(5));\n    println!(\"{r:?}\");\n}",
+   "expect": "Some(6)",
+   "say": "Arms can grab data out. Some of i binds the number inside to i, so Some five becomes Some six. None stays None.",
+   "captions": "Arms can grab data out. Some(i) binds the number inside to i, so Some(5) becomes Some(6). None stays None.",
+   "steps": [
+    {
+     "lines": [
+      5
+     ],
+     "note": "Some(i) binds the value",
+     "at": "Some of i"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "Some(5) → Some(6)",
+     "at": "so Some five"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "None => None",
+     "at": "None stays"
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn plus_one(x: Option<i32>)\n    -> Option<i32> {\n    match x {\n        Some(i) => Some(i + 1),\n    }\n}\nfn main() {}",
+   "expect_error": "E0004",
+   "highlight": [
+    3
+   ],
+   "sub": "no None arm",
+   "say": "Common mistake: forget the None arm."
+  },
+  {
+   "type": "run",
+   "heading": "Not exhaustive",
+   "from_code": 4,
+   "quiet": true,
+   "say": "Error E zero zero zero four: non-exhaustive patterns, None not covered. match must handle every possible case.",
+   "captions": "Error E0004: non-exhaustive patterns, None not covered. match must handle every possible case."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "_ catches the rest",
+   "input": "roll = 9",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "3",
+     "result": "hat"
+    },
+    {
+     "pattern": "7",
+     "result": "no hat"
+    },
+    {
+     "pattern": "_",
+     "result": "move"
+    }
+   ],
+   "hit": 2,
+   "say": "Don't want to list everything? Underscore catches the rest. Roll a nine, and the last arm runs.",
+   "captions": "Don't want to list everything? _ catches the rest. Roll a 9, and the last arm runs."
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Checked for you",
+   "file": "match",
+   "output": "all cases",
+   "badge": "exhaustive",
+   "say": "So the compiler checks every match for you. No forgotten case can sneak into your program."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Patterns, top to bottom",
+    "Some(i) binds a value",
+    "Must cover every case",
+    "_ catches the rest"
+   ],
+   "say": "Recap: match tests patterns in order. Arms can bind values. Every case must be handled. Underscore catches the rest.",
+   "captions": "Recap: match tests patterns in order. Arms can bind values. Every case must be handled. _ catches the rest."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 35 ✓",
+   "question": [
+    "Tomorrow: if let",
+    "& let else"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: if let, and let else. Follow for daily Rust!"
+  }
+ ]
+}
