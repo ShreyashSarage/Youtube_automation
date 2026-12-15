@@ -1,0 +1,176 @@
+{
+ "day": 34,
+ "topic": "Option: no more null",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 34",
+ "crate": "opt",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "NO NULL?"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "a",
+     "value": "Some(5)",
+     "plain": true
+    },
+    {
+     "name": "b",
+     "value": "None",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Why Rust Has No Null: Option, Some & None Explained 🦀 | Rust Day 34 #Shorts",
+  "description": "Why Rust has no null: Option is an enum that is either Some(value) or None, and the compiler makes you handle None. (Rust Day 34 of the Zero to Pro series)\n\n📌 In this short:\n✅ Option is an enum with two variants: Some(T) holds a value, None means no value\n✅ It's in the prelude: use Some and None directly, no import\n✅ None alone has no type info, so write the type: Option‹i32›\n✅ Adding an Option to a number is error E0277: handle None first\n✅ Null's inventor Tony Hoare called it his \"billion-dollar mistake\"\n\n💻 Code from the video (‹ › are the angle brackets in real code):\nfn main() {\n    let a = Some(5);\n    let b: Option‹i32› = None;\n    println!(\"{a:?} {b:?}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html\n⏭️ Tomorrow: match\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #option #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 34",
+   "rustlang",
+   "rust option",
+   "rust some none",
+   "rust null",
+   "rust null safety",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "shield",
+   "top": "Rust Day 34",
+   "big": "No null?!",
+   "sub": [],
+   "label": "no null",
+   "say": "Rust has no null. So how do you say: there's no value here?"
+  },
+  {
+   "type": "code",
+   "heading": "Option",
+   "file": "main.rs",
+   "code": "fn main() {\n    let a = Some(5);\n    let b: Option<i32> = None;\n    println!(\"{a:?} {b:?}\");\n}",
+   "expect": "Some(5) None",
+   "say": "Meet Option, an enum with two variants. Some holds a value, None means no value. a is Some five. b is None, and we write its type, Option of i32, because None alone gives no clue.",
+   "captions": "Meet Option, an enum with two variants. Some holds a value, None means no value. a is Some(5). b is None, and we write its type, Option<i32>, because None alone gives no clue.",
+   "steps": [
+    {
+     "lines": [
+      2,
+      3
+     ],
+     "note": "Some or None",
+     "at": "Meet Option"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "Some(5): has a value",
+     "at": "a is Some"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "None: no value",
+     "at": "b is None"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "say the type: Option<i32>",
+     "at": "and we write"
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "caption": "Some(5) None",
+   "say": "Run it: Some five, then None."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Always one of two",
+   "input": "Option<i32>",
+   "kind": "enum",
+   "arms": [
+    {
+     "pattern": "Some(5)",
+     "result": "a value"
+    },
+    {
+     "pattern": "None",
+     "result": "nothing"
+    }
+   ],
+   "hit": 0,
+   "say": "Like yesterday's enums, an Option is always exactly one: Some with data, or None. It's built in, no import needed."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Why no null?",
+   "label": "billion-dollar mistake",
+   "say": "Why bother? In many languages any value might secretly be null, and using it crashes at runtime. Null's inventor, Tony Hoare, called it his billion dollar mistake."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let x: i8 = 5;\n    let y: Option<i8> = Some(5);\n    let sum = x + y;\n}",
+   "expect_error": "E0277",
+   "highlight": [
+    4
+   ],
+   "sub": "Option + number",
+   "say": "Common mistake: adding an Option to a number.",
+   "captions": "Common mistake: adding an Option to a number."
+  },
+  {
+   "type": "run",
+   "heading": "Different types",
+   "from_code": 5,
+   "quiet": true,
+   "say": "Error E zero two seven seven: cannot add Option of i8 to i8. Rust won't let you forget the None case. That's the whole point.",
+   "captions": "Error E0277: cannot add Option<i8> to i8. Rust won't let you forget the None case. That's the whole point."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Option = Some or None",
+    "No null in Rust",
+    "Built in: no import",
+    "Handle None first"
+   ],
+   "say": "Recap: Option is Some or None. It replaces null, it's built in, and you must handle None before using the value."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 34 ✓",
+   "question": [
+    "Tomorrow: match"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: match, how to open an Option. Follow for daily Rust!"
+  }
+ ]
+}
