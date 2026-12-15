@@ -53,6 +53,9 @@ for i, sc in enumerate(spec["scenes"]):
             if skip and (l.startswith("error") or l.lstrip().startswith("Compiling")): skip = False
             if not skip: kept.append(l)
         lines = kept
+    if r.returncode != 0:  # drop "note: ... defined here" blocks that point into the std library (/rustc/<hash>/... paths)
+        k = next((k for k, l in enumerate(lines) if l.startswith("note:") and "defined here" in l), None)
+        if k is not None: lines = lines[:k]
     if r.returncode != 0:  # long compiler errors: keep the top through the first "= help"/"= note" line
         h = next((k for k, l in enumerate(lines) if l.strip().startswith(("= help", "= note"))), None)
         if h is not None: lines = lines[:h + 1]
