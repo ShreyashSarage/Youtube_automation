@@ -421,6 +421,19 @@
    ],
    "post_id": "post_dc2c6cd01b211a82",
    "mascot": true
+  },
+  {
+   "date": "2026-12-21",
+   "day": 34,
+   "topic": "Option: no more null",
+   "title": "Why Rust Has No Null: Option, Some & None Explained 🦀 | Rust Day 34 #Shorts",
+   "url": "https://www.youtube.com/watch?v=r38Q_voG0z0",
+   "publishAt": "2026-12-21T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html"
+   ],
+   "post_id": "post_f31516dfb0fd6216",
+   "mascot": true
   }
  ]
 }
