@@ -1,0 +1,17 @@
+[
+ {"id": "tools", "project": "uv-vs-pip", "cmd": "mkdir -p ~/uv-vs-pip && cd ~/uv-vs-pip && uv --version && python3 --version && nproc", "cwd": "home", "shown": "uv --version && python3 --version && nproc"},
+ {"id": "ls", "cmd": "ls && cat requirements.txt", "write": ["requirements.txt", "bench.sh"]},
+ {"id": "clean", "cmd": "rm -rf ~/.cache/pip ~/.cache/uv && echo 'both caches are empty'"},
+ {"id": "venv_pip", "cmd": "time python3 -m venv .venv-pip"},
+ {"id": "venv_uv", "cmd": "time uv venv .venv-uv"},
+ {"id": "cold_pip", "cmd": "export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_CONFIG_FILE=/dev/null; time .venv-pip/bin/pip install -q -r requirements.txt", "shown": "time .venv-pip/bin/pip install -q -r requirements.txt"},
+ {"id": "cold_uv", "cmd": "time uv pip install -q -p .venv-uv -r requirements.txt"},
+ {"id": "count", "cmd": "echo \"pip: $(.venv-pip/bin/pip list 2>/dev/null | tail -n +3 | wc -l) packages\"; echo \"uv:  $(uv pip list -p .venv-uv 2>/dev/null | tail -n +3 | wc -l) packages\"", "shown": "pip list | wc -l   # both venvs"},
+ {"id": "cache", "cmd": "cd ~/.cache && du -sh pip uv"},
+ {"id": "reset", "cmd": "rm -rf .venv-pip .venv-uv && python3 -m venv .venv-pip && uv venv -q .venv-uv && echo 'fresh venvs, caches kept'"},
+ {"id": "warm_pip", "cmd": "export PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_CONFIG_FILE=/dev/null; time .venv-pip/bin/pip install -q -r requirements.txt", "shown": "time .venv-pip/bin/pip install -q -r requirements.txt"},
+ {"id": "warm_uv", "cmd": "time uv pip install -p .venv-uv -r requirements.txt"},
+ {"id": "pyc", "cmd": "echo \"pip venv: $(find .venv-pip -name '*.pyc' | wc -l) .pyc files\"; echo \"uv venv:  $(find .venv-uv -name '*.pyc' | wc -l) .pyc files\"", "shown": "find .venv-pip .venv-uv -name '*.pyc' | wc -l"},
+ {"id": "pyc_uv", "cmd": "rm -rf .venv-uv && uv venv -q .venv-uv && time uv pip install -q --compile-bytecode -p .venv-uv -r requirements.txt", "shown": "time uv pip install -q --compile-bytecode -p .venv-uv -r requirements.txt"},
+ {"id": "bench", "cmd": "bash bench.sh 3", "timeout": 1500}
+]

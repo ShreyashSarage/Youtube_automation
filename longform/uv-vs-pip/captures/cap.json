@@ -1,0 +1,92 @@
+{
+ "tools": {
+  "cmd": "uv --version && python3 --version && nproc",
+  "out": "uv 0.11.32 (x86_64-unknown-linux-gnu)\nPython 3.13.18\n4",
+  "code": 0,
+  "secs": 0.0
+ },
+ "ls": {
+  "cmd": "ls && cat requirements.txt",
+  "out": "bench.sh\nrequirements.txt\nrequests\nflask\nfastapi\npandas\nnumpy\nmatplotlib\nscikit-learn\nsqlalchemy\npydantic\npytest\nblack\njupyter",
+  "code": 0,
+  "secs": 0.0
+ },
+ "clean": {
+  "cmd": "rm -rf ~/.cache/pip ~/.cache/uv && echo 'both caches are empty'",
+  "out": "both caches are empty",
+  "code": 0,
+  "secs": 5.7
+ },
+ "venv_pip": {
+  "cmd": "time python3 -m venv .venv-pip",
+  "out": "\nreal\t0m2.938s\nuser\t0m2.714s\nsys\t0m0.207s",
+  "code": 0,
+  "secs": 2.9
+ },
+ "venv_uv": {
+  "cmd": "time uv venv .venv-uv",
+  "out": "Using CPython 3.13.18 interpreter at: /usr/local/bin/python\nCreating virtual environment at: .venv-uv\nActivate with: source .venv-uv/bin/activate\n\nreal\t0m0.091s\nuser\t0m0.053s\nsys\t0m0.021s",
+  "code": 0,
+  "secs": 0.1
+ },
+ "cold_pip": {
+  "cmd": "time .venv-pip/bin/pip install -q -r requirements.txt",
+  "out": "\nreal\t0m57.714s\nuser\t0m35.663s\nsys\t0m2.889s",
+  "code": 0,
+  "secs": 57.7
+ },
+ "cold_uv": {
+  "cmd": "time uv pip install -q -p .venv-uv -r requirements.txt",
+  "out": "\nreal\t0m4.503s\nuser\t0m2.909s\nsys\t0m2.026s",
+  "code": 0,
+  "secs": 4.5
+ },
+ "count": {
+  "cmd": "pip list | wc -l   # both venvs",
+  "out": "pip: 132 packages\nuv:  131 packages",
+  "code": 0,
+  "secs": 0.4
+ },
+ "cache": {
+  "cmd": "cd ~/.cache && du -sh pip uv",
+  "out": "181M\tpip\n601M\tuv",
+  "code": 0,
+  "secs": 0.1
+ },
+ "reset": {
+  "cmd": "rm -rf .venv-pip .venv-uv && python3 -m venv .venv-pip && uv venv -q .venv-uv && echo 'fresh venvs, caches kept'",
+  "out": "fresh venvs, caches kept",
+  "code": 0,
+  "secs": 5.8
+ },
+ "warm_pip": {
+  "cmd": "time .venv-pip/bin/pip install -q -r requirements.txt",
+  "out": "\nreal\t0m34.544s\nuser\t0m32.049s\nsys\t0m1.816s",
+  "code": 0,
+  "secs": 34.5
+ },
+ "warm_uv": {
+  "cmd": "time uv pip install -p .venv-uv -r requirements.txt",
+  "out": "Using Python 3.13.18 environment at: .venv-uv\nResolved 131 packages in 30ms\nInstalled 131 packages in 124ms\n + annotated-doc==0.0.7\n + annotated-types==0.8.0\n + anyio==4.16.0\n + argon2-cffi==25.1.0\n + argon2-cffi-bindings==26.2.0\n + arrow==1.4.0\n + asttokens==3.0.2\n + async-lru==2.5.0\n + attrs==26.1.0\n + babel==2.19.0\n + beautifulsoup4==4.15.0\n + black==26.12.0\n + blinker==1.9.0\n + certifi==2026.11.20\n + cffi==2.1.1\n + charset-normalizer==3.5.3\n + click==8.5.1\n + cloudpickle==3.1.3\n + comm==0.2.3\n + contourpy==1.4.0\n + cycler==0.12.1\n + debugpy==1.8.22\n + defusedxml==0.7.1\n + executing==2.3.0\n + fastapi==0.168.1\n + fastjsonschema==2.22.3\n + flask==3.1.3\n + fonttools==4.69.1\n + fqdn==1.6.0\n + h11==0.16.0\n + httpcore2==2.18.1\n + httpx2==2.18.1\n + idna==3.22\n + iniconfig==2.3.1\n + ipykernel==7.4.0\n + ipython==9.19.1\n + ipython-pygments-lexers==1.2.0\n + ipywidgets==8.1.9\n + isoduration==20.11.0\n + itsdangerous==2.2.0\n + jedi==0.20.2\n + jinja2==3.1.6\n + joblib==1.6.0\n + json5==0.17.3\n + jsonpointer==3.12\n + jsonschema==4.26.0\n + jsonschema-specifications==2025.9.1\n + jupyter==1.1.1\n + jupyter-builder==1.4.0\n + jupyter-client==8.10.0\n + jupyter-console==6.6.3\n + jupyter-core==5.9.1\n + jupyter-events==0.12.1\n + jupyter-lsp==2.3.1\n + jupyter-server==2.21.2\n + jupyter-server-terminals==0.5.4\n + jupyterlab==4.7.0\n + jupyterlab-pygments==0.3.0\n + jupyterlab-server==2.29.0\n + jupyterlab-widgets==3.0.17\n + kiwisolver==1.5.1\n + lark==1.3.1\n + markupsafe==3.0.4\n + matplotlib==3.11.2\n + matplotlib-inline==0.2.2\n + mistune==3.4.0\n + mypy-extensions==1.2.0\n + narwhals==2.31.0\n + nbclient==0.11.0\n + nbconvert==7.18.0\n + nbformat==5.11.1\n + nest-asyncio2==1.7.4\n + notebook==7.7.0\n + notebook-shim==0.2.4\n + numpy==2.5.5\n + opentelemetry-api==1.46.1\n + packaging==26.4\n + pandas==3.1.2\n + pandocfilters==1.5.1\n + parso==0.8.8\n + pathspec==1.1.1\n + pexpect==4.9.0\n + pillow==13.0.0\n + platformdirs==4.15.1\n + pluggy==1.7.0\n + prometheus-client==0.27.0\n + prompt-toolkit==3.0.53\n + psutil==7.2.2\n + ptyprocess==0.7.0\n + pure-eval==0.2.4\n + pycparser==3.12\n + pydantic==2.14.4\n + pydantic-core==2.50.5\n + pygments==2.21.0\n + pyparsing==3.3.4\n + pytest==9.2.0\n + python-dateutil==4.0.0\n + python-json-logger==4.2.0\n + pytokens==0.4.1\n + pyyaml==6.0.5\n + pyzmq==27.3.0\n + referencing==0.37.0\n + requests==2.34.2\n + rfc3339-validator==0.1.4\n + rfc3986-validator==0.1.1\n + rfc3987-syntax==1.1.0\n + rpds-py==2026.9.1\n + scikit-learn==1.10.0\n + scipy==1.18.1\n + send2trash==2.2.0\n + six==1.17.0\n + soupsieve==4.1.5\n + sqlalchemy==2.1.10\n + stack-data==0.6.3\n + starlette==1.10.0\n + terminado==0.19.0\n + threadpoolctl==3.8.0\n + tornado==6.6.2\n + traitlets==5.16.1\n + truststore==0.10.5\n + turbohtml==1.17.3\n + typing-extensions==4.16.0\n + typing-inspection==0.4.5\n + tzdata==2026.6\n + uri-template==1.3.0\n + urllib3==2.8.1\n + wcwidth==0.9.6\n + webcolors==25.10.0\n + websocket-client==1.9.2\n + werkzeug==3.1.9\n + widgetsnbextension==4.0.16\n\nreal\t0m0.191s\nuser\t0m0.128s\nsys\t0m0.278s",
+  "code": 0,
+  "secs": 0.2
+ },
+ "pyc": {
+  "cmd": "find .venv-pip .venv-uv -name '*.pyc' | wc -l",
+  "out": "pip venv: 8341 .pyc files\nuv venv:  0 .pyc files",
+  "code": 0,
+  "secs": 0.1
+ },
+ "pyc_uv": {
+  "cmd": "time uv pip install -q --compile-bytecode -p .venv-uv -r requirements.txt",
+  "out": "\nreal\t0m6.176s\nuser\t0m22.163s\nsys\t0m1.927s",
+  "code": 0,
+  "secs": 6.7
+ },
+ "bench": {
+  "cmd": "bash bench.sh 3",
+  "out": "run 1\npip venv         2.87 s\nuv venv          0.09 s\npip cold        44.61 s\nuv cold          5.52 s\npip warm        33.66 s\npip -pyc warm    9.52 s\nuv warm          0.22 s\nuv +pyc warm     6.05 s\nrun 2\npip venv         2.68 s\nuv venv          0.10 s\npip cold        47.87 s\nuv cold          4.61 s\npip warm        34.91 s\npip -pyc warm   13.58 s\nuv warm          0.23 s\nuv +pyc warm     6.39 s\nrun 3\npip venv         2.43 s\nuv venv          0.10 s\npip cold        51.24 s\nuv cold          5.84 s\npip warm        34.69 s\npip -pyc warm   10.42 s\nuv warm          0.21 s\nuv +pyc warm     5.52 s",
+  "code": 0,
+  "secs": 386.7
+ }
+}

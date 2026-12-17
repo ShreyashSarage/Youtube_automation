@@ -1,0 +1,39 @@
+uv vs pip: Is the Rust-Powered Python Installer Really 100x Faster? (Real Test)
+
+uv says it's 10-100x faster than pip. I measured it 3 times on the same machine with 131 real packages (pandas, numpy, scikit-learn, FastAPI, Jupyter...). The answer depends on one hidden step: .pyc files.
+
+📊 Results (median of 3 runs, uv 0.11.32 vs pip 26.2.2, Python 3.13, 4 CPU cores, Linux)
+• Create a venv: pip 2.68 s ⇒ uv 0.10 s (27x)
+• First install, empty cache: pip 47.9 s ⇒ uv 5.5 s (8.7x)
+• Install again, defaults: pip 34.7 s ⇒ uv 0.22 s (158x)
+• Fair: both compile .pyc: pip 34.7 s ⇒ uv 6.0 s (5.7x)
+• Fair: neither compiles .pyc: pip 10.4 s ⇒ uv 0.22 s (47x)
+
+🔗 Benchmark script (run it yourself): https://github.com/ShreyashSarage/Youtube_automation/tree/main/longform/uv-vs-pip/project
+
+⏱️ Chapters
+0:00 The claim
+0:38 The fair setup
+1:15 Round 1 · Create a venv
+1:34 Round 2 · First install (cold)
+2:14 Round 3 · Install again (warm)
+2:52 The catch: .pyc files
+3:42 The full benchmark
+4:32 Results
+4:46 Why uv is so fast
+5:14 Should you switch?
+
+💻 Commands from the video
+uv venv .venv-uv
+uv pip install -r requirements.txt
+uv pip install --compile-bytecode -r requirements.txt
+bash bench.sh 3
+
+📖 Sources
+uv README: https://github.com/astral-sh/uv
+Astral launch post: https://astral.sh/blog/uv
+uv docs (bytecode, link mode, cache): https://docs.astral.sh/uv/
+
+Note: pip normally compiles .pyc files while installing; uv compiles them the first time you import a module unless you pass --compile-bytecode. Your numbers will differ with your network, disk and CPU, so post them in the comments 👇
+
+#python #uv #pip #rust #rustlang #python3 #programming #developer #benchmark #coding
