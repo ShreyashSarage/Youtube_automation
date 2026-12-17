@@ -1,0 +1,12 @@
+requests
+flask
+fastapi
+pandas
+numpy
+matplotlib
+scikit-learn
+sqlalchemy
+pydantic
+pytest
+black
+jupyter
