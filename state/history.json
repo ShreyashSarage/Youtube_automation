@@ -434,6 +434,19 @@
    ],
    "post_id": "post_f31516dfb0fd6216",
    "mascot": true
+  },
+  {
+   "date": "2026-12-22",
+   "day": 35,
+   "topic": "match",
+   "title": "How match Works in Rust (Patterns, Some, _ Catch-All) 🦀 | Rust Day 35 #Shorts",
+   "url": "https://www.youtube.com/watch?v=l1rg3nijNTE",
+   "publishAt": "2026-12-22T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch06-02-match.html"
+   ],
+   "post_id": "post_8abf3a554cbef1eb",
+   "mascot": true
   }
  ]
 }
