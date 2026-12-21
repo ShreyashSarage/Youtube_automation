@@ -513,6 +513,71 @@
    ],
    "post_id": "post_148a5531a85c0137",
    "mascot": true
+  },
+  {
+   "date": "2026-12-28",
+   "day": 41,
+   "topic": "Vec<T>",
+   "title": "Rust Vec Explained: vec!, push, get vs [ ] Indexing 🦀 | Rust Day 41 #Shorts",
+   "url": "https://www.youtube.com/watch?v=8-zUmByCLHQ",
+   "publishAt": "2026-12-28T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+   ],
+   "post_id": "post_b5b5947714af44ba",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-29",
+   "day": 42,
+   "topic": "Iterating & changing a Vec",
+   "title": "How to Loop Over and Change a Vec in Rust (&v, &mut v, *x) 🦀 | Rust Day 42 #Shorts",
+   "url": "https://www.youtube.com/watch?v=1ShkaA_mKrw",
+   "publishAt": "2026-12-29T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+   ],
+   "post_id": "post_7eb8eb9aba7eca9b",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-30",
+   "day": 43,
+   "topic": "HashMap",
+   "title": "How to Use HashMap in Rust (insert, get, loop) 🦀 | Rust Day 43 #Shorts",
+   "url": "https://www.youtube.com/watch?v=TJf98_R8T14",
+   "publishAt": "2026-12-30T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
+   ],
+   "post_id": "post_dc183bc25789c5f4",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-31",
+   "day": 44,
+   "topic": "HashMap entry API",
+   "title": "Count Words in Rust with HashMap entry().or_insert() 🦀 | Rust Day 44 #Shorts",
+   "url": "https://www.youtube.com/watch?v=jGMdN67C1sI",
+   "publishAt": "2026-12-31T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
+   ],
+   "post_id": "post_512285d67672d1d7",
+   "mascot": true
+  },
+  {
+   "date": "2027-01-01",
+   "day": 45,
+   "topic": "panic!",
+   "title": "What Is panic! in Rust? (Crash on Purpose, Index Out of Bounds) 🦀 | Rust Day 45 #Shorts",
+   "url": "https://www.youtube.com/watch?v=bhZhz15QeSc",
+   "publishAt": "2027-01-01T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+   ],
+   "post_id": "post_62ca1128ed1f4698",
+   "mascot": true
   }
  ]
 }
