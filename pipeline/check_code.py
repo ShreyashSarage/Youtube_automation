@@ -55,7 +55,7 @@ for i, sc in enumerate(spec["scenes"]):
         kept, skip = [], False
         for l in lines:
             if l.startswith("warning"): skip = True; continue
-            if skip and (l.startswith("error") or l.lstrip().startswith("Compiling")): skip = False
+            if skip and (l.startswith(("error", "thread '")) or l.lstrip().startswith(("Compiling", "Finished", "Running"))): skip = False
             if not skip: kept.append(l)
         lines = kept
     if r.returncode != 0:  # drop "note: ... defined here" blocks that point into the std library (/rustc/<hash>/... paths)
