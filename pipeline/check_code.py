@@ -5,6 +5,7 @@ Per code scene in spec.json:
   "check"  optional full program that contains/extends the shown code (used instead of "code")
   "expect" optional exact stdout the program must print
   "expect_error": "E0384"  the program must FAIL to compile with this error code (for "common mistake" scenes)
+  "files"  optional {"garden.rs": "..."}: extra source files next to main.rs (src/ in the cargo run), for multi-file module lessons
 Usage: python3 check_code.py EPISODE_DIR
 """
 import json, os, subprocess, sys, tempfile, shutil
@@ -17,6 +18,8 @@ for i, sc in enumerate(spec["scenes"]):
     n += 1; src = sc.get("check") or sc["code"]
     with tempfile.TemporaryDirectory() as td:
         f = os.path.join(td, "main.rs"); open(f, "w").write(src); exe = os.path.join(td, "main")
+        for fn, body in sc.get("files", {}).items():
+            os.makedirs(os.path.dirname(os.path.join(td, fn)) or td, exist_ok=True); open(os.path.join(td, fn), "w").write(body)
         r = subprocess.run(["rustc", "--edition", "2021", "-A", "warnings", "-o", exe, f], capture_output=True, text=True)
         want_err = sc.get("expect_error")
         if want_err:
@@ -39,6 +42,8 @@ for i, sc in enumerate(spec["scenes"]):
     with tempfile.TemporaryDirectory() as td:
         subprocess.run(["cargo", "new", "-q", "--vcs", "none", crate], cwd=td, check=True)
         pd = os.path.join(td, crate); open(os.path.join(pd, "src", "main.rs"), "w").write(src_sc.get("check") or src_sc["code"])
+        for fn, body in src_sc.get("files", {}).items():
+            fp = os.path.join(pd, "src", fn); os.makedirs(os.path.dirname(fp), exist_ok=True); open(fp, "w").write(body)
         r = subprocess.run(["cargo", "run", "-q" if sc.get("quiet") else "--color=never"] + ([] if sc.get("quiet") else []), cwd=pd,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=300,  # one stream: same order as a terminal
                            env={**{k: v for k, v in os.environ.items() if k != "RUST_BACKTRACE"}, "CARGO_TERM_COLOR": "never"})
