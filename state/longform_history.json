@@ -78,6 +78,15 @@
    "publishAt": "2026-12-16T18:00:00+05:30",
    "special": true,
    "post": "post_8756ccd585cad492"
+  },
+  {
+   "slug": "uv-vs-pip",
+   "date": "2026-12-23",
+   "url": "https://www.youtube.com/watch?v=2uQzmYGtF_Q",
+   "title": "uv vs pip: Is the Rust-Powered Python Installer Really 100x Faster? (Real Test)",
+   "publishAt": "2026-12-23T18:00:00+05:30",
+   "special": true,
+   "post": "post_e34708b71087bc40"
   }
  ]
 }

@@ -447,6 +447,72 @@
    ],
    "post_id": "post_8abf3a554cbef1eb",
    "mascot": true
+  },
+  {
+   "date": "2026-12-23",
+   "day": 36,
+   "topic": "if let & let else",
+   "title": "How to Use if let and let else in Rust (Option Without match) 🦀 | Rust Day 36 #Shorts",
+   "url": "https://www.youtube.com/watch?v=j6Nw2oHrl_Q",
+   "publishAt": "2026-12-23T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+   ],
+   "post_id": "post_a6606ae5e33592cf",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-24",
+   "day": 37,
+   "topic": "Pattern matching power moves",
+   "title": "Rust Match Patterns: Ranges, | Or, Guards and @ Bindings 🦀 | Rust Day 37 #Shorts",
+   "url": "https://www.youtube.com/watch?v=eOXuN6oc2Po",
+   "publishAt": "2026-12-24T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html"
+   ],
+   "post_id": "post_0fcfcbde1db39b72",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-25",
+   "day": 38,
+   "topic": "Modules & pub",
+   "title": "Rust Modules Explained: mod, pub and Private by Default 🦀 | Rust Day 38 #Shorts",
+   "url": "https://www.youtube.com/watch?v=najI9NucfNM",
+   "publishAt": "2026-12-25T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+   ],
+   "post_id": "post_889f313073e8a127",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-26",
+   "day": 39,
+   "topic": "use & paths",
+   "title": "How to Use use in Rust (crate::, super::, as) 🦀 | Rust Day 39 #Shorts",
+   "url": "https://www.youtube.com/watch?v=JtPEAVbLpDs",
+   "publishAt": "2026-12-26T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html",
+    "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+   ],
+   "post_id": "post_28f3c29ce5e3b34b",
+   "mascot": true
+  },
+  {
+   "date": "2026-12-27",
+   "day": 40,
+   "topic": "Modules in files",
+   "title": "How to Split Rust Code Into Files (mod, garden.rs, mod.rs) 🦀 | Rust Day 40 #Shorts",
+   "url": "https://www.youtube.com/watch?v=PzEVszsePvI",
+   "publishAt": "2026-12-27T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
+   ],
+   "post_id": "post_148a5531a85c0137",
+   "mascot": true
   }
  ]
 }
