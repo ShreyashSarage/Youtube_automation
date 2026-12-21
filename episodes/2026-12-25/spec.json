@@ -1,0 +1,214 @@
+{
+ "day": 38,
+ "topic": "Modules & pub",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 38",
+ "crate": "modules",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "MODULES"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "mod garden",
+     "value": "private",
+     "plain": true
+    },
+    {
+     "name": "pub fn",
+     "value": "public",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Modules Explained: mod, pub and Private by Default 🦀 | Rust Day 38 #Shorts",
+  "description": "Rust modules explained: group code with mod, and use pub to choose what other code can reach. (Rust Day 38 of the Zero to Pro series)\n\n📌 In this short:\n✅ mod garden { ... } groups related code inside your crate\n✅ Everything is private by default; pub fn makes a function public\n✅ Calling a private function from outside is error E0603\n✅ pub struct makes the type public, but each field needs its own pub\n\n💻 Code from the video:\nmod garden {\n    pub fn plant() {\n        println!(\"planted!\");\n    }\n}\nfn main() {\n    garden::plant();\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html\n⏭️ Tomorrow: use & paths\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #modules #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 38",
+   "rustlang",
+   "rust modules",
+   "rust mod",
+   "rust pub",
+   "rust privacy",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "tree",
+   "top": "Rust Day 38",
+   "big": "Private?",
+   "sub": [],
+   "say": "Your function is right there, but Rust says it's private. Meet modules.",
+   "root": "crate",
+   "children": [
+    {
+     "name": "garden",
+     "children": [
+      "plant()"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "mod & pub",
+   "file": "main.rs",
+   "code": "mod garden {\n    pub fn plant() {\n        println!(\"planted!\");\n    }\n}\nfn main() {\n    garden::plant();\n}",
+   "say": "mod groups related code under a name. pub makes plant public. From main, you reach it with a path: garden, double colon, plant.",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "mod groups code",
+     "at": "mod groups"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "pub = public",
+     "at": "pub makes"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "path with ::",
+     "at": "with a path"
+    }
+   ],
+   "expect": "planted!",
+   "captions": "mod groups related code under a name. pub makes plant public. From main, you reach it with a path: garden::plant."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: planted."
+  },
+  {
+   "type": "visual",
+   "visual": "layers",
+   "heading": "Private by default",
+   "say": "Modules nest inside your crate. Everything inside is private by default. Only pub items can be used from outside.",
+   "layers": [
+    "crate",
+    "mod garden",
+    "pub fn plant"
+   ],
+   "highlight": 2
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "mod garden {\n    fn plant() {}\n}\nfn main() {\n    garden::plant();\n}",
+   "say": "Common mistake: forget the pub.",
+   "expect_error": "E0603",
+   "highlight": [
+    2
+   ],
+   "sub": "no pub"
+  },
+  {
+   "type": "run",
+   "heading": "Private!",
+   "from_code": 4,
+   "say": "Error E zero six zero three: function plant is private. Add pub and it works.",
+   "quiet": true,
+   "captions": "Error E0603: function plant is private. Add pub and it works."
+  },
+  {
+   "type": "code",
+   "heading": "Structs too",
+   "file": "main.rs",
+   "code": "mod shop {\n    pub struct Item {\n        pub name: String,\n        price: u32,\n    }\n}",
+   "say": "Structs work the same. pub struct makes the type public, but each field stays private unless it has pub too. name is public, price is not.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "public type",
+     "at": "pub struct makes"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "public field",
+     "at": "name is public"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "private field",
+     "at": "price is not"
+    }
+   ],
+   "check": "#![allow(dead_code)] mod shop {\n    pub struct Item {\n        pub name: String,\n        price: u32,\n    }\n    pub fn pen() -> Item {\n        Item { name: \"pen\".into(), price: 5 }\n    }\n}\nfn main() {\n    println!(\"{}\", shop::pen().name);\n}",
+   "expect": "pen"
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Your crate",
+   "say": "Your crate becomes a tree of modules, with pub doors where you choose.",
+   "root": "crate",
+   "children": [
+    {
+     "name": "garden",
+     "children": [
+      "pub plant()"
+     ]
+    },
+    {
+     "name": "shop",
+     "children": [
+      "pub Item"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "mod groups code",
+    "Private by default",
+    "pub opens it up",
+    "Fields need pub too"
+   ],
+   "say": "Recap: mod groups code. Everything is private by default. pub opens it up. Struct fields need pub too."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 38 ✓",
+   "question": [
+    "Tomorrow: use",
+    "& paths"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: use and paths. Follow for daily Rust!"
+  }
+ ]
+}

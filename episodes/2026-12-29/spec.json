@@ -1,0 +1,191 @@
+{
+ "day": 42,
+ "topic": "Iterating & changing a Vec",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 42",
+ "crate": "iterate",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "LOOP A VEC"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "v",
+     "value": "[1, 2, 3]",
+     "plain": true
+    },
+    {
+     "name": "*x += 10",
+     "value": "[11, 12, 13]",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Loop Over and Change a Vec in Rust (&v, &mut v, *x) 🦀 | Rust Day 42 #Shorts",
+  "description": "How to loop over and change a Vec in Rust: for x in &v to read, for x in &mut v and *x to change items in place. (Rust Day 42 of the Zero to Pro series)\n\n📌 In this short:\n✅ for x in &v borrows the vector to read each item\n✅ for x in &mut v gives a mutable reference to each item; *x += 10 changes it\n✅ *x means the value x points to\n✅ Pushing while you hold a reference into the vector is error E0502\n\n💻 Code from the video:\nlet mut v = vec![1, 2, 3];\nfor x in &mut v {\n    *x += 10;\n}\nfor x in &v {\n    print!(\"{x} \");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-01-vectors.html\n⏭️ Tomorrow: HashMap\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #vectors #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 42",
+   "rustlang",
+   "rust vec loop",
+   "rust iterate vector",
+   "rust mutable reference",
+   "rust borrow checker",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "pipeline",
+   "top": "Rust Day 42",
+   "big": "Add 10?",
+   "sub": [],
+   "say": "Add ten to every item of a vector, in place. One loop, and one star.",
+   "stages": [
+    {
+     "name": "v",
+     "out": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "name": "*x += 10",
+     "out": [
+      "11",
+      "12",
+      "13"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Loop & change",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut v = vec![1, 2, 3];\n    for x in &mut v {\n        *x += 10;\n    }\n    for x in &v {\n        print!(\"{x} \");\n    }\n}",
+   "say": "ampersand mut v borrows the vector so the loop can change it. x is a reference, so star x means the value it points to. Then ampersand v borrows it just to read.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "&mut v: borrow to change",
+     "at": "borrows the vector"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "*x: the value itself",
+     "at": "star x"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "&v: borrow to read",
+     "at": "just to read"
+    }
+   ],
+   "expect": "11 12 13",
+   "captions": "&mut v borrows the vector so the loop can change it. x is a reference, so *x means the value it points to. Then &v borrows it just to read."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: eleven, twelve, thirteen.",
+   "captions": "Run it: 11, 12, 13."
+  },
+  {
+   "type": "visual",
+   "visual": "pipeline",
+   "heading": "Each item, in place",
+   "say": "Each item goes through the loop once and changes right where it is. No new vector.",
+   "stages": [
+    {
+     "name": "&mut v",
+     "out": [
+      "1",
+      "2",
+      "3"
+     ]
+    },
+    {
+     "name": "*x += 10",
+     "out": [
+      "11",
+      "12",
+      "13"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut v = vec![1, 2, 3];\n    let first = &v[0];\n    v.push(4);\n    println!(\"{first}\");\n}",
+   "say": "Common mistake: push while you still hold a reference.",
+   "expect_error": "E0502",
+   "highlight": [
+    3,
+    4
+   ],
+   "sub": "first still borrows v"
+  },
+  {
+   "type": "run",
+   "heading": "Borrowed!",
+   "from_code": 4,
+   "say": "Error E zero five zero two: cannot borrow v as mutable, because it's also borrowed as immutable.",
+   "quiet": true,
+   "captions": "Error E0502: cannot borrow v as mutable, because it's also borrowed as immutable."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Why Rust stops you",
+   "say": "push may move the whole vector to new memory. first would point at freed memory, so Rust blocks it.",
+   "label": "push may reallocate"
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "&v to read",
+    "&mut v to change",
+    "*x is the value",
+    "No push while borrowed"
+   ],
+   "say": "Recap: ampersand v to read. Ampersand mut v to change. Star x is the value. No push while it's borrowed.",
+   "captions": "Recap: &v to read. &mut v to change. *x is the value. No push while it's borrowed."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 42 ✓",
+   "question": [
+    "Tomorrow: HashMap"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: HashMap. Follow for daily Rust!"
+  }
+ ]
+}

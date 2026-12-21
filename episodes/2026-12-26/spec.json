@@ -1,0 +1,213 @@
+{
+ "day": 39,
+ "topic": "use & paths",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 39",
+ "crate": "paths",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html",
+  "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "USE PATHS"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "crate::",
+     "value": "root",
+     "plain": true
+    },
+    {
+     "name": "super::",
+     "value": "parent",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Use use in Rust (crate::, super::, as) 🦀 | Rust Day 39 #Shorts",
+  "description": "How to use use in Rust: shorten long paths, start from crate::, reach the parent with super::, rename with as. (Rust Day 39 of the Zero to Pro series)\n\n📌 In this short:\n✅ crate:: starts a path at the root of your crate\n✅ use crate::kitchen::oven; lets you write oven::bake()\n✅ super:: goes up to the parent module\n✅ Two items with the same name are error E0252: rename one with as\n\n💻 Code from the video:\nmod kitchen {\n    pub mod oven {\n        pub fn bake() {\n            println!(\"baking\");\n        }\n    }\n}\nuse crate::kitchen::oven;\nfn main() {\n    oven::bake();\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html\n⏭️ Tomorrow: Modules in files\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #modules #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 39",
+   "rustlang",
+   "rust use",
+   "rust paths",
+   "rust modules",
+   "rust super",
+   "rust use as",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "tree",
+   "top": "Rust Day 39",
+   "big": "Long paths?",
+   "sub": [],
+   "say": "Typing the same long path again and again? The use keyword fixes that.",
+   "root": "crate",
+   "children": [
+    {
+     "name": "kitchen",
+     "children": [
+      "oven::bake()"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "use",
+   "file": "main.rs",
+   "code": "mod kitchen {\n    pub mod oven {\n        pub fn bake() {\n            println!(\"baking\");\n        }\n    }\n}\nuse crate::kitchen::oven;\nfn main() {\n    oven::bake();\n    oven::bake();\n}",
+   "say": "crate means: start at the root of this crate. use brings oven into scope, so now a short path, oven double colon bake, is enough.",
+   "steps": [
+    {
+     "lines": [
+      8
+     ],
+     "note": "crate:: = the root",
+     "at": "crate means"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "use: bring into scope",
+     "at": "use brings"
+    },
+    {
+     "lines": [
+      10,
+      11
+     ],
+     "note": "short path",
+     "at": "a short path"
+    }
+   ],
+   "expect": "baking\nbaking",
+   "captions": "crate means: start at the root of this crate. use brings oven into scope, so now a short path, oven::bake, is enough."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: baking, twice."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Absolute path",
+   "say": "That's an absolute path: from crate, to kitchen, to oven, to bake.",
+   "root": "crate",
+   "children": [
+    {
+     "name": "kitchen",
+     "children": [
+      "oven::bake()"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "super::",
+   "file": "main.rs",
+   "code": "mod kitchen {\n    fn salt() -> u8 { 2 }\n    pub mod oven {\n        pub fn bake() -> u8 {\n            super::salt() + 1\n        }\n    }\n}\nuse kitchen::oven;\nfn main() {\n    println!(\"{}\", oven::bake());\n}",
+   "say": "super means the parent module. Inside oven, super double colon salt calls kitchen's salt. A child module can use its parent's private items.",
+   "steps": [
+    {
+     "lines": [
+      5
+     ],
+     "note": "super:: = parent",
+     "at": "super means"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "parent's private fn",
+     "at": "its parent's private"
+    }
+   ],
+   "expect": "3",
+   "captions": "super means the parent module. Inside oven, super::salt calls kitchen's salt. A child module can use its parent's private items."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "use std::fmt::Result;\nuse std::io::Result;\nfn main() {}",
+   "say": "Common mistake: two things with the same name.",
+   "expect_error": "E0252",
+   "highlight": [
+    1,
+    2
+   ],
+   "sub": "two Results"
+  },
+  {
+   "type": "run",
+   "heading": "Name clash",
+   "from_code": 5,
+   "say": "Error E zero two five two: Result is defined multiple times. Fix it with as, and give one a new name.",
+   "quiet": true,
+   "captions": "Error E0252: Result is defined multiple times. Fix it with as, and give one a new name."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "Rename with as",
+   "say": "use std io Result as IoResult. Now both names work side by side.",
+   "items": [
+    {
+     "name": "fmt::Result",
+     "value": "Result",
+     "plain": true
+    },
+    {
+     "name": "io::Result",
+     "value": "IoResult",
+     "plain": true
+    }
+   ],
+   "captions": "use std::io::Result as IoResult. Now both names work side by side."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "crate:: is the root",
+    "use shortens paths",
+    "super:: is the parent",
+    "as renames"
+   ],
+   "say": "Recap: crate is the root. use shortens paths. super is the parent. as renames.",
+   "captions": "Recap: crate:: is the root. use shortens paths. super:: is the parent. as renames."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 39 ✓",
+   "question": [
+    "Tomorrow: Modules",
+    "in files"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: modules in files. Follow for daily Rust!"
+  }
+ ]
+}

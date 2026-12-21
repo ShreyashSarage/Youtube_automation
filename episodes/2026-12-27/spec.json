@@ -1,0 +1,193 @@
+{
+ "day": 40,
+ "topic": "Modules in files",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 40",
+ "crate": "files",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "MOD FILES"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "mod garden;",
+     "value": "garden.rs",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Split Rust Code Into Files (mod, garden.rs, mod.rs) 🦀 | Rust Day 40 #Shorts",
+  "description": "How to split Rust code into files: mod garden; tells Rust to load src/garden.rs. (Rust Day 40 of the Zero to Pro series)\n\n📌 In this short:\n✅ mod garden; (with a semicolon) loads the module from another file\n✅ Rust looks for src/garden.rs, or the older style src/garden/mod.rs\n✅ A submodule goes in a folder: src/garden/vegetables.rs\n✅ No file for the module is error E0583\n\n💻 Code from the video:\n// src/main.rs\nmod garden;\nfn main() {\n    garden::plant();\n}\n\n// src/garden.rs\npub fn plant() {\n    println!(\"hi from garden\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html\n⏭️ Tomorrow: Vec‹T›\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #modules #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 40",
+   "rustlang",
+   "rust modules",
+   "rust mod.rs",
+   "rust multiple files",
+   "rust project structure",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "tree",
+   "top": "Rust Day 40",
+   "big": "1 big file?",
+   "sub": [],
+   "say": "Is your main dot rs getting huge? Split it into files. Rust finds them for you.",
+   "root": "src",
+   "children": [
+    {
+     "name": "main.rs"
+    },
+    {
+     "name": "garden.rs"
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "mod garden;",
+   "file": "main.rs",
+   "code": "mod garden;\n\nfn main() {\n    garden::plant();\n}",
+   "say": "In main dot rs, mod garden with a semicolon, not a block, tells Rust: load this module from another file. Then call it like before.",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "load garden from a file",
+     "at": "with a semicolon"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "call it like before",
+     "at": "call it like before"
+    }
+   ],
+   "files": {
+    "garden.rs": "pub fn plant() {\n    println!(\"hi from garden\");\n}\n"
+   },
+   "expect": "hi from garden",
+   "captions": "In main.rs, mod garden; with a semicolon, not a block, tells Rust: load this module from another file. Then call it like before."
+  },
+  {
+   "type": "code",
+   "heading": "garden.rs",
+   "file": "garden.rs",
+   "code": "pub fn plant() {\n    println!(\"hi from garden\");\n}",
+   "say": "The module's code lives in garden dot rs, right next to main dot rs. No mod line inside it.",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "pub, so main can call it",
+     "at": "garden dot rs"
+    }
+   ],
+   "check": "mod garden {\npub fn plant() {\n    println!(\"hi from garden\");\n}\n}\nfn main() { garden::plant(); }",
+   "captions": "The module's code lives in garden.rs, right next to main.rs. No mod line inside it."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: hi from garden. Two files, one program."
+  },
+  {
+   "type": "visual",
+   "visual": "layers",
+   "heading": "Where Rust looks",
+   "say": "For mod garden, Rust looks for source garden dot rs, or the older style, garden slash mod dot rs.",
+   "layers": [
+    "src/main.rs",
+    "src/garden.rs",
+    "or src/garden/mod.rs"
+   ],
+   "highlight": 1,
+   "captions": "For mod garden, Rust looks for src/garden.rs, or the older style, src/garden/mod.rs."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "mod garden;\n\nfn main() {\n    garden::plant();\n}",
+   "say": "Common mistake: no file for the module.",
+   "expect_error": "E0583",
+   "highlight": [
+    1
+   ],
+   "sub": "garden.rs is missing"
+  },
+  {
+   "type": "run",
+   "heading": "File not found",
+   "from_code": 5,
+   "say": "Error E zero five eight three: file not found for module garden. Create the file, and it builds.",
+   "quiet": true,
+   "captions": "Error E0583: file not found for module garden. Create the file, and it builds."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Nested modules",
+   "say": "Submodules go in a folder: pub mod vegetables in garden dot rs loads garden slash vegetables dot rs.",
+   "root": "src",
+   "children": [
+    {
+     "name": "main.rs"
+    },
+    {
+     "name": "garden.rs"
+    },
+    {
+     "name": "garden/",
+     "children": [
+      "vegetables.rs"
+     ]
+    }
+   ],
+   "captions": "Submodules go in a folder: pub mod vegetables; in garden.rs loads garden/vegetables.rs."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "mod name; loads a file",
+    "name.rs next to it",
+    "Folders for submodules",
+    "No file: E0583"
+   ],
+   "say": "Recap: mod with a semicolon loads a file. The file sits next to its parent. Submodules go in folders. A missing file is E zero five eight three.",
+   "captions": "Recap: mod with a semicolon loads a file. The file sits next to its parent. Submodules go in folders. A missing file is E0583."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 40 ✓",
+   "question": [
+    "Tomorrow: Vec<T>"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: vectors. Follow for daily Rust!"
+  }
+ ]
+}

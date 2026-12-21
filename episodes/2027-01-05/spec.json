@@ -1,0 +1,193 @@
+{
+ "day": 49,
+ "topic": "main can return Result",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 49",
+ "crate": "mainresult",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "? IN MAIN"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Ok(())",
+     "value": "exit 0",
+     "plain": true
+    },
+    {
+     "name": "Err(e)",
+     "value": "exit 1",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Use ? in main in Rust (main Returns Result) 🦀 | Rust Day 49 #Shorts",
+  "description": "How to use ? in main in Rust: let main return Result‹(), Box‹dyn Error››. (Rust Day 49 of the Zero to Pro series)\n\n📌 In this short:\n✅ fn main() can return Result‹(), Box‹dyn Error››\n✅ Then ? works inside main\n✅ If main returns Err, Rust prints Error: ... and the process exits with a non-zero code\n✅ Forgetting Ok(()) at the end is error E0308\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nuse std::error::Error;\nfn main()\n→ Result‹(), Box‹dyn Error›› {\n    let a: i32 = \"42\".parse()?;\n    println!(\"a = {a}\");\n    Ok(())\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html\n⏭️ Tomorrow: Option combinators\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #errorhandling #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 49",
+   "rustlang",
+   "rust main result",
+   "rust question mark main",
+   "rust box dyn error",
+   "rust error handling",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 49",
+   "big": "? in main?",
+   "sub": [],
+   "say": "A question mark in main is an error. Unless main returns a Result.",
+   "input": "main()",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Ok(())",
+     "result": "exit 0"
+    },
+    {
+     "pattern": "Err(e)",
+     "result": "exit 1"
+    }
+   ],
+   "hit": 0
+  },
+  {
+   "type": "code",
+   "heading": "main → Result",
+   "file": "main.rs",
+   "code": "use std::error::Error;\nfn main()\n-> Result<(), Box<dyn Error>> {\n    let a: i32 = \"42\".parse()?;\n    println!(\"a = {a}\");\n    let b: i32 = \"x\".parse()?;\n    println!(\"b = {b}\");\n    Ok(())\n}",
+   "say": "main can return a Result. Box dyn Error means any kind of error. Now question mark works in main. And at the end, main returns Ok of empty parentheses.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "main returns Result",
+     "at": "main can return"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "any kind of error",
+     "at": "any kind of error"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "? works in main",
+     "at": "question mark works"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "success: Ok(())",
+     "at": "at the end"
+    }
+   ],
+   "captions": "main can return a Result. Box<dyn Error> means any kind of error. Now ? works in main. And at the end, main returns Ok(())."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "a is forty two. Then x fails to parse, so main returns the error. Rust prints it, and exits with status one.",
+   "captions": "a is 42. Then x fails to parse, so main returns the error. Rust prints it, and exits with status 1.",
+   "bolt": {
+    "pose": "talk",
+    "face": "surprised"
+   }
+  },
+  {
+   "type": "visual",
+   "visual": "compiler",
+   "heading": "Exit codes",
+   "say": "That exit code matters. Scripts and tools see zero for success, non zero for an error.",
+   "file": "main.rs",
+   "output": "exit 1",
+   "badge": "Err → non-zero"
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "use std::error::Error;\nfn main()\n-> Result<(), Box<dyn Error>> {\n    let a: i32 = \"42\".parse()?;\n    println!(\"a = {a}\");\n}",
+   "say": "Common mistake: forget the Ok at the end.",
+   "expect_error": "E0308",
+   "highlight": [
+    6
+   ],
+   "sub": "no Ok(()) at the end"
+  },
+  {
+   "type": "run",
+   "heading": "Mismatched types",
+   "from_code": 4,
+   "say": "Error E zero three zero eight: expected Result, found empty parentheses. Add Ok of empty parentheses.",
+   "quiet": true,
+   "captions": "Error E0308: expected Result, found (). Add Ok(())."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Where errors go",
+   "say": "Each question mark either continues, or sends the error out of main to the terminal.",
+   "input": "\"x\".parse()?",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Ok(b)",
+     "result": "continue"
+    },
+    {
+     "pattern": "Err(e)",
+     "result": "Error: ..."
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "main can return Result",
+    "Box<dyn Error>: any",
+    "? works in main",
+    "End with Ok(())"
+   ],
+   "say": "Recap: main can return a Result. Box dyn Error takes any error. Question mark works in main. End with Ok.",
+   "captions": "Recap: main can return a Result. Box<dyn Error> takes any error. ? works in main. End with Ok(())."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 49 ✓",
+   "question": [
+    "Tomorrow: Option",
+    "combinators"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: Option combinators. Follow for daily Rust!"
+  }
+ ]
+}

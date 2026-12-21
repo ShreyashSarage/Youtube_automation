@@ -1,0 +1,183 @@
+{
+ "day": 48,
+ "topic": "unwrap & expect",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 48",
+ "crate": "unwrapping",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "UNWRAP"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Some(3)",
+     "value": "3",
+     "plain": true
+    },
+    {
+     "name": "None",
+     "value": "panic!",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "unwrap vs expect in Rust: When Is It OK to Use Them? 🦀 | Rust Day 48 #Shorts",
+  "description": "unwrap vs expect in Rust: both give you the value or panic, and expect lets you say why. (Rust Day 48 of the Zero to Pro series)\n\n📌 In this short:\n✅ unwrap() returns the value inside Some or Ok, and panics on None or Err\n✅ expect(\"msg\") does the same but shows your message in the panic\n✅ Fine for examples, tests, and when you know it can't fail\n✅ For real input that can fail, handle the error or use ?\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nlet a: Option‹i32› = Some(3);\nprintln!(\"{}\", a.unwrap());\nlet port: u16 = \"http\"\n    .parse()\n    .expect(\"need a number\");\n\n📖 Learn more: https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html\n⏭️ Tomorrow: main can return Result\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #errorhandling #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 48",
+   "rustlang",
+   "rust unwrap",
+   "rust expect",
+   "rust unwrap vs expect",
+   "rust error handling",
+   "rust panic",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "shield",
+   "top": "Rust Day 48",
+   "big": "unwrap()?",
+   "sub": [],
+   "say": "unwrap is the fastest way to get a value out. And the fastest way to crash.",
+   "label": "None → panic"
+  },
+  {
+   "type": "code",
+   "heading": "unwrap",
+   "file": "main.rs",
+   "code": "fn main() {\n    let a: Option<i32> = Some(3);\n    println!(\"{}\", a.unwrap());\n    let n: i32 = \"7\".parse()\n        .unwrap();\n    println!(\"{n}\");\n}",
+   "say": "unwrap takes the value out of an Option or a Result. Some three gives three. Parsing seven gives Ok seven, so unwrap gives seven. No match needed.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "Some(3) → 3",
+     "at": "Some three"
+    },
+    {
+     "lines": [
+      4,
+      5
+     ],
+     "note": "Ok(7) → 7",
+     "at": "Parsing seven"
+    }
+   ],
+   "expect": "3\n7",
+   "captions": "unwrap takes the value out of an Option or a Result. Some(3) gives 3. Parsing 7 gives Ok(7), so unwrap gives 7. No match needed."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: three and seven."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "But on None…",
+   "say": "But if it's None, or an Err, unwrap panics. Your program stops.",
+   "input": "x.unwrap()",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Some(v)",
+     "result": "v"
+    },
+    {
+     "pattern": "None",
+     "result": "panic!"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "code",
+   "heading": "expect",
+   "file": "main.rs",
+   "code": "fn main() {\n    let port: u16 = \"http\"\n        .parse()\n        .expect(\"need a number\");\n    println!(\"{port}\");\n}",
+   "say": "expect works the same way, but you choose the panic message, so you know what went wrong. Here, http isn't a number.",
+   "steps": [
+    {
+     "lines": [
+      4
+     ],
+     "note": "your panic message",
+     "at": "you choose the panic message"
+    },
+    {
+     "lines": [
+      2
+     ],
+     "note": "not a number",
+     "at": "isn't a number"
+    }
+   ]
+  },
+  {
+   "type": "run",
+   "heading": "Panic, with your message",
+   "from_code": 4,
+   "say": "It panics with our message, need a number, plus the real error. Much easier to debug.",
+   "quiet": true
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "When is unwrap OK?",
+   "say": "So when is it fine? In examples and tests, and when you know more than the compiler. For real input, handle the error.",
+   "root": "unwrap OK?",
+   "children": [
+    {
+     "name": "examples & tests"
+    },
+    {
+     "name": "can't fail"
+    },
+    {
+     "name": "user input: no"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "unwrap: value or panic",
+    "expect adds a message",
+    "OK in tests & examples",
+    "Real input: handle it"
+   ],
+   "say": "Recap: unwrap gives the value or panics. expect adds a message. Fine for tests and examples. For real input, handle the error."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 48 ✓",
+   "question": [
+    "Tomorrow: main can",
+    "return Result"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: main can return Result. Follow for daily Rust!"
+  }
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "day": 46,
+ "topic": "Result<T, E>",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 46",
+ "crate": "results",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "RESULT"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Ok(T)",
+     "value": "success",
+     "plain": true
+    },
+    {
+     "name": "Err(E)",
+     "value": "error",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Result Explained: Ok, Err and Handling File Errors 🦀 | Rust Day 46 #Shorts",
+  "description": "Rust Result explained: functions that can fail return Ok(value) or Err(error), and you decide what to do. (Rust Day 46 of the Zero to Pro series)\n\n📌 In this short:\n✅ Result‹T, E› is an enum with two variants: Ok(T) and Err(E)\n✅ File::open returns a Result: match on it to handle both cases\n✅ e.kind() tells you which error it was, like ErrorKind::NotFound\n✅ Using a Result as if it were the value is error E0308\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nuse std::fs::File;\nfn main() {\n    match File::open(\"hi.txt\") {\n        Ok(_) ⇒ println!(\"ok\"),\n        Err(e) ⇒ println!(\"{e}\"),\n    }\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html\n⏭️ Tomorrow: The ? operator\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #errorhandling #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 46",
+   "rustlang",
+   "rust result",
+   "rust error handling",
+   "rust ok err",
+   "rust file open",
+   "rust errorkind",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 46",
+   "big": "Ok or Err?",
+   "sub": [],
+   "say": "Opening a file can fail. Rust won't let you ignore that.",
+   "input": "File::open",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Ok(file)",
+     "result": "use it"
+    },
+    {
+     "pattern": "Err(e)",
+     "result": "handle it"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "code",
+   "heading": "Result",
+   "file": "main.rs",
+   "code": "use std::fs::File;\nfn main() {\n    match File::open(\"hi.txt\") {\n        Ok(_) => println!(\"ok\"),\n        Err(e) => println!(\"{e}\"),\n    }\n}",
+   "say": "File open returns a Result. Ok holds the file if it worked. Err holds the error if it didn't. match handles both.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "returns a Result",
+     "at": "returns a Result"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "Ok: it worked",
+     "at": "Ok holds"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "Err: why it failed",
+     "at": "Err holds"
+    }
+   ],
+   "captions": "File::open returns a Result. Ok holds the file if it worked. Err holds the error if it didn't. match handles both."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "There's no hi dot txt, so we get Err: no such file or directory.",
+   "captions": "There's no hi.txt, so we get Err: no such file or directory."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Result<T, E>",
+   "say": "Result is just an enum. T is the success type, E is the error type.",
+   "root": "Result<T, E>",
+   "children": [
+    {
+     "name": "Ok(T): success"
+    },
+    {
+     "name": "Err(E): error"
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "use std::fs::File;\nfn main() {\n    let f: File = File::open(\"x\");\n}",
+   "say": "Common mistake: treat the Result as the file.",
+   "expect_error": "E0308",
+   "highlight": [
+    3
+   ],
+   "sub": "it's a Result, not a File"
+  },
+  {
+   "type": "run",
+   "heading": "Mismatched types",
+   "from_code": 4,
+   "say": "Error E zero three zero eight: expected File, found Result. You must handle the error first.",
+   "quiet": true,
+   "captions": "Error E0308: expected File, found Result. You must handle the error first."
+  },
+  {
+   "type": "code",
+   "heading": "Which error?",
+   "file": "main.rs",
+   "code": "use std::fs::File;\nuse std::io::ErrorKind::NotFound;\n\nlet r = File::open(\"x.txt\");\nlet msg = match r {\n    Ok(_) => \"opened\",\n    Err(e) if e.kind() == NotFound\n        => \"make it\",\n    Err(_) => \"other error\",\n};\nprintln!(\"{msg}\");",
+   "say": "kind tells you which error. A guard picks NotFound, so you could create the file, and give up on anything else.",
+   "steps": [
+    {
+     "lines": [
+      7
+     ],
+     "note": "guard on the kind",
+     "at": "A guard picks"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "anything else",
+     "at": "anything else"
+    }
+   ],
+   "check": "use std::fs::File;\nuse std::io::ErrorKind::NotFound;\nfn main() {\nlet r = File::open(\"x.txt\");\nlet msg = match r {\n    Ok(_) => \"opened\",\n    Err(e) if e.kind() == NotFound\n        => \"make it\",\n    Err(_) => \"other error\",\n};\nprintln!(\"{msg}\");\n}",
+   "expect": "make it"
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Pick by kind",
+   "say": "File not found? Create it. Permission denied, or anything else? Stop and report it.",
+   "input": "e.kind()",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "NotFound",
+     "result": "make it"
+    },
+    {
+     "pattern": "_",
+     "result": "give up"
+    }
+   ],
+   "hit": 0
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Result: Ok or Err",
+    "match handles both",
+    "e.kind() says why",
+    "Can't skip the error"
+   ],
+   "say": "Recap: Result is Ok or Err. match handles both. kind says why it failed. And you can't skip the error."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 46 ✓",
+   "question": [
+    "Tomorrow: The ?",
+    "operator"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: the question mark operator. Follow for daily Rust!"
+  }
+ ]
+}

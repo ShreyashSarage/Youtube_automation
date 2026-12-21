@@ -1,0 +1,221 @@
+{
+ "day": 36,
+ "topic": "if let & let else",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 36",
+ "crate": "iflet",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch06-03-if-let.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "IF LET"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "max",
+     "value": "Some(3)",
+     "plain": true
+    },
+    {
+     "name": "m",
+     "value": "3",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Use if let and let else in Rust (Option Without match) 🦀 | Rust Day 36 #Shorts",
+  "description": "How to use if let and let else in Rust: handle the one case you care about without writing a full match. (Rust Day 36 of the Zero to Pro series)\n\n📌 In this short:\n✅ if let Some(m) = max { ... } runs the block only when the pattern matches\n✅ A plain let with a refutable pattern like Some(x) is error E0005\n✅ let Some(x) = opt else { return; }; keeps x for the rest of the function\n✅ The else block of let else must leave: return, break or panic\n\n💻 Code from the video:\nlet max = Some(3u8);\nif let Some(m) = max {\n    println!(\"max is {m}\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch06-03-if-let.html\n⏭️ Tomorrow: Pattern matching power moves\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #iflet #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 36",
+   "rustlang",
+   "rust if let",
+   "rust let else",
+   "rust option",
+   "rust pattern matching",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "top": "Rust Day 36",
+   "big": "Just Some?",
+   "sub": [],
+   "say": "Only care about one case? A full match is too long. Use if let.",
+   "items": [
+    {
+     "name": "max",
+     "value": "Some(3)",
+     "plain": true
+    },
+    {
+     "name": "m",
+     "value": "3",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "if let",
+   "file": "main.rs",
+   "code": "fn main() {\n    let max = Some(3u8);\n    if let Some(m) = max {\n        println!(\"max is {m}\");\n    }\n}",
+   "say": "if let takes a pattern, an equals sign, and a value. If max is Some, m gets the three inside and the block runs.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "pattern = value",
+     "at": "if let takes"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "m binds the 3",
+     "at": "m gets"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "the block runs",
+     "at": "the block runs"
+    }
+   ],
+   "expect": "max is 3"
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: max is three."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "None? Skipped",
+   "say": "If max is None, the pattern doesn't match, so the block is skipped. Add an else to handle that case.",
+   "input": "max = None",
+   "kind": "if",
+   "arms": [
+    {
+     "pattern": "Some(m)",
+     "result": "print"
+    },
+    {
+     "pattern": "else",
+     "result": "skip"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let opt: Option<i32> = None;\n    let Some(x) = opt;\n    println!(\"{x}\");\n}",
+   "say": "Common mistake: a plain let with Some.",
+   "expect_error": "E0005",
+   "highlight": [
+    3
+   ],
+   "sub": "plain let, refutable pattern"
+  },
+  {
+   "type": "run",
+   "heading": "Refutable pattern",
+   "from_code": 4,
+   "say": "Error E zero zero zero five: refutable pattern. A plain let can't handle None.",
+   "quiet": true,
+   "captions": "Error E0005: refutable pattern. A plain let can't handle None."
+  },
+  {
+   "type": "code",
+   "heading": "let else",
+   "file": "main.rs",
+   "code": "fn first(v: &[i32]) -> i32 {\n    let Some(x) = v.first() else {\n        return -1;\n    };\n    *x\n}\nfn main() {\n    println!(\"{}\", first(&[]));\n}",
+   "say": "The fix is let else. If the pattern matches, x lives on after this line. If not, the else block must leave the function. Here it returns minus one.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "match, or run else",
+     "at": "The fix is let else"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "x lives on",
+     "at": "x lives on"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "else must leave",
+     "at": "else block must leave"
+    }
+   ],
+   "expect": "-1",
+   "captions": "The fix is let else. If the pattern matches, x lives on after this line. If not, the else block must leave the function. Here it returns -1."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "let else",
+   "say": "An empty list gives None, so let else returns early, and the rest of the function never runs.",
+   "input": "v.first()",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Some(x)",
+     "result": "keep x"
+    },
+    {
+     "pattern": "None",
+     "result": "return -1"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "if let: one pattern",
+    "else handles the rest",
+    "plain let can't do Some",
+    "let else: exit early"
+   ],
+   "say": "Recap: if let checks one pattern. Else handles the rest. A plain let can't match Some. let else keeps the value or exits early."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 36 ✓",
+   "question": [
+    "Tomorrow: Pattern",
+    "matching power moves"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: pattern matching power moves. Follow for daily Rust!"
+  }
+ ]
+}

@@ -1,0 +1,227 @@
+{
+ "day": 37,
+ "topic": "Pattern matching power moves",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 37",
+ "crate": "patterns",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "PATTERNS"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "3..=5",
+     "value": "3 4 5",
+     "plain": true
+    },
+    {
+     "name": "1 | 2",
+     "value": "1 or 2",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Match Patterns: Ranges, | Or, Guards and @ Bindings 🦀 | Rust Day 37 #Shorts",
+  "description": "Rust match patterns: test ranges, several values at once, extra conditions and bind what matched. (Rust Day 37 of the Zero to Pro series)\n\n📌 In this short:\n✅ 1 | 2 matches either value; 3..=5 matches a range, 5 included\n✅ A match guard (n if n % 2 == 0) adds an extra condition to an arm\n✅ t @ 13..=19 tests a range and keeps the value in t\n✅ Guards don't count for exhaustiveness: end with _ or you get E0004\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nlet s = match x {\n    1 | 2 ⇒ \"one or two\",\n    3..=5 ⇒ \"three to five\",\n    n if n % 2 == 0 ⇒ \"even\",\n    _ ⇒ \"odd and big\",\n};\n\n📖 Learn more: https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html\n⏭️ Tomorrow: Modules & pub\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #patternmatching #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 37",
+   "rustlang",
+   "rust match",
+   "rust match guard",
+   "rust patterns",
+   "rust range pattern",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 37",
+   "big": "1..=5 ?",
+   "sub": [],
+   "say": "One match arm can test a whole range of numbers. Here's how.",
+   "input": "x = 4",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "1..=5",
+     "result": "small"
+    },
+    {
+     "pattern": "_",
+     "result": "big"
+    }
+   ],
+   "hit": 0
+  },
+  {
+   "type": "code",
+   "heading": "Power patterns",
+   "file": "main.rs",
+   "code": "fn main() {\n    let x = 7;\n    let s = match x {\n        1 | 2 => \"one or two\",\n        3..=5 => \"three to five\",\n        n if n % 2 == 0 => \"even\",\n        _ => \"odd and big\",\n    };\n    println!(\"{s}\");\n}",
+   "say": "The bar means or: one or two. Three dot dot equals five is a range, five included. n if n is even is a match guard, an extra condition.",
+   "steps": [
+    {
+     "lines": [
+      4
+     ],
+     "note": "| means or",
+     "at": "The bar means or"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "range, 5 included",
+     "at": "is a range"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "match guard",
+     "at": "match guard"
+    }
+   ],
+   "expect": "odd and big",
+   "captions": "| means or: 1 or 2. 3..=5 is a range, 5 included. n if n is even is a match guard, an extra condition."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Seven is none of those, so the last arm wins: odd and big."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Tested in order",
+   "say": "Arms are tested top to bottom. Seven skips the first three, and underscore catches it.",
+   "input": "x = 7",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "1 | 2",
+     "result": "no"
+    },
+    {
+     "pattern": "3..=5",
+     "result": "no"
+    },
+    {
+     "pattern": "n if even",
+     "result": "no"
+    },
+    {
+     "pattern": "_",
+     "result": "odd and big"
+    }
+   ],
+   "hit": 3,
+   "captions": "Arms are tested top to bottom. 7 skips the first three, and _ catches it."
+  },
+  {
+   "type": "code",
+   "heading": "@ binding",
+   "file": "main.rs",
+   "code": "let age = 15;\nmatch age {\n    t @ 13..=19 => {\n        println!(\"teen {t}\");\n    }\n    _ => println!(\"other\"),\n}",
+   "say": "The at sign tests a range and keeps the value. t at thirteen to nineteen matches fifteen, and t holds it.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "test range, keep value",
+     "at": "The at sign"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "t holds 15",
+     "at": "t holds it"
+    }
+   ],
+   "check": "fn main() {\nlet age = 15;\nmatch age {\n    t @ 13..=19 => {\n        println!(\"teen {t}\");\n    }\n    _ => println!(\"other\"),\n}\n}",
+   "expect": "teen 15",
+   "captions": "@ tests a range and keeps the value. t @ 13..=19 matches 15, and t holds it."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "t holds the value",
+   "say": "So you get both: the check, and the number itself.",
+   "items": [
+    {
+     "name": "age",
+     "value": "15",
+     "plain": true
+    },
+    {
+     "name": "t",
+     "value": "15",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn sign(x: i32) -> i32 {\n    match x {\n        n if n > 0 => 1,\n        n if n <= 0 => -1,\n    }\n}\nfn main() {}",
+   "say": "Common mistake: two guards that look complete.",
+   "expect_error": "E0004",
+   "highlight": [
+    3,
+    4
+   ],
+   "sub": "guards cover every number?"
+  },
+  {
+   "type": "run",
+   "heading": "Not exhaustive",
+   "from_code": 6,
+   "say": "Error E zero zero zero four. The compiler doesn't check guard conditions, so finish with underscore.",
+   "quiet": true,
+   "captions": "Error E0004. The compiler doesn't check guard conditions, so finish with _."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "| means or",
+    "..= is a range",
+    "if adds a guard",
+    "@ keeps the value"
+   ],
+   "say": "Recap: the bar means or. Dot dot equals is a range. if adds a guard. At keeps the value.",
+   "captions": "Recap: | means or. ..= is a range. if adds a guard. @ keeps the value."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 37 ✓",
+   "question": [
+    "Tomorrow: Modules",
+    "& pub"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: modules and pub. Follow for daily Rust!"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "day": 41,
+ "topic": "Vec<T>",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 41",
+ "crate": "vectors",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-01-vectors.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "RUST VEC"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "v",
+     "value": "[5, 6]",
+     "plain": true
+    },
+    {
+     "name": "v.get(9)",
+     "value": "None",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Vec Explained: vec!, push, get vs [ ] Indexing 🦀 | Rust Day 41 #Shorts",
+  "description": "Rust Vec explained: make a growable list with Vec::new or vec!, add with push, and read safely with get. (Rust Day 41 of the Zero to Pro series)\n\n📌 In this short:\n✅ Vec::new() makes an empty vector; vec![1, 2, 3] makes one with values\n✅ push adds to the end (the vector must be mut)\n✅ v[99] on a 3-item vector panics: index out of bounds\n✅ v.get(99) returns None instead of crashing\n\n💻 Code from the video:\nlet mut v = Vec::new();\nv.push(5);\nv.push(6);\nlet w = vec![1, 2, 3];\nprintln!(\"{:?} {:?}\", v, w);\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-01-vectors.html\n⏭️ Tomorrow: Iterating & changing a Vec\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #vectors #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 41",
+   "rustlang",
+   "rust vec",
+   "rust vector",
+   "rust vec push",
+   "rust vec get",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "top": "Rust Day 41",
+   "big": "v[99]?",
+   "sub": [],
+   "say": "Ask a vector for item ninety nine, and your program crashes. Unless you use get.",
+   "items": [
+    {
+     "name": "v",
+     "value": "[1, 2, 3]",
+     "plain": true
+    },
+    {
+     "name": "v[99]",
+     "value": "crash!",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Make a Vec",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut v = Vec::new();\n    v.push(5);\n    v.push(6);\n    let w = vec![1, 2, 3];\n    println!(\"{v:?} {w:?}\");\n    println!(\"{}\", w[0]);\n}",
+   "say": "Vec new makes an empty vector. push adds to the end, so v must be mut. vec bang makes one with values. Square brackets read by index, from zero.",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "empty, growable",
+     "at": "Vec new"
+    },
+    {
+     "lines": [
+      3,
+      4
+     ],
+     "note": "push adds to the end",
+     "at": "push adds"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "vec! with values",
+     "at": "vec bang"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "index from 0",
+     "at": "Square brackets"
+    }
+   ],
+   "expect": "[5, 6] [1, 2, 3]\n1",
+   "captions": "Vec::new makes an empty vector. push adds to the end, so v must be mut. vec! makes one with values. [ ] reads by index, from 0."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: five, six. One, two, three. And w zero is one.",
+   "captions": "Run it: [5, 6]. [1, 2, 3]. And w[0] is 1."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "push grows it",
+   "say": "A vector grows as you push. All items have the same type, side by side in memory.",
+   "items": [
+    {
+     "name": "v",
+     "value": "[5]",
+     "mut": true,
+     "change": "[5, 6]"
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "Out of bounds",
+   "file": "main.rs",
+   "code": "fn main() {\n    let v = vec![1, 2, 3];\n    let x = v[99];\n    println!(\"{x}\");\n}",
+   "say": "Now the classic mistake: index ninety nine, on three items.",
+   "highlight": [
+    3
+   ],
+   "sub": "only 3 items",
+   "captions": "Now the classic mistake: index 99, on three items."
+  },
+  {
+   "type": "run",
+   "heading": "Panic!",
+   "from_code": 4,
+   "say": "It compiles, then panics: index out of bounds. The length is three, but the index is ninety nine.",
+   "quiet": true,
+   "captions": "It compiles, then panics: index out of bounds. The length is 3, but the index is 99."
+  },
+  {
+   "type": "code",
+   "heading": "get is safe",
+   "file": "main.rs",
+   "code": "fn main() {\n    let v = vec![10, 20, 30];\n    let a = v.get(1);\n    let b = v.get(99);\n    println!(\"{a:?} {b:?}\");\n}",
+   "say": "get returns an Option instead. Index one gives Some twenty. Index ninety nine gives None, no crash.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "Some(&20)",
+     "at": "Index one"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "None, no crash",
+     "at": "no crash"
+    }
+   ],
+   "expect": "Some(20) None",
+   "captions": "get returns an Option instead. Index 1 gives Some(20). Index 99 gives None, no crash."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Handle None",
+   "say": "Then you decide what None means, with match or if let.",
+   "input": "v.get(99)",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Some(x)",
+     "result": "use x"
+    },
+    {
+     "pattern": "None",
+     "result": "no item"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "Vec::new() or vec![ ]",
+    "push needs mut",
+    "v[i] can panic",
+    "get gives an Option"
+   ],
+   "say": "Recap: make it with Vec new or vec bang. push needs mut. Square brackets can panic. get gives an Option.",
+   "captions": "Recap: make it with Vec::new or vec!. push needs mut. [ ] can panic. get gives an Option."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 41 ✓",
+   "question": [
+    "Tomorrow: Iterating",
+    "& changing a Vec"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: iterating and changing a vector. Follow for daily Rust!"
+  }
+ ]
+}

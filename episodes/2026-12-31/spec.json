@@ -1,0 +1,200 @@
+{
+ "day": 44,
+ "topic": "HashMap entry API",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 44",
+ "crate": "wordcount",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "COUNT WORDS"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "\"hi\"",
+     "value": "2",
+     "plain": true
+    },
+    {
+     "name": "\"yo\"",
+     "value": "1",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Count Words in Rust with HashMap entry().or_insert() 🦀 | Rust Day 44 #Shorts",
+  "description": "Count words in Rust with HashMap entry and or_insert: one line adds missing keys and updates existing ones. (Rust Day 44 of the Zero to Pro series)\n\n📌 In this short:\n✅ entry(key) looks up a key, present or not\n✅ or_insert(0) inserts 0 if the key is missing\n✅ or_insert returns a mutable reference to the value, so *... += 1 counts\n✅ Forgetting the * is error E0368\n\n💻 Code from the video:\nlet text = \"hi yo hi\";\nlet mut m = HashMap::new();\nfor w in text.split(' ') {\n    let c = m.entry(w).or_insert(0);\n    *c += 1;\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-03-hash-maps.html\n⏭️ Tomorrow: panic!\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #hashmap #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 44",
+   "rustlang",
+   "rust hashmap entry",
+   "rust or_insert",
+   "rust word count",
+   "rust hashmap",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "pipeline",
+   "top": "Rust Day 44",
+   "big": "Count words",
+   "sub": [],
+   "say": "Count how often each word appears, with one tiny HashMap trick.",
+   "stages": [
+    {
+     "name": "text",
+     "out": [
+      "hi",
+      "yo",
+      "hi"
+     ]
+    },
+    {
+     "name": "count",
+     "out": [
+      "hi: 2",
+      "yo: 1"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "entry API",
+   "file": "main.rs",
+   "code": "use std::collections::HashMap;\nfn main() {\n    let text = \"hi yo hi\";\n    let mut m = HashMap::new();\n    for w in text.split(' ') {\n        let c = m.entry(w)\n            .or_insert(0);\n        *c += 1;\n    }\n    println!(\"hi: {}\", m[\"hi\"]);\n    println!(\"yo: {}\", m[\"yo\"]);\n}",
+   "say": "Split the text into words. entry looks up the word. or insert zero adds it if it's missing. Either way, c is a mutable reference to the count, so star c plus equals one adds one.",
+   "steps": [
+    {
+     "lines": [
+      5
+     ],
+     "note": "split into words",
+     "at": "Split the text"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "entry: look up",
+     "at": "entry looks up"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "missing? insert 0",
+     "at": "or insert zero"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "*c += 1 counts",
+     "at": "star c plus equals"
+    }
+   ],
+   "expect": "hi: 2\nyo: 1",
+   "captions": "Split the text into words. entry looks up the word. or_insert(0) adds it if it's missing. Either way, c is a mutable reference to the count, so *c += 1 adds one."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: hi two, yo one.",
+   "captions": "Run it: hi: 2, yo: 1."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "entry(\"hi\")",
+   "say": "entry has two paths. If the key exists, you get its value. If not, or insert puts zero there first.",
+   "root": "entry(\"hi\")",
+   "children": [
+    {
+     "name": "exists → its value"
+    },
+    {
+     "name": "missing → insert 0"
+    }
+   ],
+   "captions": "entry has two paths. If the key exists, you get its value. If not, or_insert puts 0 there first."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "use std::collections::HashMap;\nfn main() {\n    let mut m = HashMap::new();\n    let c = m.entry(\"hi\")\n        .or_insert(0);\n    c += 1;\n}",
+   "say": "Common mistake: forget the star.",
+   "expect_error": "E0368",
+   "highlight": [
+    6
+   ],
+   "sub": "no *"
+  },
+  {
+   "type": "run",
+   "heading": "Can't add to &mut",
+   "from_code": 4,
+   "say": "Error E zero three six eight: you can't add to a reference. Add star, to change the value behind it.",
+   "quiet": true,
+   "captions": "Error E0368: you can't add to a reference. Add *, to change the value behind it."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "Counting \"hi\"",
+   "say": "The first hi is missing, so it's inserted as zero, then counted to one. The second hi is found, and goes up to two. yo is counted once.",
+   "items": [
+    {
+     "name": "\"hi\"",
+     "value": "1",
+     "mut": true,
+     "change": "2"
+    },
+    {
+     "name": "\"yo\"",
+     "value": "1",
+     "plain": true
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "entry(key) looks up",
+    "or_insert sets a default",
+    "It returns &mut",
+    "* changes the value"
+   ],
+   "say": "Recap: entry looks up a key. or insert sets a default. It returns a mutable reference. Star changes the value.",
+   "captions": "Recap: entry looks up a key. or_insert sets a default. It returns &mut. * changes the value."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 44 ✓",
+   "question": [
+    "Tomorrow: panic!"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: panic. Follow for daily Rust!"
+  }
+ ]
+}

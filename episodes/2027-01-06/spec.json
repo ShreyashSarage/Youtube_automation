@@ -1,0 +1,249 @@
+{
+ "day": 50,
+ "topic": "Option combinators",
+ "theme": "matrix",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 50",
+ "crate": "combinators",
+ "sources": [
+  "https://doc.rust-lang.org/rust-by-example/error/option_unwrap/map.html",
+  "https://doc.rust-lang.org/std/option/enum.Option.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "MAP OPTION"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Some(4).map",
+     "value": "Some(8)",
+     "plain": true
+    },
+    {
+     "name": "None.map",
+     "value": "None",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Rust Option map, and_then, unwrap_or, ok_or Explained 🦀 | Rust Day 50 #Shorts",
+  "description": "Rust Option map, and_then, unwrap_or and ok_or: transform an Option without writing a match. (Rust Day 50 of the Zero to Pro series)\n\n📌 In this short:\n✅ map changes the value inside Some; None stays None\n✅ unwrap_or(7) gives a fallback; unwrap_or_default() gives 0 for numbers\n✅ and_then chains functions that also return an Option\n✅ ok_or(\"odd\") turns an Option into a Result\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nlet s = Some(4);\nlet n: Option‹i32› = None;\nlet a = s.map(|x| x * 2);       // Some(8)\nlet c = n.unwrap_or(7);          // 7\nlet d = n.unwrap_or_default();   // 0\n\n📖 Learn more: https://doc.rust-lang.org/rust-by-example/error/option_unwrap/map.html\n⏭️ Tomorrow: Custom error types\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #option #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 50",
+   "rustlang",
+   "rust option map",
+   "rust and_then",
+   "rust unwrap_or",
+   "rust ok_or",
+   "rust option",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "pipeline",
+   "top": "Rust Day 50",
+   "big": "Less match",
+   "sub": [],
+   "say": "Four little methods replace most of your match statements on Option.",
+   "stages": [
+    {
+     "name": "Some(4)",
+     "out": [
+      "4"
+     ]
+    },
+    {
+     "name": "map(x * 2)",
+     "out": [
+      "8"
+     ]
+    },
+    {
+     "name": "wrap",
+     "out": [
+      "Some(8)"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "map & unwrap_or",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = Some(4);\n    let n: Option<i32> = None;\n    let a = s.map(|x| x * 2);\n    let b = n.map(|x| x * 2);\n    let c = n.unwrap_or(7);\n    let d = n.unwrap_or_default();\n    println!(\"{a:?} {b:?}\");\n    println!(\"{c} {d}\");\n}",
+   "say": "map runs a tiny function, called a closure, on the value inside. None stays None. unwrap or gives a fallback. unwrap or default gives the type's default, zero.",
+   "steps": [
+    {
+     "lines": [
+      4
+     ],
+     "note": "map: change the inside",
+     "at": "map runs"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "None stays None",
+     "at": "None stays None"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "fallback value",
+     "at": "gives a fallback"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "default: 0",
+     "at": "the type's default"
+    }
+   ],
+   "expect": "Some(8) None\n7 0",
+   "captions": "map runs a tiny function, called a closure, on the value inside. None stays None. unwrap_or gives a fallback. unwrap_or_default gives the type's default, 0."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Some eight, None, seven, zero.",
+   "captions": "Some(8), None, 7, 0."
+  },
+  {
+   "type": "visual",
+   "visual": "pipeline",
+   "heading": "map",
+   "say": "map unwraps, changes the value, and wraps it again. No match needed.",
+   "stages": [
+    {
+     "name": "Some(4)",
+     "out": [
+      "4"
+     ]
+    },
+    {
+     "name": "x * 2",
+     "out": [
+      "8"
+     ]
+    },
+    {
+     "name": "Some",
+     "out": [
+      "Some(8)"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "and_then & ok_or",
+   "file": "main.rs",
+   "code": "fn half(x: i32) -> Option<i32> {\n    if x % 2 == 1 { return None; }\n    Some(x / 2)\n}\nfn main() {\n    let n = Some(6);\n    let a = n.and_then(half);\n    let b = a.and_then(half);\n    let c = b.ok_or(\"odd\");\n    println!(\"{a:?} {b:?} {c:?}\");\n}",
+   "say": "and then chains a function that can also fail. Six halves to three. Three is odd, so None. ok or turns None into an Err with your message.",
+   "steps": [
+    {
+     "lines": [
+      7
+     ],
+     "note": "6 → Some(3)",
+     "at": "Six halves"
+    },
+    {
+     "lines": [
+      8
+     ],
+     "note": "3 is odd → None",
+     "at": "Three is odd"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "None → Err(\"odd\")",
+     "at": "ok or turns"
+    }
+   ],
+   "expect": "Some(3) None Err(\"odd\")",
+   "captions": "and_then chains a function that can also fail. 6 halves to 3. 3 is odd, so None. ok_or turns None into an Err with your message."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let s = Some(4);\n    let n: i32 = s.map(|x| x * 2);\n}",
+   "say": "Common mistake: expecting map to unwrap.",
+   "expect_error": "E0308",
+   "highlight": [
+    3
+   ],
+   "sub": "map keeps the Some"
+  },
+  {
+   "type": "run",
+   "heading": "Still an Option",
+   "from_code": 5,
+   "say": "Error E zero three zero eight: expected i32, found Option. map keeps the wrapper.",
+   "quiet": true,
+   "captions": "Error E0308: expected i32, found Option. map keeps the wrapper."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "ok_or",
+   "say": "So ok or is the bridge from Option to Result, ready for the question mark.",
+   "input": "b.ok_or(\"odd\")",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Some(v)",
+     "result": "Ok(v)"
+    },
+    {
+     "pattern": "None",
+     "result": "Err(\"odd\")"
+    }
+   ],
+   "hit": 1,
+   "captions": "So ok_or is the bridge from Option to Result, ready for the ?."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "map changes the inside",
+    "unwrap_or: a fallback",
+    "and_then chains",
+    "ok_or: to Result"
+   ],
+   "say": "Recap: map changes the inside. unwrap or gives a fallback. and then chains. ok or makes a Result.",
+   "captions": "Recap: map changes the inside. unwrap_or gives a fallback. and_then chains. ok_or makes a Result."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 50 ✓",
+   "question": [
+    "Tomorrow: Custom",
+    "error types"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: custom error types. Follow for daily Rust!"
+  }
+ ]
+}

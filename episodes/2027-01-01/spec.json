@@ -1,0 +1,161 @@
+{
+ "day": 45,
+ "topic": "panic!",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 45",
+ "crate": "panics",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "PANIC!"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "v[99]",
+     "value": "panic!",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What Is panic! in Rust? (Crash on Purpose, Index Out of Bounds) 🦀 | Rust Day 45 #Shorts",
+  "description": "What is panic! in Rust: how a program stops on an unrecoverable error, and why that's safer than going on. (Rust Day 45 of the Zero to Pro series)\n\n📌 In this short:\n✅ panic!(\"message\") stops the program with your message\n✅ Reading past the end of a Vec panics: index out of bounds\n✅ Rust stops instead of reading memory that isn't yours (a buffer over-read in C)\n✅ RUST_BACKTRACE=1 cargo run shows the functions that led to the panic\n\n💻 Code from the video:\nfn main() {\n    println!(\"start\");\n    panic!(\"crash and burn\");\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html\n⏭️ Tomorrow: Result‹T, E›\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #errorhandling #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 45",
+   "rustlang",
+   "rust panic",
+   "rust panic!",
+   "rust error handling",
+   "rust index out of bounds",
+   "rust backtrace",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "shield",
+   "top": "Rust Day 45",
+   "big": "Crash!",
+   "sub": [],
+   "say": "Sometimes the safest thing a program can do is crash. That's panic.",
+   "label": "stop, don't corrupt"
+  },
+  {
+   "type": "code",
+   "heading": "panic!",
+   "file": "main.rs",
+   "code": "fn main() {\n    println!(\"start\");\n    panic!(\"crash and burn\");\n    println!(\"never runs\");\n}",
+   "say": "panic bang stops the program right there, with your message. Anything after it never runs.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "stop here, with a message",
+     "at": "stops the program"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "never runs",
+     "at": "never runs"
+    }
+   ],
+   "captions": "panic! stops the program right there, with your message. Anything after it never runs."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: start, then thread main panicked, with the file, line, and our message."
+  },
+  {
+   "type": "code",
+   "heading": "Out of bounds",
+   "file": "main.rs",
+   "code": "fn main() {\n    let v = vec![1, 2, 3];\n    let x = v[99];\n    println!(\"{x}\");\n}",
+   "say": "Rust panics on its own too. Ask for item ninety nine of three.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "only 3 items",
+     "at": "item ninety nine"
+    }
+   ],
+   "captions": "Rust panics on its own too. Ask for item 99 of three."
+  },
+  {
+   "type": "run",
+   "heading": "Index out of bounds",
+   "from_code": 3,
+   "say": "Index out of bounds: the length is three, but the index is ninety nine.",
+   "quiet": true,
+   "captions": "Index out of bounds: the length is 3, but the index is 99."
+  },
+  {
+   "type": "visual",
+   "visual": "shield",
+   "heading": "Safer than C",
+   "say": "In C, reading past the end may return whatever is in memory there. Rust stops instead.",
+   "label": "no buffer over-read"
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Backtrace",
+   "say": "Want to know how you got there? Set RUST BACKTRACE equals one, and Rust lists every function call that led to the panic.",
+   "input": "RUST_BACKTRACE=1",
+   "kind": "if",
+   "arms": [
+    {
+     "pattern": "set",
+     "result": "full call list"
+    },
+    {
+     "pattern": "not set",
+     "result": "message only"
+    }
+   ],
+   "hit": 0,
+   "captions": "Want to know how you got there? Set RUST_BACKTRACE=1, and Rust lists every function call that led to the panic."
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "panic! stops the program",
+    "Out of bounds panics",
+    "Safer than bad memory",
+    "RUST_BACKTRACE=1"
+   ],
+   "say": "Recap: panic stops the program. Out of bounds panics. That's safer than reading bad memory. And a backtrace shows how you got there.",
+   "captions": "Recap: panic! stops the program. Out of bounds panics. That's safer than reading bad memory. And a backtrace shows how you got there."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 45 ✓",
+   "question": [
+    "Tomorrow: Result<T, E>"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: Result, for errors you can recover from. Follow for daily Rust!"
+  }
+ ]
+}

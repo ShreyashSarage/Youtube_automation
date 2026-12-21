@@ -1,0 +1,220 @@
+{
+ "day": 47,
+ "topic": "The ? operator",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 47",
+ "crate": "question",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "? OPERATOR"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "Ok(21)?",
+     "value": "21",
+     "plain": true
+    },
+    {
+     "name": "Err(e)?",
+     "value": "return",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "What Does ? Do in Rust? The Question Mark Operator 🦀 | Rust Day 47 #Shorts",
+  "description": "What does ? do in Rust: on Ok it unwraps the value, on Err it returns the error from your function early. (Rust Day 47 of the Zero to Pro series)\n\n📌 In this short:\n✅ s.parse()? gives the value on Ok, or returns the Err from the function\n✅ It's short for a match with return Err(e)\n✅ ? only works in functions that return Result or Option\n✅ Using ? in a plain fn main() is error E0277\n\n💻 Code from the video (→ ⇒ ‹ › stand for the arrows and angle brackets, which YouTube blocks):\nfn twice(s: &str)\n    → Result‹u8, ParseIntError› {\n    let n: u8 = s.parse()?;\n    Ok(n * 2)\n}\n\n📖 Learn more: https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html\n⏭️ Tomorrow: unwrap & expect\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #errorhandling #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 47",
+   "rustlang",
+   "rust question mark",
+   "rust ? operator",
+   "rust error propagation",
+   "rust result",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "flow",
+   "top": "Rust Day 47",
+   "big": "One char?",
+   "sub": [],
+   "say": "One question mark can replace a whole match. Here's what it does.",
+   "input": "s.parse()?",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Ok(n)",
+     "result": "n"
+    },
+    {
+     "pattern": "Err(e)",
+     "result": "return"
+    }
+   ],
+   "hit": 0
+  },
+  {
+   "type": "code",
+   "heading": "The ? operator",
+   "file": "main.rs",
+   "code": "use std::num::ParseIntError;\nfn twice(s: &str)\n    -> Result<u8, ParseIntError> {\n    let n: u8 = s.parse()?;\n    Ok(n * 2)\n}\nfn main() {\n    println!(\"{:?}\", twice(\"21\"));\n    println!(\"{:?}\", twice(\"hi\"));\n}",
+   "say": "parse can fail. The question mark says: if it's Ok, give me the number. If it's Err, return that error right now. Otherwise we wrap the result in Ok.",
+   "steps": [
+    {
+     "lines": [
+      4
+     ],
+     "note": "? : value or early return",
+     "at": "The question mark says"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "Err: return it now",
+     "at": "return that error"
+    },
+    {
+     "lines": [
+      5
+     ],
+     "note": "success: Ok(...)",
+     "at": "wrap the result"
+    }
+   ],
+   "captions": "parse can fail. ? says: if it's Ok, give me the number. If it's Err, return that error right now. Otherwise we wrap the result in Ok."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Twenty one doubles to Ok forty two. Hi isn't a number, so the error comes back.",
+   "captions": "21 doubles to Ok(42). hi isn't a number, so the error comes back."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Err? Return early",
+   "say": "With hi, parse fails, so the function stops at the question mark. The last line never runs.",
+   "input": "\"hi\".parse()?",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Ok(n)",
+     "result": "keep going"
+    },
+    {
+     "pattern": "Err(e)",
+     "result": "return Err(e)"
+    }
+   ],
+   "hit": 1,
+   "captions": "With hi, parse fails, so the function stops at the ?. The last line never runs."
+  },
+  {
+   "type": "code",
+   "heading": "Same as",
+   "file": "main.rs",
+   "code": "let n: u8 = match s.parse() {\n    Ok(n) => n,\n    Err(e) => return Err(e),\n};",
+   "say": "The question mark is short for this match. Three lines become one.",
+   "steps": [
+    {
+     "lines": [
+      3
+     ],
+     "note": "what ? does for you",
+     "at": "short for this match"
+    }
+   ],
+   "check": "use std::num::ParseIntError;\nfn twice(s: &str) -> Result<u8, ParseIntError> {\nlet n: u8 = match s.parse() {\n    Ok(n) => n,\n    Err(e) => return Err(e),\n};\nOk(n * 2)\n}\nfn main() { println!(\"{:?}\", twice(\"21\")); }",
+   "expect": "Ok(42)",
+   "captions": "? is short for this match. Three lines become one."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let n: u8 = \"5\".parse()?;\n}",
+   "say": "Common mistake: a question mark in plain main.",
+   "expect_error": "E0277",
+   "highlight": [
+    2
+   ],
+   "sub": "main returns ()",
+   "captions": "Common mistake: a ? in plain main."
+  },
+  {
+   "type": "run",
+   "heading": "Can't use ? here",
+   "from_code": 5,
+   "say": "Error E zero two seven seven: question mark needs a function that returns Result or Option. The help even shows the fix.",
+   "quiet": true,
+   "captions": "Error E0277: ? needs a function that returns Result or Option. The help even shows the fix."
+  },
+  {
+   "type": "visual",
+   "visual": "pipeline",
+   "heading": "Chain the steps",
+   "say": "On success, the value just flows on to the next step.",
+   "stages": [
+    {
+     "name": "\"21\"",
+     "out": [
+      "\"21\""
+     ]
+    },
+    {
+     "name": "parse()?",
+     "out": [
+      "21"
+     ]
+    },
+    {
+     "name": "* 2",
+     "out": [
+      "42"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "? unwraps Ok",
+    "Err returns early",
+    "Short for a match",
+    "Needs Result or Option"
+   ],
+   "say": "Recap: question mark unwraps Ok. On Err it returns early. It's short for a match. And it needs a Result or Option function.",
+   "captions": "Recap: ? unwraps Ok. On Err it returns early. It's short for a match. And it needs a Result or Option function."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 47 ✓",
+   "question": [
+    "Tomorrow: unwrap",
+    "& expect"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: unwrap and expect. Follow for daily Rust!"
+  }
+ ]
+}

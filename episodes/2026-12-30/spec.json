@@ -1,0 +1,209 @@
+{
+ "day": 43,
+ "topic": "HashMap",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": true,
+ "brand": "RUST  ·  DAY 43",
+ "crate": "maps",
+ "sources": [
+  "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "HASHMAP"
+  ],
+  "visual": "vars",
+  "params": {
+   "items": [
+    {
+     "name": "\"Blue\"",
+     "value": "10",
+     "plain": true
+    },
+    {
+     "name": "\"Yellow\"",
+     "value": "50",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "How to Use HashMap in Rust (insert, get, loop) 🦀 | Rust Day 43 #Shorts",
+  "description": "How to use HashMap in Rust: store values by key, read them back with get, and loop over every pair. (Rust Day 43 of the Zero to Pro series)\n\n📌 In this short:\n✅ use std::collections::HashMap; it isn't in the prelude\n✅ insert adds a key and value; inserting the same key again overwrites it\n✅ get returns an Option: Some(&value) or None\n✅ Forgetting the use line is error E0433\n\n💻 Code from the video:\nuse std::collections::HashMap;\nlet mut m = HashMap::new();\nm.insert(\"Blue\", 10);\nm.insert(\"Yellow\", 50);\nprintln!(\"{:?}\", m.get(\"Blue\"));\n\n📖 Learn more: https://doc.rust-lang.org/book/ch08-03-hash-maps.html\n⏭️ Tomorrow: HashMap entry API\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Questions? Drop them in the comments 👇\n\n#rust #rustlang #learnrust #rustprogramming #programming #coding #codingforbeginners #learntocode #100daysofcode #developer #hashmap #shorts",
+  "tags": [
+   "rust",
+   "rust programming",
+   "learn rust",
+   "rust tutorial",
+   "rust for beginners",
+   "rust day 43",
+   "rustlang",
+   "rust hashmap",
+   "rust hashmap insert",
+   "rust hashmap get",
+   "rust collections",
+   "programming",
+   "coding"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "tree",
+   "top": "Rust Day 43",
+   "big": "Key → value",
+   "sub": [],
+   "say": "Need to look things up by name, not by position? Use a HashMap.",
+   "root": "scores",
+   "children": [
+    {
+     "name": "Blue: 10"
+    },
+    {
+     "name": "Yellow: 50"
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "heading": "HashMap",
+   "file": "main.rs",
+   "code": "use std::collections::HashMap;\nfn main() {\n    let mut m = HashMap::new();\n    m.insert(\"Blue\", 10);\n    m.insert(\"Yellow\", 50);\n    let s = m.get(\"Blue\");\n    println!(\"{s:?}\");\n}",
+   "say": "HashMap isn't loaded by default, so bring it in with use. insert adds a key and a value. get looks up a key.",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "bring it in with use",
+     "at": "bring it in"
+    },
+    {
+     "lines": [
+      4,
+      5
+     ],
+     "note": "key, value",
+     "at": "insert adds"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "look up a key",
+     "at": "get looks up"
+    }
+   ],
+   "expect": "Some(10)"
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 1,
+   "say": "Run it: Some ten. get returns an Option.",
+   "captions": "Run it: Some(10). get returns an Option."
+  },
+  {
+   "type": "visual",
+   "visual": "flow",
+   "heading": "Missing key",
+   "say": "Ask for Red, which was never inserted, and you get None, not a crash.",
+   "input": "m.get(\"Red\")",
+   "kind": "match",
+   "arms": [
+    {
+     "pattern": "Some(s)",
+     "result": "score"
+    },
+    {
+     "pattern": "None",
+     "result": "no team"
+    }
+   ],
+   "hit": 1
+  },
+  {
+   "type": "code",
+   "heading": "Overwrite & loop",
+   "file": "main.rs",
+   "code": "use std::collections::HashMap;\nfn main() {\n    let mut m = HashMap::new();\n    m.insert(\"Blue\", 10);\n    m.insert(\"Blue\", 25);\n    for (k, v) in &m {\n        println!(\"{k}: {v}\");\n    }\n}",
+   "say": "Insert the same key twice, and the new value replaces the old one. A for loop over ampersand m gives each key and value pair, in no particular order.",
+   "steps": [
+    {
+     "lines": [
+      5
+     ],
+     "note": "same key: replaced",
+     "at": "the new value replaces"
+    },
+    {
+     "lines": [
+      6
+     ],
+     "note": "each (key, value)",
+     "at": "each key and value"
+    }
+   ],
+   "expect": "Blue: 25",
+   "captions": "Insert the same key twice, and the new value replaces the old one. A for loop over &m gives each key and value pair, in no particular order."
+  },
+  {
+   "type": "code",
+   "heading": "Common mistake",
+   "file": "main.rs",
+   "code": "fn main() {\n    let mut m = HashMap::new();\n    m.insert(\"Blue\", 10);\n}",
+   "say": "Common mistake: forget the use line.",
+   "expect_error": "E0433",
+   "highlight": [
+    2
+   ],
+   "sub": "no use line"
+  },
+  {
+   "type": "run",
+   "heading": "Undeclared type",
+   "from_code": 5,
+   "say": "Error E zero four three three: use of undeclared type HashMap. Add the use line.",
+   "quiet": true,
+   "captions": "Error E0433: use of undeclared type HashMap. Add the use line."
+  },
+  {
+   "type": "visual",
+   "visual": "tree",
+   "heading": "Keys are unique",
+   "say": "Each key appears once, and points to one value.",
+   "root": "m",
+   "children": [
+    {
+     "name": "\"Blue\" → 25"
+    },
+    {
+     "name": "\"Yellow\" → 50"
+    }
+   ]
+  },
+  {
+   "type": "bullets",
+   "heading": "Recap",
+   "items": [
+    "use the HashMap",
+    "insert key, value",
+    "get gives an Option",
+    "Same key overwrites"
+   ],
+   "say": "Recap: use HashMap. insert a key and value. get gives an Option. The same key overwrites."
+  },
+  {
+   "type": "cta",
+   "heading": "Day 43 ✓",
+   "question": [
+    "Tomorrow: HashMap",
+    "entry API"
+   ],
+   "sub": "Follow to learn Rust daily",
+   "say": "Tomorrow: the HashMap entry API. Follow for daily Rust!"
+  }
+ ]
+}
