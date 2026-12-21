@@ -50,6 +50,7 @@ VIS.setpal(A=RUST, A2=BLUE)
 # Bolt, the channel robot (owner, Dec 14): spec "mascot": true puts it centred on screen,
 # big in the hook and cta, small under the captions elsewhere. Mouth follows the voice.
 MASCOT = bool(SPEC.get("mascot"))
+OXIDE = SPEC.get("mascot") == "oxide"  # armoured-suit hero: faceplate opens while he talks, flies between spots
 
 def clamp(t): return max(0.0, min(1.0, t))
 def ease(t): t = clamp(t); return 1 - (1 - t) ** 3
@@ -512,7 +513,9 @@ def burn_caption(frame, T):
 
 TALK = np.zeros(1)
 if MASCOT:
-    import mascot as BOLT, wave as _wave
+    import wave as _wave
+    if OXIDE: import mascot_suit as BOLT
+    else: import mascot as BOLT
     with _wave.open(os.path.join(BUILD, "voice.wav")) as _w:
         _sr, _ch, _sw = _w.getframerate(), _w.getnchannels(), _w.getsampwidth()
         _a = np.frombuffer(_w.readframes(_w.getnframes()), {2: np.int16, 4: np.int32}[_sw]).astype(np.float32)
@@ -532,7 +535,7 @@ def _cloud():
     for j in range(ny + 1):
         y = y0 + r + (y1 - y0 - 2 * r) * j / ny
         for x in (x0 + r, x1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-    for (cx, cy, rr) in ((590, 1024, 17), (566, 1052, 11)):  # thought trail down to Bolt's head
+    for (cx, cy, rr) in (() if OXIDE else ((590, 1024, 17), (566, 1052, 11))):  # thought trail down to Bolt's head (OXIDE: drawn live)
         d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=255)
     edge = m.filter(ImageFilter.MaxFilter(9))
     arr = np.zeros((H, W, 3), np.float32)
@@ -571,8 +574,36 @@ def burn_bolt(frame, T, sc, t):
     if sc["type"] == "hook": size, y = 470, 665
     elif sc["type"] == "cta": size, y = 330, 712
     else: size, y = BOLT_SIZE, BOLT_Y
-    img = Image.fromarray(frame); BOLT.paste(img, T, pose, W / 2 - size / 2, y, size, talk, RUST, face)
+    img = Image.fromarray(frame)
+    if not OXIDE:
+        BOLT.paste(img, T, pose, W / 2 - size / 2, y, size, talk, RUST, face); return np.asarray(img)
+    cx, fly = oxide_x(T); x = cx - size / 2
+    if sc["type"] not in HERO:  # thought trail from the cloud down to OXIDE's helmet
+        d = ImageDraw.Draw(img); line = tuple(int(v * 0.75) for v in RUST)
+        for (yy, rr, f) in ((1022, 16, 0.45), (1050, 10, 0.8)):
+            px = W / 2 + (cx - W / 2) * f
+            d.ellipse((px - rr, yy - rr, px + rr, yy + rr), fill=(24, 29, 39), outline=line, width=4)
+    BOLT.paste(img, T, pose, x, y, size, talk, RUST, face, oxide_mask(T), fly)
     return np.asarray(img)
+
+# OXIDE's faceplate follows the narration: opens ~0.2 s before each spoken line, closes ~0.3 s after it
+_CUES = json.load(open(os.path.join(BUILD, "cues.json"))) if OXIDE and os.path.exists(os.path.join(BUILD, "cues.json")) else []
+def oxide_mask(T):
+    m = 0.0
+    for a, b, txt in _CUES:
+        if not txt: continue
+        m = max(m, min(clamp((T - (a - 0.25)) / 0.22), clamp(((b + 0.3) - T) / 0.22)))
+    return m
+# OXIDE moves around: each thinking scene he flies to a new spot under the cloud (hook/cta stay centred)
+_SPOTS = (-150, 160, -40, 190, -190, 70, -110, 140)
+def _target(si):
+    return 0 if SCENES[si]["type"] in HERO else _SPOTS[si % len(_SPOTS)]
+def oxide_x(T):
+    si = max(i for i, s in enumerate(STARTS) if s <= T + 1e-6); t = T - STARTS[si]
+    a = _target(si - 1) if si > 0 else 0; b = _target(si); p = clamp(t / 0.9)
+    k = ease(p) if a != b else 1.0; fly = math.sin(math.pi * p) if a != b else 0.0
+    drift = 22 * math.sin(T * 0.9 + si) if SCENES[si]["type"] not in HERO else 0
+    return W / 2 + a + (b - a) * k + drift, fly
 
 # ---------------- thumbnail (cover frame) ----------------
 def thumb_spec():
