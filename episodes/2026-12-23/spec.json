@@ -4,7 +4,7 @@
  "theme": "matrix",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 36",
+ "brand": "LEARN  ·  RUST",
  "crate": "iflet",
  "sources": [
   "https://doc.rust-lang.org/book/ch06-03-if-let.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "vars",
-   "top": "Rust Day 36",
-   "big": "Just Some?",
+   "top": "Rust in 60s",
+   "big": "Stop writing match",
    "sub": [],
-   "say": "Only care about one case? A full match is too long. Use if let.",
+   "say": "Stop writing a full match for just one case. Rust has a one-line shortcut.",
    "items": [
     {
      "name": "max",
@@ -209,13 +209,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 36 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Pattern",
-    "matching power moves"
+    "if let or match:",
+    "which do you use?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: pattern matching power moves. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "if let or match, which do you use? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

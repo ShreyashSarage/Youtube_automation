@@ -34,7 +34,7 @@ Required top level:
   "day": 4,
   "topic": "Variables & mutability",            // lesson title
   "theme": "matrix",                             // odd=ocean, even=matrix
-  "brand": "RUST  ·  DAY 4",
+  "brand": "LEARN  ·  RUST",                   // no day number on screen (reach rule)
   "sources": ["<lesson source url>", "..."],
   "youtube": { "title": "...", "description": "...", "tags": [...] },
   "scenes": [ ... ]
@@ -55,7 +55,12 @@ plus plain captions. Don't set `"style": "cinematic"` unless the owner asks for 
 ### Scene structure: detailed and flawless (8-10 scenes, 60-79 s, still a Short)
 The owner wants every lesson **very detailed**. Target **140-185 words** of narration and **60-79 s**
 (`voice.py` refuses anything over 1:19; the title still ends with `#Shorts`). Use this structure:
-1. `hook` with a `visual` from the lesson's list: `top` "Rust Day N", `big` a 2-5 word question (≤ 26 chars).
+**Reach rule (Dec 22 audit: Days 31-35 got 5-15 views; standalone curiosity Shorts got 30-94).** Almost every
+viewer is a stranger from the Shorts feed, so every Short must stand alone: never show "Day N" on screen or say
+it in the narration; the "Day N" only lives in the title suffix and description. No "Tomorrow:" ending: end on a
+question that invites a comment (comments are what make YouTube push a Short further).
+1. `hook` with a `visual` from the lesson's list: `top` "Rust in 60s", `big` a 2-4 word tension line (≤ 20 chars,
+   e.g. "Item 99 = crash?", "Stop writing match").
    **The first 2 seconds decide whether people swipe away.** The hook narration (≤ 16 words) must open with the
    payoff, NOT "Rust, day N": a surprising result, a scary error, or a question a learner actually has.
    Good: "This compiles in C. Rust refuses it. Here's why." / "255 plus 1 in Rust? Not 256." /
@@ -69,7 +74,8 @@ The owner wants every lesson **very detailed**. Target **140-185 words** of narr
 6. `run` from that mistake scene: the **real compiler error**, then say the fix.
 7. Optional: a second `code` / `visual` for the next nuance (e.g. how it differs from what came before).
 8. `bullets` "Recap": 3-4 items (≤ 30 chars each).
-9. `cta`: "Day N ✓", `question` ["Tomorrow: <next lesson>"].
+9. `cta`: heading "Your turn", `question` = a 2-line opinion/experience question about this lesson (each ≤ 20 chars,
+   e.g. ["get or [ ]:", "which do you use?"]), sub "Answer in the comments", say = the question + "Tell me in the comments, and follow for more Rust."
 
 Rules the spec check enforces: ≥ 1 `run` scene, ≥ 1 `code` scene with `steps`, each visual at most twice,
 heading ≤ 30 chars, sub ≤ 40, caption ≤ 34, big ≤ 26, ≥ 2 `visual` scenes, hook has a `visual`.

@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 43",
+ "brand": "LEARN  ·  RUST",
  "crate": "maps",
  "sources": [
   "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "tree",
-   "top": "Rust Day 43",
-   "big": "Key → value",
+   "top": "Rust in 60s",
+   "big": "Find it by name",
    "sub": [],
-   "say": "Need to look things up by name, not by position? Use a HashMap.",
+   "say": "Arrays find things by position. What if you need to find them by name?",
    "root": "scores",
    "children": [
     {
@@ -197,13 +197,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 43 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: HashMap",
-    "entry API"
+    "What would you",
+    "store in a HashMap?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: the HashMap entry API. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "What would you store in a HashMap? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

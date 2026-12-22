@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": "oxide",
- "brand": "RUST  ·  DAY 49",
+ "brand": "LEARN  ·  RUST",
  "crate": "mainresult",
  "sources": [
   "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "flow",
-   "top": "Rust Day 49",
-   "big": "? in main?",
+   "top": "Rust in 60s",
+   "big": "? in main = error",
    "sub": [],
-   "say": "A question mark in main is an error. Unless main returns a Result.",
+   "say": "Put a question mark in main and Rust refuses. Unless you change one line.",
    "input": "main()",
    "kind": "match",
    "arms": [
@@ -181,13 +181,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 49 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Option",
-    "combinators"
+    "Did you know main",
+    "could return Result?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: Option combinators. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Did you know main could return Result? Tell me in the comments, and follow for more Rust."
   }
  ],
  "voice": "bf_emma",

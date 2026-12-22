@@ -4,7 +4,7 @@
  "theme": "matrix",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 44",
+ "brand": "LEARN  ·  RUST",
  "crate": "wordcount",
  "sources": [
   "https://doc.rust-lang.org/book/ch08-03-hash-maps.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "pipeline",
-   "top": "Rust Day 44",
-   "big": "Count words",
+   "top": "Rust in 60s",
+   "big": "Count words, 1 line",
    "sub": [],
-   "say": "Count how often each word appears, with one tiny HashMap trick.",
+   "say": "Count every word in a sentence with one line of Rust. Here's the trick.",
    "stages": [
     {
      "name": "text",
@@ -189,12 +189,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 44 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: panic!"
+    "Can you do it",
+    "even shorter?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: panic. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Can you do it even shorter? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

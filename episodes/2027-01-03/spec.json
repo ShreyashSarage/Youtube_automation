@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": "oxide",
- "brand": "RUST  ·  DAY 47",
+ "brand": "LEARN  ·  RUST",
  "crate": "question",
  "sources": [
   "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "flow",
-   "top": "Rust Day 47",
-   "big": "One char?",
+   "top": "Rust in 60s",
+   "big": "1 char, 5 lines",
    "sub": [],
-   "say": "One question mark can replace a whole match. Here's what it does.",
+   "say": "One question mark replaces five lines of error handling. Here's how.",
    "input": "s.parse()?",
    "kind": "match",
    "arms": [
@@ -208,13 +208,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 47 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: unwrap",
-    "& expect"
+    "? or match:",
+    "which reads better?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: unwrap and expect. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "? or match, which reads better? Tell me in the comments, and follow for more Rust."
   }
  ],
  "voice": "bf_emma",

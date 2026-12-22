@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 45",
+ "brand": "LEARN  ·  RUST",
  "crate": "panics",
  "sources": [
   "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
@@ -48,10 +48,10 @@
   {
    "type": "hook",
    "visual": "shield",
-   "top": "Rust Day 45",
-   "big": "Crash!",
+   "top": "Rust in 60s",
+   "big": "Crash on purpose?",
    "sub": [],
-   "say": "Sometimes the safest thing a program can do is crash. That's panic.",
+   "say": "Sometimes the safest thing a program can do is crash on purpose.",
    "label": "stop, don't corrupt"
   },
   {
@@ -150,12 +150,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 45 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Result<T, E>"
+    "When should a",
+    "program crash?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: Result, for errors you can recover from. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "When should a program crash? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

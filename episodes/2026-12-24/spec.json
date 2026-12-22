@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 37",
+ "brand": "LEARN  ·  RUST",
  "crate": "patterns",
  "sources": [
   "https://doc.rust-lang.org/book/ch19-03-pattern-syntax.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "flow",
-   "top": "Rust Day 37",
-   "big": "1..=5 ?",
+   "top": "Rust in 60s",
+   "big": "1..=5 in one arm?",
    "sub": [],
-   "say": "One match arm can test a whole range of numbers. Here's how.",
+   "say": "One match arm can catch a whole range of numbers. Most beginners never use it.",
    "input": "x = 4",
    "kind": "match",
    "arms": [
@@ -215,13 +215,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 37 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Modules",
-    "& pub"
+    "Which pattern trick",
+    "was new to you?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: modules and pub. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Which pattern trick was new to you? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

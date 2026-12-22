@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 41",
+ "brand": "LEARN  ·  RUST",
  "crate": "vectors",
  "sources": [
   "https://doc.rust-lang.org/book/ch08-01-vectors.html"
@@ -52,10 +52,10 @@
   {
    "type": "hook",
    "visual": "vars",
-   "top": "Rust Day 41",
-   "big": "v[99]?",
+   "top": "Rust in 60s",
+   "big": "Item 99 = crash?",
    "sub": [],
-   "say": "Ask a vector for item ninety nine, and your program crashes. Unless you use get.",
+   "say": "Ask a vector for item ninety nine and it crashes. One method stops that.",
    "items": [
     {
      "name": "v",
@@ -208,13 +208,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 41 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Iterating",
-    "& changing a Vec"
+    "get or [ ]:",
+    "which do you use?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: iterating and changing a vector. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "get or [ ], which do you use? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

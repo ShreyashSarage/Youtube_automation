@@ -4,7 +4,7 @@
  "theme": "matrix",
  "style": "clean",
  "mascot": "oxide",
- "brand": "RUST  ·  DAY 46",
+ "brand": "LEARN  ·  RUST",
  "crate": "results",
  "sources": [
   "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
@@ -53,10 +53,10 @@
   {
    "type": "hook",
    "visual": "flow",
-   "top": "Rust Day 46",
-   "big": "Ok or Err?",
+   "top": "Rust in 60s",
+   "big": "Rust won't let you",
    "sub": [],
-   "say": "Opening a file can fail. Rust won't let you ignore that.",
+   "say": "Opening a file can fail, and Rust won't let you pretend it can't.",
    "input": "File::open",
    "kind": "match",
    "arms": [
@@ -201,13 +201,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 46 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: The ?",
-    "operator"
+    "Do you handle",
+    "every error?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: the question mark operator. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Do you handle every error? Tell me in the comments, and follow for more Rust."
   }
  ],
  "voice": "bf_emma",

@@ -4,7 +4,7 @@
  "theme": "matrix",
  "style": "clean",
  "mascot": "oxide",
- "brand": "RUST  ·  DAY 48",
+ "brand": "LEARN  ·  RUST",
  "crate": "unwrapping",
  "sources": [
   "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
@@ -53,10 +53,10 @@
   {
    "type": "hook",
    "visual": "shield",
-   "top": "Rust Day 48",
-   "big": "unwrap()?",
+   "top": "Rust in 60s",
+   "big": "unwrap() = crash?",
    "sub": [],
-   "say": "unwrap is the fastest way to get a value out. And the fastest way to crash.",
+   "say": "unwrap is the fastest way to get a value, and the fastest way to crash.",
    "label": "None → panic"
   },
   {
@@ -171,13 +171,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 48 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: main can",
-    "return Result"
+    "Do you ship unwrap",
+    "in real code?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: main can return Result. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Do you ship unwrap in real code? Tell me in the comments, and follow for more Rust."
   }
  ],
  "voice": "bf_emma",

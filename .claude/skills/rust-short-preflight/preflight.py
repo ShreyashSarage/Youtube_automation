@@ -31,7 +31,9 @@ want = "ocean" if day % 2 else "matrix"
 if spec.get("theme") != want: errs.append(f"day {day} is {'odd' if day % 2 else 'even'}: theme must be '{want}', not '{spec.get('theme')}'")
 
 # 3. brand, sources
-if spec.get("brand", "").replace(" ", "") != f"RUST·DAY{day}": warns.append(f"brand is '{spec.get('brand')}', expected 'RUST  ·  DAY {day}'")
+if re.search(r"day\s*\d", spec.get("brand", ""), re.I): warns.append(f"brand '{spec.get('brand')}' shows a day number; use 'LEARN  ·  RUST' (reach rule)")
+_h = (spec.get("scenes") or [{}])[0]
+if re.search(r"day\s*\d", (_h.get("top", "") + " " + _h.get("say", "")), re.I): warns.append("hook shows or says 'Day N'; every Short must stand alone (reach rule)")
 if lesson and lesson["source"] not in spec.get("sources", []): errs.append(f"sources must include the lesson source {lesson['source']}")
 
 # 4. YouTube text: no < or > anywhere (check_spec only checks the title)
@@ -45,7 +47,7 @@ after = next((l for l in cur if l["day"] == day + 1), None)
 if after:
     key = re.sub(r"[^a-z]", "", after["title"].lower())[:10]
     cta = " ".join(sum(([s.get("say", "")] + s.get("question", []) for s in spec.get("scenes", []) if s.get("type") == "cta"), []))
-    if key and key not in re.sub(r"[^a-z]", "", cta.lower()): warns.append(f"cta doesn't tease tomorrow's lesson '{after['title']}'")
+    if "comment" not in cta.lower(): warns.append("cta should end on a question that asks for a comment (reach rule)")
     if key and key not in re.sub(r"[^a-z]", "", desc.lower()): warns.append(f"description's 'Tomorrow:' line doesn't mention '{after['title']}'")
 
 # 6. scene shape from the runbook

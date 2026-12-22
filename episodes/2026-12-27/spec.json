@@ -4,7 +4,7 @@
  "theme": "matrix",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 40",
+ "brand": "LEARN  ·  RUST",
  "crate": "files",
  "sources": [
   "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
@@ -47,10 +47,10 @@
   {
    "type": "hook",
    "visual": "tree",
-   "top": "Rust Day 40",
-   "big": "1 big file?",
+   "top": "Rust in 60s",
+   "big": "One 2,000-line file?",
    "sub": [],
-   "say": "Is your main dot rs getting huge? Split it into files. Rust finds them for you.",
+   "say": "Is your main file two thousand lines long? Rust can split it, with zero config.",
    "root": "src",
    "children": [
     {
@@ -182,12 +182,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 40 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Vec<T>"
+    "How long is your",
+    "biggest file?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: vectors. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "How long is your biggest file? Tell me in the comments, and follow for more Rust."
   }
  ]
 }

@@ -4,7 +4,7 @@
  "theme": "ocean",
  "style": "clean",
  "mascot": true,
- "brand": "RUST  ·  DAY 39",
+ "brand": "LEARN  ·  RUST",
  "crate": "paths",
  "sources": [
   "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html",
@@ -54,10 +54,10 @@
   {
    "type": "hook",
    "visual": "tree",
-   "top": "Rust Day 39",
-   "big": "Long paths?",
+   "top": "Rust in 60s",
+   "big": "Tired of long paths?",
    "sub": [],
-   "say": "Typing the same long path again and again? The use keyword fixes that.",
+   "say": "Typing the same long path every single time? One keyword fixes it.",
    "root": "crate",
    "children": [
     {
@@ -201,13 +201,13 @@
   },
   {
    "type": "cta",
-   "heading": "Day 39 ✓",
+   "heading": "Your turn",
    "question": [
-    "Tomorrow: Modules",
-    "in files"
+    "Do you rename",
+    "imports with as?"
    ],
-   "sub": "Follow to learn Rust daily",
-   "say": "Tomorrow: modules in files. Follow for daily Rust!"
+   "sub": "Answer in the comments",
+   "say": "Do you rename imports with as? Tell me in the comments, and follow for more Rust."
   }
  ]
 }
