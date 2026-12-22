@@ -3,7 +3,7 @@
  "topic": "main can return Result",
  "theme": "ocean",
  "style": "clean",
- "mascot": true,
+ "mascot": "oxide",
  "brand": "RUST  ·  DAY 49",
  "crate": "mainresult",
  "sources": [
@@ -189,5 +189,7 @@
    "sub": "Follow to learn Rust daily",
    "say": "Tomorrow: Option combinators. Follow for daily Rust!"
   }
- ]
+ ],
+ "voice": "bf_emma",
+ "voice_fx": "helmet"
 }

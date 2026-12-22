@@ -3,7 +3,7 @@
  "topic": "unwrap & expect",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "oxide",
  "brand": "RUST  ·  DAY 48",
  "crate": "unwrapping",
  "sources": [
@@ -179,5 +179,7 @@
    "sub": "Follow to learn Rust daily",
    "say": "Tomorrow: main can return Result. Follow for daily Rust!"
   }
- ]
+ ],
+ "voice": "bf_emma",
+ "voice_fx": "helmet"
 }

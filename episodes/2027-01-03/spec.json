@@ -3,7 +3,7 @@
  "topic": "The ? operator",
  "theme": "ocean",
  "style": "clean",
- "mascot": true,
+ "mascot": "oxide",
  "brand": "RUST  ·  DAY 47",
  "crate": "question",
  "sources": [
@@ -216,5 +216,7 @@
    "sub": "Follow to learn Rust daily",
    "say": "Tomorrow: unwrap and expect. Follow for daily Rust!"
   }
- ]
+ ],
+ "voice": "bf_emma",
+ "voice_fx": "helmet"
 }

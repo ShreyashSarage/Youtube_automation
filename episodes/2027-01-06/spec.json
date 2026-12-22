@@ -3,7 +3,7 @@
  "topic": "Option combinators",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "oxide",
  "brand": "RUST  ·  DAY 50",
  "crate": "combinators",
  "sources": [
@@ -245,5 +245,7 @@
    "sub": "Follow to learn Rust daily",
    "say": "Tomorrow: custom error types. Follow for daily Rust!"
   }
- ]
+ ],
+ "voice": "bf_emma",
+ "voice_fx": "helmet"
 }

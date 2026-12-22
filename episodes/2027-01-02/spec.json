@@ -3,7 +3,7 @@
  "topic": "Result<T, E>",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "oxide",
  "brand": "RUST  ·  DAY 46",
  "crate": "results",
  "sources": [
@@ -209,5 +209,7 @@
    "sub": "Follow to learn Rust daily",
    "say": "Tomorrow: the question mark operator. Follow for daily Rust!"
   }
- ]
+ ],
+ "voice": "bf_emma",
+ "voice_fx": "helmet"
 }
