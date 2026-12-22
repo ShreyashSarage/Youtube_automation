@@ -578,6 +578,89 @@
    ],
    "post_id": "post_62ca1128ed1f4698",
    "mascot": true
+  },
+  {
+   "date": "2027-01-02",
+   "day": 46,
+   "topic": "Result<T, E>",
+   "title": "Rust Result Explained: Ok, Err and Handling File Errors 🦀 | Rust Day 46 #Shorts",
+   "url": "https://www.youtube.com/watch?v=0h4BiiqcLgs",
+   "publishAt": "2027-01-02T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+   ],
+   "post_id": "post_3596295261316fdb",
+   "mascot": "oxide"
+  },
+  {
+   "date": "2027-01-03",
+   "day": 47,
+   "topic": "The ? operator",
+   "title": "What Does ? Do in Rust? The Question Mark Operator 🦀 | Rust Day 47 #Shorts",
+   "url": "https://www.youtube.com/watch?v=Hcyw7ztl88o",
+   "publishAt": "2027-01-03T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+   ],
+   "post_id": "post_d87a0b066ac6f508",
+   "mascot": "oxide"
+  },
+  {
+   "date": "2027-01-04",
+   "day": 48,
+   "topic": "unwrap & expect",
+   "title": "unwrap vs expect in Rust: When Is It OK to Use Them? 🦀 | Rust Day 48 #Shorts",
+   "url": "https://www.youtube.com/watch?v=bbMpvMS6nWU",
+   "publishAt": "2027-01-04T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html"
+   ],
+   "post_id": "post_360ef317d748ca2a",
+   "mascot": "oxide"
+  },
+  {
+   "date": "2027-01-05",
+   "day": 49,
+   "topic": "main can return Result",
+   "title": "How to Use ? in main in Rust (main Returns Result) 🦀 | Rust Day 49 #Shorts",
+   "url": "https://www.youtube.com/watch?v=0tEYJebggYY",
+   "publishAt": "2027-01-05T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html"
+   ],
+   "post_id": "post_91ed81836cae2573",
+   "mascot": "oxide"
+  },
+  {
+   "date": "2027-01-06",
+   "day": 50,
+   "topic": "Option combinators",
+   "title": "Rust Option map, and_then, unwrap_or, ok_or Explained 🦀 | Rust Day 50 #Shorts",
+   "url": "https://www.youtube.com/watch?v=9IaObl7iCuI",
+   "publishAt": "2027-01-06T10:00:00+05:30",
+   "sources": [
+    "https://doc.rust-lang.org/rust-by-example/error/option_unwrap/map.html",
+    "https://doc.rust-lang.org/std/option/enum.Option.html"
+   ],
+   "post_id": "post_9d968d8ef4ece725",
+   "mascot": "oxide"
+  },
+  {
+   "date": "2026-12-22",
+   "special": true,
+   "topic": "Rattle vs Rust: Anthropic's verified Rust-like language",
+   "title": "Rattle vs Rust: Anthropic's New Language That Proves Code Correct #Shorts",
+   "url": "https://www.youtube.com/watch?v=cW9lIuGhraA",
+   "publishAt": "2026-12-22T16:00:00+05:30",
+   "sources": [
+    "https://github.com/anthropics/rattle (README, Dec 17 2026 research preview)",
+    "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
+    "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+    "https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow"
+   ],
+   "spec": "specials/rattle-vs-rust/spec.json",
+   "post": "post_a799a0eb14bc77a6",
+   "mascot": "oxide"
   }
  ]
 }

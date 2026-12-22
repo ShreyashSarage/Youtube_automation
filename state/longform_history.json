@@ -87,6 +87,15 @@
    "publishAt": "2026-12-23T18:00:00+05:30",
    "special": true,
    "post": "post_e34708b71087bc40"
+  },
+  {
+   "slug": "rattle-vs-rust",
+   "date": "2026-12-22",
+   "url": "https://www.youtube.com/watch?v=zIlWUauvqbk",
+   "title": "Rattle vs Rust: Anthropic's New Language That Proves Your Code Correct",
+   "publishAt": "2026-12-22T18:00:00+05:30",
+   "special": true,
+   "post": "post_f4e9ff63c479a69e"
   }
  ]
 }
