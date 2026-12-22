@@ -156,5 +156,6 @@
    ],
    "say": "Would you write proofs for your code? Tell me in the comments, and follow for daily Rust."
   }
- ]
+ ],
+ "music_volume": 0.38
 }
