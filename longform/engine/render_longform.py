@@ -808,6 +808,7 @@ def compose_base(t):
 MASCOT = bool(getattr(S, "MASCOT", False)) or os.environ.get("BOLT") == "1"
 if MASCOT:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pipeline")); import mascot as BOLT
+    if getattr(S, "MASCOT", None) == "fox": import mascot_fox as BOLT  # owner's fox astronaut (Dec 22), lip-synced
     BOLT_ACC = (222, 105, 50); BOLT_SIZE = 400; BOLT_XY = (40, H - 520)
     CLOUD_BOX = (450, 28, 1896, 1000); CLOUD_IN = (512, 92, 1836, 938)
     def _cloud():
@@ -859,11 +860,13 @@ if MASCOT:
         out[y0:y0 + nh, x0:x0 + nw] += np.clip(content, 0, 255)
         img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); pose, face = _pose(s, t)
         talk = _talk(s, t) if pose in ("talk", "teach") else 0.0
-        sp = BOLT.sprite(t, pose, talk, BOLT_SIZE, BOLT_ACC, face).transpose(Image.FLIP_LEFT_RIGHT)  # faces the board
+        flip = not getattr(BOLT, "FACES_RIGHT", False)
+        sp = BOLT.sprite(t, pose, talk, BOLT_SIZE, BOLT_ACC, face)
+        if flip: sp = sp.transpose(Image.FLIP_LEFT_RIGHT)  # faces the board
         bx0 = BOLT_XY[0] + 18 * math.sin(t * 0.8)  # small pacing sway, like a teacher at the board
         if pose == "teach":  # pointer stick from the raised hand to the board's edge, glowing tip
             sx, sy = BOLT.TEACH_SHOULDER; a = math.radians(BOLT.teach_angle(t)); k = BOLT_SIZE / 100
-            hx = bx0 + BOLT_SIZE - (sx + BOLT.TEACH_LEN * math.cos(a)) * k; hy = BOLT_XY[1] + (sy + BOLT.TEACH_LEN * math.sin(a)) * k
+            lx = (sx + BOLT.TEACH_LEN * math.cos(a)) * k; hx = bx0 + (BOLT_SIZE - lx if flip else lx); hy = BOLT_XY[1] + (sy + BOLT.TEACH_LEN * math.sin(a)) * k
             tx, ty = CLOUD_BOX[0] + 24, hy - 150 + 40 * math.sin(t * 1.7)
             d = ImageDraw.Draw(img)
             d.line((hx, hy, tx, ty), fill=(20, 16, 14), width=13); d.line((hx, hy, tx, ty), fill=tuple(int(v * 0.9) for v in BOLT_ACC), width=8)

@@ -519,6 +519,7 @@ TALK = np.zeros(1)
 if MASCOT:
     import wave as _wave
     if OXIDE: import mascot_suit as BOLT
+    elif SPEC.get("mascot") == "fox": import mascot_fox as BOLT  # owner's fox astronaut (Dec 22), lip-synced
     else: import mascot as BOLT
     with _wave.open(os.path.join(BUILD, "voice.wav")) as _w:
         _sr, _ch, _sw = _w.getframerate(), _w.getnchannels(), _w.getsampwidth()
@@ -581,6 +582,7 @@ def burn_bolt(frame, T, sc, t):
     cx, fly = oxide_x(T)
     if not OXIDE: fly = 0.0
     x = cx - size / 2; flip = cx < W / 2 - 40  # on the left of the board he turns to face it
+    if getattr(BOLT, "FACES_RIGHT", False): flip = not flip  # fox: pointing paw is on the image's right
     if OXIDE: sp = BOLT.sprite(T, pose, talk, size, RUST, face, oxide_mask(T), fly)
     else: sp = BOLT.sprite(T, pose, talk, size, RUST, face)
     if flip: sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
