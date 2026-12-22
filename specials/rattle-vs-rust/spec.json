@@ -9,7 +9,8 @@
  "sources": [
   "https://github.com/anthropics/rattle (README, Dec 17 2026 research preview)",
   "https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md",
-  "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html"
+  "https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html",
+  "https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow"
  ],
  "thumbnail": {
   "lines": [
@@ -20,7 +21,7 @@
  },
  "youtube": {
   "title": "Rattle vs Rust: Anthropic's New Language That Proves Code Correct #Shorts",
-  "description": "Rattle vs Rust: Anthropic's new Rust-like language makes you PROVE your code is correct before it builds. Same index bug, two very different results.\n\n📌 In this short:\n✅ Rust catches v[99] at run time: the program panics safely\n✅ Rattle's Vec accessor has no bounds check: every caller must prove index ‹ length\n✅ Rattle proofs go down to the x86 machine code bytes\n✅ It's a research preview: not maintained, not security audited, x86-64 Linux only\n\n📖 Sources (official):\nRattle README: https://github.com/anthropics/rattle\nRattle guide: https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md\nRust panics: https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n💬 Would you write proofs for your code? Tell me in the comments 👇\n\n#rust #rustlang #rattle #anthropic #programming #coding #formalverification #learnrust #developer #shorts",
+  "description": "Rattle vs Rust: Anthropic's new Rust-like language makes you PROVE your code is correct before it builds. Same index bug, two very different results.\n\n📌 In this short:\n✅ Rust catches item 99 of a 3-item list at run time and crashes safely\n✅ In Rattle, every function can make a promise, and the build fails unless it's proved\n✅ 200 + 100 in a tiny number type: Rust's release build quietly says 44\n✅ Rattle proofs go down to the x86 machine code bytes\n✅ It's a research preview: not maintained, not security audited, x86-64 Linux only\n\n📖 Sources (official):\nRattle README: https://github.com/anthropics/rattle\nRattle guide: https://github.com/anthropics/rattle/blob/main/rattle/docs/GUIDE.md\nRust panics: https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html\nRust integer overflow: https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow\n\nFollow for a new Rust lesson every day at 10 AM IST, from zero to pro 🦀\n🧩 The riddle: every proof checks. Can the program still be wrong? Answer in the comments 👇\n\n#rust #rustlang #rattle #anthropic #programming #coding #formalverification #learnrust #developer #shorts",
   "tags": [
    "rattle",
    "rattle vs rust",
@@ -40,15 +41,15 @@
    "type": "hook",
    "visual": "flow",
    "top": "Rust vs Rattle",
-   "big": "v[99]: crash or proof?",
+   "big": "Crash or no build?",
    "sub": [],
-   "say": "Same bug, two languages. One crashes at run time. The other won't even build.",
-   "input": "v[99]",
+   "say": "Same bug, two languages. One crashes. The other refuses to exist.",
+   "input": "item 99 of 3",
    "kind": "match",
    "arms": [
     {
      "pattern": "Rust",
-     "result": "panics"
+     "result": "crashes"
     },
     {
      "pattern": "Rattle",
@@ -58,69 +59,69 @@
    "hit": 1
   },
   {
-   "type": "code",
-   "heading": "Rust",
-   "file": "main.rs",
-   "code": "fn main() {\n    let v = vec![10, 20, 30];\n    let i = v.len() + 96;\n    println!(\"{}\", v[i]);\n}",
-   "say": "Here's Rust. A vector with three numbers, and we ask for index ninety nine. Rust compiles it happily and checks the index while the program runs.",
-   "steps": [
+   "type": "timeline",
+   "heading": "Dec 17, 2026",
+   "points": [
     {
-     "lines": [
-      2
-     ],
-     "note": "three numbers",
-     "at": "three numbers"
+     "top": "Anthropic",
+     "bottom": "on GitHub"
     },
     {
-     "lines": [
-      4
-     ],
-     "note": "index 99",
-     "at": "index ninety nine"
-    }
-   ],
-   "captions": "Here's Rust. A vector with three numbers, and we ask for index 99. Rust compiles it and checks the index while the program runs."
-  },
-  {
-   "type": "run",
-   "heading": "Run it",
-   "from_code": 1,
-   "say": "Boom. index out of bounds. A safe crash, but a crash, after you shipped it.",
-   "captions": "Boom. index out of bounds. A safe crash, but a crash, after you shipped it."
-  },
-  {
-   "type": "code",
-   "heading": "Rattle",
-   "file": "vec/lib.rt",
-   "code": "#[total]\npub fn at(&self, index: usize)\n    -> &T\nrequires {\n    index < length self.now\n}\n{ /* no bounds check */ }",
-   "check": "// Rattle is not Rust: rustc cannot compile the shown .rt code.\n// This stand-in only keeps check_code happy; the shown snippet is copied from Anthropic's Rattle README.\nfn main() {}",
-   "say": "Now Rattle, Anthropic's new Rust-like language. This is its real vector accessor. There's no bounds check. Instead it says requires: index less than length. Every caller must prove that.",
-   "steps": [
-    {
-     "lines": [
-      4,
-      5
-     ],
-     "note": "caller must prove this",
-     "at": "requires"
+     "top": "Rattle",
+     "bottom": "looks like Rust"
     },
     {
-     "lines": [
-      7
-     ],
-     "note": "no run-time check",
-     "at": "no bounds check"
+     "top": "+ proofs",
+     "bottom": "checked at build"
     }
    ],
-   "captions": "Now Rattle, Anthropic's new Rust-like language. This is its real vector accessor. No bounds check. It requires index < length. Every caller must prove that."
+   "say": "On December seventeenth, Anthropic released a new language called Rattle. It looks almost exactly like Rust, but it asks for something Rust never does: a proof."
+  },
+  {
+   "type": "cards",
+   "heading": "The bug",
+   "cards": [
+    {
+     "title": "A list of 3",
+     "text": "ask for item 99"
+    },
+    {
+     "title": "Rust",
+     "text": "crashes while running"
+    },
+    {
+     "title": "Rattle",
+     "text": "won't build at all"
+    }
+   ],
+   "say": "Ask a list of three numbers for item ninety nine. Rust catches it while the program runs, and crashes safely. Rattle can't prove that item exists, so it never builds."
   },
   {
    "type": "visual",
    "visual": "shield",
-   "heading": "No proof, no binary",
+   "heading": "Promises, not tests",
    "sub": "checked before anything runs",
    "label": "proved at build time",
-   "say": "So index ninety nine can't be proved, and the build fails. The bug never reaches a user."
+   "say": "In Rattle, every function can make a promise. Tests check a few examples. A proof covers every possible input."
+  },
+  {
+   "type": "cards",
+   "heading": "200 + 100 = ?",
+   "cards": [
+    {
+     "title": "Rust debug",
+     "text": "stops: overflow"
+    },
+    {
+     "title": "Rust release",
+     "text": "quietly says 44"
+    },
+    {
+     "title": "Rattle",
+     "text": "prove it fits first"
+    }
+   ],
+   "say": "Another one. In a tiny number type, two hundred plus one hundred. Rust's debug build stops. Its release build quietly says forty four. Rattle makes you prove it fits."
   },
   {
    "type": "visual",
@@ -128,13 +129,13 @@
    "heading": "How deep?",
    "sub": "down to the machine code",
    "layers": [
-    "Rattle code",
-    "MIR + proofs",
-    "Verified backend",
-    "x86 bytes"
+    "Your program",
+    "Promises",
+    "The compiler",
+    "Machine bytes"
    ],
    "highlight": 3,
-   "say": "And the proof goes deep: through the compiler's verified backends, down to the actual x86 bytes that Linux runs."
+   "say": "And the proof goes all the way down, to the bytes the computer actually runs."
   },
   {
    "type": "bullets",
@@ -145,17 +146,18 @@
     "Not security audited",
     "x86-64 Linux only"
    ],
-   "say": "Should you switch? Not yet. Anthropic calls it a research preview. It isn't maintained, isn't security audited, and runs only on x86 Linux. Rust is still the one to learn."
+   "say": "Should you switch? Not yet. Anthropic calls it a research preview, not maintained and not security audited. Rust is still the one to learn."
   },
   {
    "type": "cta",
-   "heading": "Your call",
+   "heading": "The riddle",
    "question": [
-    "Would you prove",
-    "your code?"
+    "Every proof checks.",
+    "Can it still be wrong?"
    ],
-   "say": "Would you write proofs for your code? Tell me in the comments, and follow for daily Rust."
+   "say": "So, every proof checks. Can the program still be wrong? Answer in the comments."
   }
  ],
- "music_volume": 0.38
+ "music_volume": 0.38,
+ "story": true
 }

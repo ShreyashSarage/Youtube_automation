@@ -1,13 +1,13 @@
 Rattle vs Rust: Anthropic's New Language That Proves Your Code Correct
 
-Anthropic just released Rattle, a Rust-like research language where functions carry contracts, and the build fails unless every proof checks, all the way down to the x86 machine code. I put it next to Rust on the same two bugs: reading index 99 of a 3-item list, and 200 + 100 in a u8. Every Rust output in this video is real. Rattle code is shown from Anthropic's official repo (not run).
+Anthropic just released Rattle, a Rust-like research language where functions carry contracts, and the build fails unless every proof checks, all the way down to the x86 machine code. I follow Rust and Rattle through the same two bugs: asking a 3-item list for item 99, and adding 200 + 100 in a number that stops at 255. No code, just the story. Every fact comes from Anthropic's official repo and the Rust Book.
 
 🧩 Stay to the end for the riddle: if every proof checks, can the program still be wrong?
 
 ✅ What you'll see
-• Rust: index 99 panics at run time; 200 + 100 panics in debug but prints 44 in release
-• Rattle: requires / ensures contracts, specs and proofs in AnTT
-• Why Rattle's Vec accessor has no bounds check at all
+• Rust: item 99 crashes at run time; 200 + 100 stops in a test build but quietly says 44 in release
+• Rattle: every function can make a promise, and the build fails unless it's proved
+• Tests vs proofs: why three examples aren't every input
 • What is proved, what is trusted, and what is only tested
 • Should you switch? (Anthropic's own answer: not for production)
 
@@ -30,8 +30,6 @@ A guide to Rattle: https://github.com/anthropics/rattle/blob/main/rattle/docs/GU
 Rattle threat model: https://github.com/anthropics/rattle/blob/main/rattle/docs/THREAT_MODEL.md
 Rust integer overflow: https://doc.rust-lang.org/book/ch03-02-data-types.html#integer-overflow
 Rust panic!: https://doc.rust-lang.org/book/ch09-01-unrecoverable-errors-with-panic.html
-
-🔗 Code from the video: https://github.com/ShreyashSarage/Youtube_automation/tree/main/longform/rattle-vs-rust/project
 
 Rattle is a research preview: not maintained, not security audited, x86-64 Linux only. Performance figures are Anthropic's own and marked preliminary.
 
