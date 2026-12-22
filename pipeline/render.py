@@ -41,12 +41,13 @@ THEMES = {
     "gold":   dict(A=(255, 190, 40), A2=(255, 110, 60),  b1=(80, 55, 5),  b2=(60, 20, 10), b3=(50, 35, 0)),
     # brown and beige (owner, Dec 22): warm dark-brown ground and panels instead of blue-black
     "rattle": dict(A=(214, 150, 86), A2=(236, 214, 178), b1=(70, 40, 20), b2=(50, 32, 20), b3=(60, 36, 18),
-                   bg=(30, 21, 15), panel=(48, 35, 26)),
+                   bg=(30, 21, 15), panel=(48, 35, 26), cloud=(44, 32, 24), term=(24, 17, 12), note=(52, 38, 28), edge=(120, 92, 66)),
 }
 TH = THEMES[SPEC.get("theme", "rust")]
 # "clean" (default since Nov 26): flat dark background, no motion graphics; scenes are shown in their finished state
 CLEAN = SPEC.get("style", "clean") == "clean"
 CLEAN_BG = TH.get("bg", (14, 16, 21)); PANEL = TH.get("panel", PANEL)
+CLOUD = TH.get("cloud", (24, 29, 39)); TERM_BG = TH.get("term", (14, 16, 22)); NOTE_BG = TH.get("note", (30, 34, 44)); EDGE = TH.get("edge", (70, 80, 95))
 RUST = TH["A"]; BLUE = TH["A2"]; BLUE_BAR = tuple(int(c * 0.65) for c in TH["A2"])
 import visuals as VIS
 VIS.setpal(A=RUST, A2=BLUE, PANEL=PANEL)
@@ -189,7 +190,7 @@ def sc_terminal(d, t, s, dur):
     e = ease((t - 0.4) / 0.6); x0, x1 = 90, W - 90; yc = 900; hh = 300 * e
     y0 = yc - hh
     if e > 0.02:
-        d.rounded_rectangle((x0, y0, x1, yc + hh), 28, fill=PANEL, outline=(70, 80, 95), width=3)
+        d.rounded_rectangle((x0, y0, x1, yc + hh), 28, fill=PANEL, outline=EDGE, width=3)
         for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
             d.ellipse((x0 + 40 + i * 50, y0 + 32, x0 + 70 + i * 50, y0 + 62), fill=mix(c, e))
     if e > 0.95:
@@ -242,7 +243,7 @@ def sc_code(d, t, s, dur):
     steps = s.get("steps", [])
     reveal = min(1.6, dur * 0.25) if steps else dur * 0.6
     if e > 0.02:
-        d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=PANEL, outline=(70, 80, 95), width=3)
+        d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=PANEL, outline=EDGE, width=3)
         d.text((x0 + 40, top + 25), s.get("file", "main.rs"), font=MB(32), fill=mix(DIM, e))
     # which step is active: steps share the time after the code is revealed
     cur = None
@@ -267,7 +268,7 @@ def sc_code(d, t, s, dur):
         a2 = 1.0 if cur else appear(t, dur * 0.7)[0]
         ny = min(top + hgt + 50, 1380)
         lines_, f2, sz = wrap(d, note, B, 54, W - 200, 1, 34); tw = d.textlength(lines_[0], font=f2)
-        d.rounded_rectangle((W / 2 - tw / 2 - 30, ny - 14, W / 2 + tw / 2 + 30, ny + sz + 18), 26, fill=mix((30, 34, 44), a2), outline=mix(RUST, a2), width=3)
+        d.rounded_rectangle((W / 2 - tw / 2 - 30, ny - 14, W / 2 + tw / 2 + 30, ny + sz + 18), 26, fill=mix(NOTE_BG, a2), outline=mix(RUST, a2), width=3)
         ctext(d, ny, lines_[0], f2, RUST, a2)
 
 CUES = []
@@ -305,7 +306,7 @@ def sc_run(d, t, s, dur):
     out = out[:18]; f = M(fs); lh = fs * 1.42
     e = ease((t - 0.4) / 0.6); x0, x1 = 40, W - 40; top = (y + 30) if MASCOT else max(y + 40, 520); hgt = 110 + lh * (len(out) + 1)
     if e > 0.02:
-        d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=(14, 16, 22), outline=(70, 80, 95), width=3)
+        d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=TERM_BG, outline=EDGE, width=3)
         for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
             d.ellipse((x0 + 30 + i * 46, top + 26, x0 + 58 + i * 46, top + 54), fill=mix(c, e))
     if e < 0.95: return
@@ -543,7 +544,7 @@ def _cloud():
     edge = m.filter(ImageFilter.MaxFilter(9))
     arr = np.zeros((H, W, 3), np.float32)
     ea = np.asarray(edge, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
-    line = np.array([v * 0.75 for v in RUST], np.float32); fill = np.array((24, 29, 39), np.float32)
+    line = np.array([v * 0.75 for v in RUST], np.float32); fill = np.array(CLOUD, np.float32)
     arr += ea * (line - np.array(CLEAN_BG, np.float32)); arr += ma * (fill - line)
     return arr
 CLOUD_ARR = _cloud() if MASCOT else None
@@ -585,7 +586,7 @@ def burn_bolt(frame, T, sc, t):
         d = ImageDraw.Draw(img); line = tuple(int(v * 0.75) for v in RUST)
         for (yy, rr, f) in ((1022, 16, 0.45), (1050, 10, 0.8)):
             px = W / 2 + (cx - W / 2) * f
-            d.ellipse((px - rr, yy - rr, px + rr, yy + rr), fill=(24, 29, 39), outline=line, width=4)
+            d.ellipse((px - rr, yy - rr, px + rr, yy + rr), fill=CLOUD, outline=line, width=4)
     BOLT.paste(img, T, pose, x, y, size, talk, RUST, face, oxide_mask(T), fly)
     return np.asarray(img)
 
