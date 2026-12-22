@@ -707,7 +707,7 @@ if __name__ == "__main__":
         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
         "-i", os.path.join(BUILD, "music.wav"), "-i", os.path.join(BUILD, "voice.wav"),
         "-filter_complex",
-        "[1:a]volume=0.85[m];[2:a]aresample=44100,pan=stereo|c0=c0|c1=c0,volume=1.5[v];"
+        f"[1:a]volume={SPEC.get('music_volume', 0.85)}[m];[2:a]aresample=44100,pan=stereo|c0=c0|c1=c0,volume=1.5[v];"
         "[m][v]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
         "-map", "0:v", "-map", "[a]", "-ar", "44100",
         "-c:v", "libx264", "-preset", "medium", "-crf", "23", "-maxrate", "16M", "-bufsize", "32M", "-pix_fmt", "yuv420p",
