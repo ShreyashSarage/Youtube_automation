@@ -63,7 +63,7 @@ def voice_for(text, key):
         # one clip per sentence, joined with short real silences: P_SENT between sentences, P_BEAT at a "|" beat
         for para in [p.strip() for p in text.split("|") if p.strip()]:
             for sent in [x for x in re.split(r"(?<=[.!?])\s+", para) if x.strip()]:
-                a, sr = _K.create(speakable(sent), voice=st, speed=VSPEED, lang="en-us")
+                a, sr = _K.create(speakable(sent), voice=st, speed=VSPEED, lang="en-gb" if VOICE[:1] == "b" else "en-us")
                 pieces += [a, np.zeros(int(P_SENT * sr), np.float32)]
             pieces.append(np.zeros(int(max(0, P_BEAT - P_SENT) * sr), np.float32))
         a = np.concatenate(pieces[:-2] if len(pieces) > 2 else pieces); sf.write(path, a, sr)
@@ -471,7 +471,7 @@ def lang_of(f):
     ext = {".py": "python", ".js": "js", ".go": "go", ".java": "java", ".c": "c", ".sh": "python"}
     for e, l in ext.items():
         if f.endswith(e): return l
-    return "rust" if f.endswith(".rs") else "toml" if f.endswith(".toml") else "yaml" if f.endswith((".yaml", ".yml")) else "dockerfile" if f.endswith("Dockerfile") else "plain" if f.endswith((".md", ".txt", ".json", ".csv", ".html", ".sql")) else "conf"
+    return "rust" if f.endswith((".rs", ".rt")) else "toml" if f.endswith(".toml") else "yaml" if f.endswith((".yaml", ".yml")) else "dockerfile" if f.endswith("Dockerfile") else "plain" if f.endswith((".md", ".txt", ".antt", ".json", ".csv", ".html", ".sql")) else "conf"
 
 ED_RECT = (40, 64, 1840, 980)
 TREE_ORDER = list(S.TREE)
@@ -865,6 +865,19 @@ if MASCOT:
         return img
 
 def render_frame(i):
+    b = _render_frame(i)
+    return warm_grade(b) if WARM else b
+
+# brown and beige grade (owner, Dec 22): script.py THEME = "rattle" tints the neutral greys (backgrounds, windows,
+# white text) towards dark brown / beige; saturated colours (code, charts, diagrams) are left alone.
+WARM = getattr(S, "THEME", "") == "rattle"
+def warm_grade(b):
+    a = np.frombuffer(b, np.uint8).reshape(H, W, 3).astype(np.float32)
+    mx, mn = a.max(2), a.min(2); w = np.clip(1 - (mx - mn) / 45.0, 0, 1)[..., None]
+    g = a.mean(2, keepdims=True); tint = np.concatenate([g * 1.10 + 6, g * 0.95 + 2, g * 0.78], 2)
+    return np.clip(a + w * (tint - a), 0, 255).astype(np.uint8).tobytes()
+
+def _render_frame(i):
     t = i / FPS
     if t < INTRO_DUR: return draw_intro(t).tobytes()
     img, _ = compose_base(t); d = ImageDraw.Draw(img)
