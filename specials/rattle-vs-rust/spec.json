@@ -150,7 +150,6 @@
   {
    "type": "cta",
    "heading": "Your call",
-   "link": "github.com/anthropics/rattle",
    "question": [
     "Would you prove",
     "your code?"
