@@ -13,16 +13,15 @@ Anthropic just released Rattle, a Rust-like research language where functions ca
 
 ⏱️ Chapters
 0:00 Two programs, one bug
-0:44 Same family, different promise
-1:08 Rust: trust the tests
-1:32 Rattle: prove it
-2:43 Bug 1 · Index 99
-3:26 Bug 2 · 200 + 100
-4:19 Values that won't vanish
-4:51 How deep does the proof go?
-5:21 What it can already do
-5:46 Should you switch?
-6:10 The riddle
+0:46 Same family, different promise
+1:04 Tests vs proofs
+1:47 Bug 1 · Item 99
+2:14 Bug 2 · 200 + 100
+2:59 Values that won't vanish
+3:18 How deep does the proof go?
+3:46 What it can already do
+4:09 Should you switch?
+4:32 The riddle
 
 📖 Sources (official)
 Rattle README: https://github.com/anthropics/rattle
