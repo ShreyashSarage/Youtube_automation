@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "pipeline",
    "top": "Rust in 60s",
-   "big": "Count words, 1 line",
+   "big": "Count words",
    "sub": [],
    "say": "Count every word in a sentence with one line of Rust. Here's the trick.",
    "stages": [

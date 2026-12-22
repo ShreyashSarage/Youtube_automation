@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "pipeline",
    "top": "Rust in 60s",
-   "big": "What's that * for?",
+   "big": "Why the *?",
    "sub": [],
    "say": "Add ten to every number in a list, in place. The secret is one little star.",
    "stages": [

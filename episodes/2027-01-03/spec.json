@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "flow",
    "top": "Rust in 60s",
-   "big": "1 char, 5 lines",
+   "big": "Just one ?",
    "sub": [],
    "say": "One question mark replaces five lines of error handling. Here's how.",
    "input": "s.parse()?",

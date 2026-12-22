@@ -54,7 +54,7 @@
    "type": "hook",
    "visual": "flow",
    "top": "Rust in 60s",
-   "big": "Rust won't let you",
+   "big": "No ignoring",
    "sub": [],
    "say": "Opening a file can fail, and Rust won't let you pretend it can't.",
    "input": "File::open",

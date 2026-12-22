@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "vars",
    "top": "Rust in 60s",
-   "big": "Stop writing match",
+   "big": "Skip match",
    "sub": [],
    "say": "Stop writing a full match for just one case. Rust has a one-line shortcut.",
    "items": [

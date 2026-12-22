@@ -48,7 +48,7 @@
    "type": "hook",
    "visual": "tree",
    "top": "Rust in 60s",
-   "big": "One 2,000-line file?",
+   "big": "Huge file?",
    "sub": [],
    "say": "Is your main file two thousand lines long? Rust can split it, with zero config.",
    "root": "src",

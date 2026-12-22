@@ -55,7 +55,7 @@
    "type": "hook",
    "visual": "pipeline",
    "top": "Rust in 60s",
-   "big": "Delete your matches",
+   "big": "Less match",
    "sub": [],
    "say": "Four tiny methods can replace most of your match statements on Option.",
    "stages": [

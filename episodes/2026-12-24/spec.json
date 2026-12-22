@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "flow",
    "top": "Rust in 60s",
-   "big": "1..=5 in one arm?",
+   "big": "1..=5 arm?",
    "sub": [],
    "say": "One match arm can catch a whole range of numbers. Most beginners never use it.",
    "input": "x = 4",

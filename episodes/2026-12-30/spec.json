@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "tree",
    "top": "Rust in 60s",
-   "big": "Find it by name",
+   "big": "By name?",
    "sub": [],
    "say": "Arrays find things by position. What if you need to find them by name?",
    "root": "scores",

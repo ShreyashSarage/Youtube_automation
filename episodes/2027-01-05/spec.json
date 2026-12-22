@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "flow",
    "top": "Rust in 60s",
-   "big": "? in main = error",
+   "big": "? in main?",
    "sub": [],
    "say": "Put a question mark in main and Rust refuses. Unless you change one line.",
    "input": "main()",

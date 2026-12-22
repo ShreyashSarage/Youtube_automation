@@ -55,7 +55,7 @@
    "type": "hook",
    "visual": "tree",
    "top": "Rust in 60s",
-   "big": "Tired of long paths?",
+   "big": "Long paths",
    "sub": [],
    "say": "Typing the same long path every single time? One keyword fixes it.",
    "root": "crate",

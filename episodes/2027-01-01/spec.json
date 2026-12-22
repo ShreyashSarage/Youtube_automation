@@ -49,7 +49,7 @@
    "type": "hook",
    "visual": "shield",
    "top": "Rust in 60s",
-   "big": "Crash on purpose?",
+   "big": "Crash! Why?",
    "sub": [],
    "say": "Sometimes the safest thing a program can do is crash on purpose.",
    "label": "stop, don't corrupt"

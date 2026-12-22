@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "tree",
    "top": "Rust in 60s",
-   "big": "It's right there!",
+   "big": "Private?!",
    "sub": [],
    "say": "The function is right there, but Rust refuses to call it. It's private.",
    "root": "crate",

@@ -53,7 +53,7 @@
    "type": "hook",
    "visual": "vars",
    "top": "Rust in 60s",
-   "big": "Item 99 = crash?",
+   "big": "v[99] crash",
    "sub": [],
    "say": "Ask a vector for item ninety nine and it crashes. One method stops that.",
    "items": [

@@ -54,7 +54,7 @@
    "type": "hook",
    "visual": "shield",
    "top": "Rust in 60s",
-   "big": "unwrap() = crash?",
+   "big": "Crash risk?",
    "sub": [],
    "say": "unwrap is the fastest way to get a value, and the fastest way to crash.",
    "label": "None → panic"
