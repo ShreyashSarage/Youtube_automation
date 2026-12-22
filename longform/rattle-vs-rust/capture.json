@@ -1,0 +1,7 @@
+[
+ {"id": "new", "project": "rattle-vs-rust", "cmd": "cargo new --lib rattle-vs-rust && cargo --version", "cwd": "home"},
+ {"id": "index", "cmd": "cargo run -q --example index", "write": ["examples/index.rs"], "may_fail": true},
+ {"id": "overflow_dbg", "cmd": "cargo run -q --example overflow", "write": ["examples/overflow.rs"], "may_fail": true},
+ {"id": "overflow_rel", "cmd": "cargo run -q --release --example overflow"},
+ {"id": "test", "cmd": "cargo test -q --lib", "write": ["src/lib.rs"]}
+]

@@ -1,0 +1,10 @@
+-- the proof that max meets its contract, checked at build time
+-- (two boilerplate lines omitted, see GUIDE.md)
+
+use Rattle.a.crate.needs as needs
+from std.Logic use inl, inr
+
+pub max {ℓ} : needs.max-needs {ℓ}
+max = record { returns = λ known.
+  elim known.if-x-y.branch
+    [ inl way ↦ grind_qf | inr way ↦ grind_qf ] }

@@ -1,0 +1,32 @@
+{
+ "new": {
+  "cmd": "cargo new --lib rattle-vs-rust && cargo --version",
+  "out": "    Creating library `rattle-vs-rust` package\nnote: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html\ncargo 1.97.0 (c980f4866 2026-06-30)",
+  "code": 0,
+  "secs": 0.2
+ },
+ "index": {
+  "cmd": "cargo run -q --example index",
+  "out": "\nthread 'main' (3471) panicked at examples/index.rs:5:30:\nindex out of bounds: the len is 3 but the index is 99\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "code": 101,
+  "secs": 0.3
+ },
+ "overflow_dbg": {
+  "cmd": "cargo run -q --example overflow",
+  "out": "\nthread 'main' (3528) panicked at examples/overflow.rs:3:5:\nattempt to add with overflow\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace",
+  "code": 101,
+  "secs": 0.2
+ },
+ "overflow_rel": {
+  "cmd": "cargo run -q --release --example overflow",
+  "out": "200 + 100 = 44",
+  "code": 0,
+  "secs": 1.2
+ },
+ "test": {
+  "cmd": "cargo test -q --lib",
+  "out": "\nrunning 1 test\n.\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+  "code": 0,
+  "secs": 0.4
+ }
+}

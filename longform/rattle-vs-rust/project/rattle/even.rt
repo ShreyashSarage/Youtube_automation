@@ -1,0 +1,6 @@
+// Rattle: types are linear unless they derive Drop (GUIDE.md)
+#[derive(Drop)]
+pub struct Even {
+    n: u8,
+    ghost even: { n % 2 ≡ 0 },
+}
