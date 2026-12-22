@@ -39,14 +39,17 @@ THEMES = {
     "matrix": dict(A=(60, 235, 130), A2=(40, 170, 255),  b1=(5, 60, 30),  b2=(5, 30, 60),  b3=(20, 50, 20)),
     "neon":   dict(A=(255, 70, 190), A2=(140, 100, 255), b1=(80, 10, 60), b2=(30, 15, 90), b3=(70, 10, 30)),
     "gold":   dict(A=(255, 190, 40), A2=(255, 110, 60),  b1=(80, 55, 5),  b2=(60, 20, 10), b3=(50, 35, 0)),
+    # brown and beige (owner, Dec 22): warm dark-brown ground and panels instead of blue-black
+    "rattle": dict(A=(214, 150, 86), A2=(236, 214, 178), b1=(70, 40, 20), b2=(50, 32, 20), b3=(60, 36, 18),
+                   bg=(30, 21, 15), panel=(48, 35, 26)),
 }
 TH = THEMES[SPEC.get("theme", "rust")]
 # "clean" (default since Nov 26): flat dark background, no motion graphics; scenes are shown in their finished state
 CLEAN = SPEC.get("style", "clean") == "clean"
-CLEAN_BG = (14, 16, 21)
+CLEAN_BG = TH.get("bg", (14, 16, 21)); PANEL = TH.get("panel", PANEL)
 RUST = TH["A"]; BLUE = TH["A2"]; BLUE_BAR = tuple(int(c * 0.65) for c in TH["A2"])
 import visuals as VIS
-VIS.setpal(A=RUST, A2=BLUE)
+VIS.setpal(A=RUST, A2=BLUE, PANEL=PANEL)
 # Bolt, the channel robot (owner, Dec 14): spec "mascot": true puts it centred on screen,
 # big in the hook and cta, small under the captions elsewhere. Mouth follows the voice.
 MASCOT = bool(SPEC.get("mascot"))

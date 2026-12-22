@@ -33,7 +33,7 @@ nv = sum(1 for x in sc if x.get("type") == "visual")
 need = 2
 if nv < need: errs.append(f"only {nv} 'visual' scenes; use at least {need} (motion graphics from the title)")
 if sc and not sc[0].get("visual"): errs.append("hook has no 'visual'; set one from pipeline/suggest.py")
-if s.get("theme") not in (None, "rust", "ocean", "matrix", "neon", "gold"): errs.append(f"unknown theme {s.get('theme')}")
+if s.get("theme") not in (None, "rust", "ocean", "matrix", "neon", "gold", "rattle"): errs.append(f"unknown theme {s.get('theme')}")
 th = s.get("thumbnail")
 if not th or not th.get("lines"): errs.append("missing thumbnail.lines (1-2 punchy CAPS lines for the cover frame)")
 elif any(len(l) > 14 for l in th["lines"]): errs.append("thumbnail lines must be 14 chars or fewer each")
