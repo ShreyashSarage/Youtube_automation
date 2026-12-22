@@ -15,7 +15,7 @@ from PIL import Image, ImageDraw, ImageFont
 SS = 4
 PLATE = (60, 68, 86); PLATE_HI = (92, 104, 128); PLATE_LO = (42, 48, 62); EDGE = (18, 21, 28); SCREEN = (8, 12, 18)
 TRIM = (70, 190, 210); CORE = (247, 118, 34); EYE = (120, 230, 255); WHITE = (240, 242, 245)
-STATES = ("idle", "talk", "wave", "point", "think", "celebrate", "shrug")
+STATES = ("idle", "talk", "wave", "point", "think", "celebrate", "shrug", "teach")
 FACES = ("normal", "happy", "angry", "stars", "sleepy", "surprised", "wink", "sad")
 DEFAULT_FACE = {"celebrate": "happy", "wave": "wink", "shrug": "surprised"}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -53,7 +53,7 @@ def _face(d, face, state, t, cx, cy, U, talk):
                 s_ = -side if face == "angry" else side
                 d.line((ex - 4 * U, cy - 7 * U - 1.8 * U * s_, ex + 4 * U, cy - 7 * U + 1.8 * U * s_), fill=EYE, width=ew)
     my = cy + 8 * U
-    if state == "talk" and face in ("normal", "angry", "stars", "sad"):
+    if state in ("talk", "teach") and face in ("normal", "angry", "stars", "sad"):
         o = 0.8 * U + 4 * U * max(0.0, min(1.0, talk))
         d.rounded_rectangle((cx - 5 * U, my - o / 2, cx + 5 * U, my + o / 2), int(1.5 * U), fill=EYE)
     elif face == "surprised":
@@ -66,6 +66,10 @@ def _face(d, face, state, t, cx, cy, U, talk):
         d.line((cx - 3 * U, my, cx + 4 * U, my - 1 * U), fill=EYE, width=ew)
     else:
         d.arc((cx - 5 * U, my - 4 * U, cx + 5 * U, my + 2 * U), 20, 160, fill=EYE, width=ew)
+
+
+TEACH_SHOULDER, TEACH_LEN = (25, 60), 26  # in % of sprite width, for the pointer drawn by render.py
+def teach_angle(t): return -128 + 7 * math.sin(t * 1.7) + 4 * math.sin(t * 4.3)
 
 
 def sprite(t, state="idle", talk=0.0, size=220, accent=CORE, face=None, mask=0.0, fly=0.0):
@@ -91,6 +95,8 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=CORE, face=None, mask=0.0
         aL = math.radians(108); aR = math.radians(-62 + 22 * math.sin(t * 9))
     elif state == "point":
         aL = math.radians(180 + 6 * math.sin(t * 3)); aR = math.radians(78)
+    elif state == "teach":  # left gauntlet up at the board, right hand gestures with the voice
+        aL = math.radians(teach_angle(t)); aR = math.radians(52 - 30 * talk + 10 * math.sin(t * 3.1))
     elif state == "celebrate":
         aL = math.radians(-120 + 8 * math.sin(t * 12)); aR = math.radians(-60 - 8 * math.sin(t * 12))
     elif state == "shrug":
@@ -120,7 +126,7 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=CORE, face=None, mask=0.0
     for s in (-1, 1):  # trim lines down the chest
         d.line((50 * U + s * 22 * U, 59 * U + oy, 50 * U + s * 14 * U, 75 * U + oy), fill=TRIM, width=int(1.3 * U))
     # chest core: glowing hexagon
-    glow = 0.55 + 0.45 * (talk if state == "talk" else 0.5 + 0.5 * math.sin(t * 3))
+    glow = 0.55 + 0.45 * (talk if state in ("talk", "teach") else 0.5 + 0.5 * math.sin(t * 3))
     c = tuple(int(v * glow + 30 * (1 - glow)) for v in accent)
     ccx, ccy = 50 * U, 67 * U + oy
     for rr, col in ((10 * U, c + (60,)), (7.2 * U, EDGE + (255,)), (5.8 * U, c + (255,))):
@@ -134,14 +140,14 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=CORE, face=None, mask=0.0
     # neck
     d.rectangle((45 * U, 48 * U + oy, 55 * U, 57 * U + oy), fill=EDGE)
     # ---- helmet ----
-    tilt = 2.0 * U * math.sin(t * 1.3) if state in ("idle", "talk") else (2.5 * U if state == "think" else 0)
+    tilt = 2.0 * U * math.sin(t * 1.3) if state in ("idle", "talk", "teach") else (2.5 * U if state == "think" else 0)
     hx = 50 * U + tilt; top = 8 * U + oy
     helm = [(hx - 17 * U, top + 10 * U), (hx - 10 * U, top + 1 * U), (hx + 10 * U, top + 1 * U), (hx + 17 * U, top + 10 * U),
             (hx + 17 * U, top + 32 * U), (hx + 10 * U, top + 42 * U), (hx - 10 * U, top + 42 * U), (hx - 17 * U, top + 32 * U)]
     d.polygon(helm, fill=PLATE_HI, outline=EDGE)
     # crest fin with a light that glows while talking
     d.polygon([(hx - 3.5 * U, top + 2 * U), (hx + 3.5 * U, top + 2 * U), (hx + 1.5 * U, top - 7 * U), (hx - 1.5 * U, top - 7 * U)], fill=PLATE, outline=EDGE)
-    bulb = 0.35 + 0.65 * (talk if state == "talk" else (1.0 if state == "celebrate" else 0.5 + 0.5 * math.sin(t * 4)))
+    bulb = 0.35 + 0.65 * (talk if state in ("talk", "teach") else (1.0 if state == "celebrate" else 0.5 + 0.5 * math.sin(t * 4)))
     d.rounded_rectangle((hx - 1 * U, top - 5 * U, hx + 1 * U, top + 1 * U), int(0.8 * U), fill=tuple(int(v * bulb + 40 * (1 - bulb)) for v in accent))
     for s in (-1, 1):  # side vents
         x = hx + s * 15.5 * U

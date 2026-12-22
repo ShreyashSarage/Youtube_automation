@@ -42,8 +42,10 @@ Required top level:
 ```
 
 ### Bolt, the channel robot (owner, Dec 14)
-Always set top-level `"mascot": true`. Bolt stands big in the centre; in every scene except `hook` and `cta` the scene
-(heading, code, terminal, diagram) is shown shrunk inside a thought cloud above Bolt's head, as if Bolt is thinking it.
+Always set top-level `"mascot": true` (or `"oxide"`). The mascot TEACHES the lesson (owner, Dec 22: no thought cloud):
+in every scene except `hook` and `cta` the scene (heading, code, terminal, diagram) sits on a teaching board at the top,
+and the mascot stands below it, alternating left/right each scene, pointing up at the board with a pointer stick
+while the other hand gestures with the voice (`teach` pose; `think`/`talk`/`point` overrides become `teach`).
 Bolt's face follows the scene type (sad on a mistake, star eyes after a successful run); override per scene with
 `"bolt": {"pose": "...", "face": "..."}` (poses/faces in `pipeline/mascot.py`). Keep the hook `big` ≤ 11 chars so it stays on one line above Bolt.
 
@@ -59,8 +61,8 @@ The owner wants every lesson **very detailed**. Target **140-185 words** of narr
 viewer is a stranger from the Shorts feed, so every Short must stand alone: never show "Day N" on screen or say
 it in the narration; the "Day N" only lives in the title suffix and description. No "Tomorrow:" ending: end on a
 question that invites a comment (comments are what make YouTube push a Short further).
-1. `hook` with a `visual` from the lesson's list: `top` "Rust in 60s", `big` a 2-4 word tension line (≤ 20 chars,
-   e.g. "Item 99 = crash?", "Stop writing match").
+1. `hook` with a `visual` from the lesson's list: `top` "Rust in 60s", `big` a 1-3 word tension line (≤ 11 chars so it stays
+   on one line above the mascot, e.g. "v[99] crash", "Skip match").
    **The first 2 seconds decide whether people swipe away.** The hook narration (≤ 16 words) must open with the
    payoff, NOT "Rust, day N": a surprising result, a scary error, or a question a learner actually has.
    Good: "This compiles in C. Rust refuses it. Here's why." / "255 plus 1 in Rust? Not 256." /

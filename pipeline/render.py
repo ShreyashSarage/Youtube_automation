@@ -455,7 +455,7 @@ def render(idx):
     if CLEAN:
         # finished state of the scene; code scenes keep real time so the explained line is highlighted with the voice
         TYPES[sc["type"]](ImageDraw.Draw(layer), t if sc["type"] == "code" else max(dur - 0.05, 0.0), sc, dur)
-        if MASCOT and sc["type"] not in HERO:  # Bolt is "thinking" the scene: content shrinks into a thought cloud
+        if MASCOT and sc["type"] not in HERO:  # the mascot teaches from a board: content scales to fit it
             out = out + CLOUD_ARR + np.asarray(into_cloud(layer, si, dur), np.float32) + hud(T)
         else: out = out + np.asarray(layer, np.float32) + hud(T)
         frame = np.clip(out, 0, 255).astype(np.uint8)
@@ -527,25 +527,20 @@ if MASCOT:
     TALK = np.array([np.sqrt(np.mean(_a[i * _hop:(i + 1) * _hop] ** 2)) for i in range(len(_a) // _hop)] or [0.0])
     TALK = np.clip(TALK / (np.percentile(TALK, 95) + 1e-9), 0, 1)
 HERO = ("hook", "cta")
-# thought-cloud layout (1080x1920): cloud on top, trail of dots, big Bolt below, captions under Bolt
+# teaching layout (1080x1920): board on top, the mascot stands below beside it and points up at it
 CLOUD_BOX = (30, 108, 1050, 1000); CLOUD_IN = (76, 178, 1004, 948); BOLT_SIZE, BOLT_Y = 400, 1040
 def _cloud():
-    m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); x0, y0, x1, y1 = CLOUD_BOX; r = 46
-    d.rounded_rectangle((x0 + r, y0 + r, x1 - r, y1 - r), 60, fill=255)
-    nx, ny = 9, 8
-    for i in range(nx + 1):
-        x = x0 + r + (x1 - x0 - 2 * r) * i / nx
-        for y in (y0 + r, y1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-    for j in range(ny + 1):
-        y = y0 + r + (y1 - y0 - 2 * r) * j / ny
-        for x in (x0 + r, x1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-    for (cx, cy, rr) in (() if OXIDE else ((590, 1024, 17), (566, 1052, 11))):  # thought trail down to Bolt's head (OXIDE: drawn live)
-        d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=255)
-    edge = m.filter(ImageFilter.MaxFilter(9))
-    arr = np.zeros((H, W, 3), np.float32)
-    ea = np.asarray(edge, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
+    """Teaching board (owner, Dec 22: the mascot teaches the lesson instead of thinking it): a clean slate with a
+    rust frame and a ledge along the bottom; no thought-cloud scallops or trail dots."""
+    x0, y0, x1, y1 = CLOUD_BOX
+    m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); d.rounded_rectangle((x0, y0, x1, y1), 34, fill=255)
+    fr = Image.new("L", (W, H)); ImageDraw.Draw(fr).rounded_rectangle((x0 - 6, y0 - 6, x1 + 6, y1 + 6), 40, fill=255)
+    ledge = Image.new("L", (W, H)); ImageDraw.Draw(ledge).rounded_rectangle((x0 + 60, y1 + 2, x1 - 60, y1 + 20), 9, fill=255)
+    arr = np.zeros((H, W, 3), np.float32); bg = np.array(CLEAN_BG, np.float32)
+    fa = np.asarray(fr, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
+    la = np.asarray(ledge, np.float32)[..., None] / 255
     line = np.array([v * 0.75 for v in RUST], np.float32); fill = np.array(CLOUD, np.float32)
-    arr += ea * (line - np.array(CLEAN_BG, np.float32)); arr += ma * (fill - line)
+    arr += fa * (line - bg); arr += ma * (fill - line); arr += la * (1 - ma) * (np.array([v * 0.55 for v in RUST], np.float32) - bg)
     return arr
 CLOUD_ARR = _cloud() if MASCOT else None
 _BBOX = {}
@@ -571,23 +566,38 @@ def bolt_pose(sc, t):
     elif ty == "code" and sc.get("expect_error"): pf = ("talk", "sad")
     elif ty == "run" and not run_ok: pf = ("talk", "angry")
     elif ty == "run": pf = ("celebrate", "happy") if t < 2.2 else ("talk", "stars")
-    else: pf = ("talk", "normal")
-    o = sc.get("bolt", {}); return o.get("pose", pf[0]), o.get("face", pf[1])
+    else: pf = ("teach", "normal")
+    if ty == "run" and pf[0] == "talk": pf = ("teach", pf[1])
+    if ty == "code" and pf[0] == "talk": pf = ("teach", pf[1])
+    o = sc.get("bolt", {}); pose = o.get("pose", pf[0])
+    if ty not in HERO and pose in ("talk", "think", "point", "idle"): pose = "teach"  # teaching, never "thinking"
+    return pose, o.get("face", pf[1])
 def burn_bolt(frame, T, sc, t):
     pose, face = bolt_pose(sc, t); i = int(T * FPS); talk = float(TALK[min(i, len(TALK) - 1)])
     if sc["type"] == "hook": size, y = 470, 665
     elif sc["type"] == "cta": size, y = 330, 712
     else: size, y = BOLT_SIZE, BOLT_Y
     img = Image.fromarray(frame)
-    if not OXIDE:
-        BOLT.paste(img, T, pose, W / 2 - size / 2, y, size, talk, RUST, face); return np.asarray(img)
-    cx, fly = oxide_x(T); x = cx - size / 2
-    if sc["type"] not in HERO:  # thought trail from the cloud down to OXIDE's helmet
-        d = ImageDraw.Draw(img); line = tuple(int(v * 0.75) for v in RUST)
-        for (yy, rr, f) in ((1022, 16, 0.45), (1050, 10, 0.8)):
-            px = W / 2 + (cx - W / 2) * f
-            d.ellipse((px - rr, yy - rr, px + rr, yy + rr), fill=CLOUD, outline=line, width=4)
-    BOLT.paste(img, T, pose, x, y, size, talk, RUST, face, oxide_mask(T), fly)
+    cx, fly = oxide_x(T)
+    if not OXIDE: fly = 0.0
+    x = cx - size / 2; flip = cx < W / 2 - 40  # on the left of the board he turns to face it
+    if OXIDE: sp = BOLT.sprite(T, pose, talk, size, RUST, face, oxide_mask(T), fly)
+    else: sp = BOLT.sprite(T, pose, talk, size, RUST, face)
+    if flip: sp = sp.transpose(Image.FLIP_LEFT_RIGHT)
+    if pose == "teach":  # pointer stick from his raised hand up to the board, glowing tip
+        sx, sy = BOLT.TEACH_SHOULDER; a = math.radians(BOLT.teach_angle(T)); k = size / 100
+        hx, hy = (sx + BOLT.TEACH_LEN * math.cos(a)) * k, (sy + BOLT.TEACH_LEN * math.sin(a)) * k + y
+        dx = math.cos(a)
+        if flip: hx, dx = size - hx, -dx
+        hx += x; L = (hy - (CLOUD_BOX[3] - 18)) / max(-math.sin(a), 0.2)
+        tx, ty = hx + dx * L, hy + math.sin(a) * L
+        d = ImageDraw.Draw(img)
+        d.line((hx, hy, tx, ty), fill=(20, 16, 14), width=13); d.line((hx, hy, tx, ty), fill=tuple(int(v * 0.9) for v in RUST), width=8)
+        g = 0.6 + 0.4 * talk
+        for rr, al in ((26, 0.25), (17, 0.5), (10, 1.0)):
+            c = tuple(int(255 * (1 - al) * 0.2 + v * al * g + 255 * al * (1 - g) * 0.3) for v in RUST)
+            d.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=c)
+    img.paste(sp, (int(x), int(y)), sp)
     return np.asarray(img)
 
 # OXIDE's faceplate follows the narration: opens ~0.2 s before each spoken line, closes ~0.3 s after it
@@ -598,15 +608,15 @@ def oxide_mask(T):
         if not txt: continue
         m = max(m, min(clamp((T - (a - 0.25)) / 0.22), clamp(((b + 0.3) - T) / 0.22)))
     return m
-# OXIDE moves around: each thinking scene he flies to a new spot under the cloud (hook/cta stay centred)
-_SPOTS = (-150, 160, -40, 190, -190, 70, -110, 140)
+# the mascot moves around: each teaching scene he walks/flies to the other side of the board (hook/cta stay centred)
+_SPOTS = (-250, 250, -230, 240, -260, 230, -240, 255)
 def _target(si):
     return 0 if SCENES[si]["type"] in HERO else _SPOTS[si % len(_SPOTS)]
 def oxide_x(T):
     si = max(i for i, s in enumerate(STARTS) if s <= T + 1e-6); t = T - STARTS[si]
     a = _target(si - 1) if si > 0 else 0; b = _target(si); p = clamp(t / 0.9)
     k = ease(p) if a != b else 1.0; fly = math.sin(math.pi * p) if a != b else 0.0
-    drift = 22 * math.sin(T * 0.9 + si) if SCENES[si]["type"] not in HERO else 0
+    drift = 14 * math.sin(T * 0.9 + si) if SCENES[si]["type"] not in HERO else 0
     return W / 2 + a + (b - a) * k + drift, fly
 
 # ---------------- thumbnail (cover frame) ----------------

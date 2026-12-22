@@ -804,28 +804,21 @@ def compose_base(t):
     return img, focus
 
 # ------------------------------------------------------------------ Bolt (owner, Dec 14): script.py MASCOT = True puts the channel robot
-# bottom-left, big, "thinking" each shot: the shot is shrunk into a thought cloud that fills the rest of the frame.
+# bottom-left, big, TEACHING each shot (Dec 22): the shot sits on a board filling the rest of the frame; Bolt points at it.
 MASCOT = bool(getattr(S, "MASCOT", False)) or os.environ.get("BOLT") == "1"
 if MASCOT:
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "pipeline")); import mascot as BOLT
     BOLT_ACC = (222, 105, 50); BOLT_SIZE = 400; BOLT_XY = (40, H - 520)
     CLOUD_BOX = (450, 28, 1896, 1000); CLOUD_IN = (512, 92, 1836, 938)
     def _cloud():
-        m = Image.new("L", (W, H)); d = ImageDraw.Draw(m); x0, y0, x1, y1 = CLOUD_BOX; r = 44
-        d.rounded_rectangle((x0 + r, y0 + r, x1 - r, y1 - r), 60, fill=255)
-        nx, ny = 14, 9
-        for i in range(nx + 1):
-            x = x0 + r + (x1 - x0 - 2 * r) * i / nx
-            for y in (y0 + r, y1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-        for j in range(ny + 1):
-            y = y0 + r + (y1 - y0 - 2 * r) * j / ny
-            for x in (x0 + r, x1 - r): d.ellipse((x - r, y - r, x + r, y + r), fill=255)
-        for (cx, cy, rr) in ((404, 640, 18), (368, 664, 12)):  # thought trail down to Bolt's head
-            d.ellipse((cx - rr, cy - rr, cx + rr, cy + rr), fill=255)
-        edge = m.filter(ImageFilter.MaxFilter(9))
-        ea = np.asarray(edge, np.float32)[..., None] / 255; ma = np.asarray(m, np.float32)[..., None] / 255
+        """Teaching board (owner, Dec 22: Bolt teaches the video instead of thinking it): clean slate, rust frame, ledge."""
+        x0, y0, x1, y1 = CLOUD_BOX
+        m = Image.new("L", (W, H)); ImageDraw.Draw(m).rounded_rectangle((x0, y0, x1, y1), 30, fill=255)
+        fr = Image.new("L", (W, H)); ImageDraw.Draw(fr).rounded_rectangle((x0 - 6, y0 - 6, x1 + 6, y1 + 6), 36, fill=255)
+        lg = Image.new("L", (W, H)); ImageDraw.Draw(lg).rounded_rectangle((x0 + 80, y1 + 2, x1 - 80, y1 + 20), 9, fill=255)
+        fa, ma, la = (np.asarray(x, np.float32)[..., None] / 255 for x in (fr, m, lg))
         bg = np.array(CLEAN_BG, np.float32); line = np.array([v * 0.75 for v in BOLT_ACC], np.float32); fill = np.array((24, 29, 39), np.float32)
-        return bg + ea * (line - bg) + ma * (fill - line)
+        return bg + fa * (line - bg) + ma * (fill - line) + la * (1 - ma) * (np.array([v * 0.55 for v in BOLT_ACC], np.float32) - bg)
     CLOUD_ARR = _cloud(); BG_ARR = np.asarray(WALL, np.float32)
     _BBOX = {}
     def _shot_bbox(si):
@@ -852,8 +845,12 @@ if MASCOT:
         if sc == "title" and sh.get("outro"): pf = ("wave", "wink")
         elif sc == "title": pf = ("wave", "happy") if lt < 2.0 else ("talk", "normal")
         elif sc == "chart": pf = ("talk", "stars") if lt > 1.5 else ("think", "surprised")
-        else: pf = ("talk", "normal")
-        o = sh.get("bolt", {}); return o.get("pose", pf[0]), o.get("face", pf[1])
+        else: pf = ("teach", "normal")
+        if sc == "chart" and pf[0] == "talk": pf = ("teach", pf[1])
+        if sc == "chart" and pf[0] == "think": pf = ("shrug", pf[1])
+        o = sh.get("bolt", {}); pose = o.get("pose", pf[0])
+        if sc != "title" and pose in ("talk", "think", "point", "idle"): pose = "teach"  # teaching, never "thinking"
+        return pose, o.get("face", pf[1])
     def bolt_frame(img, t, si, s):
         bx = _shot_bbox(si); bw, bh = bx[2] - bx[0], bx[3] - bx[1]
         iw, ih = CLOUD_IN[2] - CLOUD_IN[0], CLOUD_IN[3] - CLOUD_IN[1]; k = min(iw / bw, ih / bh, 1.0); nw, nh = int(bw * k), int(bh * k)
@@ -861,7 +858,19 @@ if MASCOT:
         out = CLOUD_ARR.copy(); x0 = int((CLOUD_IN[0] + CLOUD_IN[2] - nw) / 2); y0 = int((CLOUD_IN[1] + CLOUD_IN[3] - nh) / 2)
         out[y0:y0 + nh, x0:x0 + nw] += np.clip(content, 0, 255)
         img = Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)); pose, face = _pose(s, t)
-        BOLT.paste(img, t, pose, BOLT_XY[0], BOLT_XY[1], BOLT_SIZE, _talk(s, t) if pose == "talk" else 0.0, BOLT_ACC, face)
+        talk = _talk(s, t) if pose in ("talk", "teach") else 0.0
+        sp = BOLT.sprite(t, pose, talk, BOLT_SIZE, BOLT_ACC, face).transpose(Image.FLIP_LEFT_RIGHT)  # faces the board
+        bx0 = BOLT_XY[0] + 18 * math.sin(t * 0.8)  # small pacing sway, like a teacher at the board
+        if pose == "teach":  # pointer stick from the raised hand to the board's edge, glowing tip
+            sx, sy = BOLT.TEACH_SHOULDER; a = math.radians(BOLT.teach_angle(t)); k = BOLT_SIZE / 100
+            hx = bx0 + BOLT_SIZE - (sx + BOLT.TEACH_LEN * math.cos(a)) * k; hy = BOLT_XY[1] + (sy + BOLT.TEACH_LEN * math.sin(a)) * k
+            tx, ty = CLOUD_BOX[0] + 24, hy - 150 + 40 * math.sin(t * 1.7)
+            d = ImageDraw.Draw(img)
+            d.line((hx, hy, tx, ty), fill=(20, 16, 14), width=13); d.line((hx, hy, tx, ty), fill=tuple(int(v * 0.9) for v in BOLT_ACC), width=8)
+            g = 0.6 + 0.4 * talk
+            for rr, al in ((26, 0.25), (17, 0.5), (10, 1.0)):
+                d.ellipse((tx - rr, ty - rr, tx + rr, ty + rr), fill=tuple(int(v * al * g + 60 * (1 - al)) for v in BOLT_ACC))
+        img.paste(sp, (int(bx0), int(BOLT_XY[1])), sp)
         return img
 
 def render_frame(i):

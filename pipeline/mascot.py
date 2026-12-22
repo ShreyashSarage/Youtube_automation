@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont
 SS = 4
 BODY = (52, 58, 72); BODY_HI = (70, 78, 96); EDGE = (24, 27, 34); SCREEN = (14, 18, 24)
 EYE = (120, 230, 255); WHITE = (240, 242, 245)
-STATES = ("idle", "talk", "wave", "point", "think", "celebrate", "shrug")
+STATES = ("idle", "talk", "wave", "point", "think", "celebrate", "shrug", "teach")
 FACES = ("normal", "happy", "angry", "stars", "sleepy", "surprised", "wink", "sad")
 DEFAULT_FACE = {"celebrate": "happy", "wave": "wink", "shrug": "surprised"}
 
@@ -35,6 +35,10 @@ def _arm(d, sx, sy, ang, L, w, col):
     d.line((sx, sy, ex, ey), fill=col, width=w)
     r = w * 0.9; d.ellipse((ex - r, ey - r, ex + r, ey + r), fill=col)
     return ex, ey
+
+
+TEACH_SHOULDER, TEACH_LEN = (27, 78), 21  # in % of sprite width, for the pointer drawn by render.py
+def teach_angle(t): return -128 + 7 * math.sin(t * 1.7) + 4 * math.sin(t * 4.3)
 
 
 def sprite(t, state="idle", talk=0.0, size=220, accent=(222, 105, 50), face=None):
@@ -56,6 +60,8 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=(222, 105, 50), face=None
         aL = math.radians(110); aR = math.radians(-60 + 22 * math.sin(t * 9))
     elif state == "point":
         aL = math.radians(180 + 8 * math.sin(t * 3)); aR = math.radians(75)
+    elif state == "teach":  # left arm up at the board, right hand gestures with the voice
+        aL = math.radians(teach_angle(t)); aR = math.radians(55 - 30 * talk + 10 * math.sin(t * 3.1))
     elif state == "celebrate":
         aL = math.radians(-125 + 10 * math.sin(t * 12)); aR = math.radians(-55 - 10 * math.sin(t * 12))
     elif state == "shrug":
@@ -69,17 +75,17 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=(222, 105, 50), face=None
         d.rounded_rectangle((x * U - 7 * U, 109 * U + oy, x * U + 7 * U, 115 * U + oy), int(3 * U), fill=EDGE)
     # body + chest light
     d.rounded_rectangle((27 * U, 66 * U + oy, 73 * U, 104 * U + oy), int(12 * U), fill=BODY, outline=EDGE, width=int(1.5 * U))
-    glow = 0.55 + 0.45 * (talk if state == "talk" else 0.5 + 0.5 * math.sin(t * 3))
+    glow = 0.55 + 0.45 * (talk if state in ("talk", "teach") else 0.5 + 0.5 * math.sin(t * 3))
     c = tuple(int(v * glow + 30 * (1 - glow)) for v in accent)
     d.rounded_rectangle((42 * U, 78 * U + oy, 58 * U, 88 * U + oy), int(3 * U), fill=c)
     # neck
     d.rectangle((45 * U, 60 * U + oy, 55 * U, 68 * U + oy), fill=EDGE)
     # head
-    tilt = 2.5 * U * math.sin(t * 1.3) if state in ("idle", "talk") else (3 * U if state == "think" else 0)
+    tilt = 2.5 * U * math.sin(t * 1.3) if state in ("idle", "talk", "teach") else (3 * U if state == "think" else 0)
     hx0, hy0, hx1, hy1 = 14 * U + tilt, 14 * U + oy, 86 * U + tilt, 62 * U + oy
     # antenna
     ax = 50 * U + tilt; d.line((ax, hy0, ax, hy0 - 9 * U), fill=EDGE, width=int(2 * U))
-    bulb = 0.35 + 0.65 * (talk if state == "talk" else (1.0 if state == "celebrate" else 0.5 + 0.5 * math.sin(t * 4)))
+    bulb = 0.35 + 0.65 * (talk if state in ("talk", "teach") else (1.0 if state == "celebrate" else 0.5 + 0.5 * math.sin(t * 4)))
     bc = tuple(int(v * bulb + 40 * (1 - bulb)) for v in accent); br = 4.2 * U
     d.ellipse((ax - br, hy0 - 9 * U - br, ax + br, hy0 - 9 * U + br), fill=bc)
     d.rounded_rectangle((hx0, hy0, hx1, hy1), int(14 * U), fill=BODY_HI, outline=EDGE, width=int(1.5 * U))
@@ -113,7 +119,7 @@ def sprite(t, state="idle", talk=0.0, size=220, accent=(222, 105, 50), face=None
                 s_ = -side if face == "angry" else side
                 d.line((ex - 6 * U, cy - 10 * U - 2.5 * U * s_, ex + 6 * U, cy - 10 * U + 2.5 * U * s_), fill=EYE, width=int(2 * U))
     my = cy + 12 * U
-    if state == "talk" and face in ("normal", "angry", "stars", "sad"):
+    if state in ("talk", "teach") and face in ("normal", "angry", "stars", "sad"):
         o = 1.2 * U + 5.5 * U * max(0.0, min(1.0, talk))
         d.rounded_rectangle((cx - 7 * U, my - o / 2, cx + 7 * U, my + o / 2), int(2 * U), fill=EYE)
     elif face == "surprised":
