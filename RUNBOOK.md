@@ -42,7 +42,7 @@ Required top level:
 ```
 
 ### Bolt, the channel robot (owner, Dec 14)
-Always set top-level `"mascot"`: `"fox"` (default from Dec 22: the owner's fox astronaut, `pipeline/mascot_fox.py`,
+Always set top-level `"mascot"`: `"fox"` with `"voice": "af_heart"`, `"voice_fx": "fox"`, `"speed": 1.05` (default from Dec 22: the owner's fox astronaut, `pipeline/mascot_fox.py`,
 lips synced to the voice, blinks) or the older `true` (Bolt) / `"oxide"`. The mascot TEACHES the lesson (owner, Dec 22: no thought cloud):
 in every scene except `hook` and `cta` the scene (heading, code, terminal, diagram) sits on a teaching board at the top,
 and the mascot stands below it, alternating left/right each scene, pointing up at the board with a pointer stick
