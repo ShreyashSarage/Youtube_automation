@@ -1,5 +1,5 @@
 """Narration: one Kokoro TTS clip per scene ("say" field) -> build/voice.wav + build/durs.json.
-Spec options: "voice" (Kokoro voice, bf_/bm_ = British), "speed", "lang", "voice_fx": "helmet".
+Spec options: "voice" (Kokoro voice, bf_/bm_ = British), "speed", "lang", "voice_fx": "helmet" | "fox".
 Usage: python3 voice.py EPISODE_DIR
 """
 import json, os, sys, numpy as np, soundfile as sf
@@ -11,7 +11,10 @@ KD = os.environ.get("KOKORO_DIR", os.path.expanduser("~/.cache/kokoro"))
 VOICE = spec.get("voice", "am_michael"); SPEED = spec.get("speed", 1.12)
 LANG = spec.get("lang", "en-gb" if VOICE[:1] == "b" else "en-us")  # bf_/bm_ voices are British
 # "voice_fx": "helmet" = in-suit comms sound for OXIDE (band-limited + two very short reflections); length unchanged
-FX = {"helmet": "highpass=f=140,lowpass=f=7500,aecho=0.8:0.5:18|32:0.25|0.15"}.get(spec.get("voice_fx", ""))
+# "voice_fx": "fox" = the fox mascot's voice (owner pick, Dec 24: af_heart pitched up 3 semitones); length unchanged
+_P = 2 ** (3 / 12)
+FX = {"helmet": "highpass=f=140,lowpass=f=7500,aecho=0.8:0.5:18|32:0.25|0.15",
+      "fox": f"asetrate={{rate}},aresample={{sr}},atempo={1 / _P:.5f}"}.get(spec.get("voice_fx", ""))
 MIN = dict(run=6.0, hook=3.5, title=4.0, terminal=6.0, code=6.5, bars=6.0, cards=4.5, bullets=4.5, timeline=4.5, cta=3.5, visual=4.5)
 LEAD, TAIL = 0.2, 0.4
 
@@ -26,7 +29,7 @@ for sc in spec["scenes"]:
 sf.write(os.path.join(BUILD, "voice.wav"), np.concatenate(parts), sr0)
 if FX:
     import subprocess; vw = os.path.join(BUILD, "voice.wav"); tmp = os.path.join(BUILD, "voice_fx.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vw, "-af", FX, "-ar", str(sr0), tmp], check=True); os.replace(tmp, vw)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vw, "-af", FX.replace("{rate}", str(int(sr0 * _P))).replace("{sr}", str(sr0)), "-ar", str(sr0), tmp], check=True); os.replace(tmp, vw)
 json.dump(durs, open(os.path.join(BUILD, "durs.json"), "w"))
 json.dump(cues, open(os.path.join(BUILD, "cues.json"), "w"))
 print("voice", round(sum(durs), 2), "s", [round(d, 2) for d in durs])
