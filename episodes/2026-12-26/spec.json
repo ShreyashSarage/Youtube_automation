@@ -3,7 +3,7 @@
  "topic": "use & paths",
  "theme": "ocean",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "paths",
  "sources": [
@@ -209,5 +209,8 @@
    "sub": "Answer in the comments",
    "say": "Do you rename imports with as? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

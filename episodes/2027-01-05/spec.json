@@ -3,7 +3,7 @@
  "topic": "main can return Result",
  "theme": "ocean",
  "style": "clean",
- "mascot": "oxide",
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "mainresult",
  "sources": [
@@ -190,6 +190,7 @@
    "say": "Did you know main could return Result? Tell me in the comments, and follow for more Rust."
   }
  ],
- "voice": "bf_emma",
- "voice_fx": "helmet"
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

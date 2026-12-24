@@ -3,7 +3,7 @@
  "topic": "Iterating & changing a Vec",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "iterate",
  "sources": [
@@ -188,5 +188,8 @@
    "sub": "Answer in the comments",
    "say": "Did the * confuse you too? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

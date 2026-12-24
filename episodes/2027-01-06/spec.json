@@ -3,7 +3,7 @@
  "topic": "Option combinators",
  "theme": "matrix",
  "style": "clean",
- "mascot": "oxide",
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "combinators",
  "sources": [
@@ -246,6 +246,7 @@
    "say": "Which one do you use most? Tell me in the comments, and follow for more Rust."
   }
  ],
- "voice": "bf_emma",
- "voice_fx": "helmet"
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

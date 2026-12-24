@@ -3,7 +3,7 @@
  "topic": "HashMap entry API",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "wordcount",
  "sources": [
@@ -197,5 +197,8 @@
    "sub": "Answer in the comments",
    "say": "Can you do it even shorter? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

@@ -3,7 +3,7 @@
  "topic": "Modules & pub",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "modules",
  "sources": [
@@ -210,5 +210,8 @@
    "sub": "Answer in the comments",
    "say": "Private by default, good idea or annoying? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

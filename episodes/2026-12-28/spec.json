@@ -3,7 +3,7 @@
  "topic": "Vec<T>",
  "theme": "ocean",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "vectors",
  "sources": [
@@ -216,5 +216,8 @@
    "sub": "Answer in the comments",
    "say": "get or [ ], which do you use? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

@@ -3,7 +3,7 @@
  "topic": "Result<T, E>",
  "theme": "matrix",
  "style": "clean",
- "mascot": "oxide",
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "results",
  "sources": [
@@ -210,6 +210,7 @@
    "say": "Do you handle every error? Tell me in the comments, and follow for more Rust."
   }
  ],
- "voice": "bf_emma",
- "voice_fx": "helmet"
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

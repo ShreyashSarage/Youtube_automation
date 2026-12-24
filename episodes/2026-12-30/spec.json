@@ -3,7 +3,7 @@
  "topic": "HashMap",
  "theme": "ocean",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "maps",
  "sources": [
@@ -205,5 +205,8 @@
    "sub": "Answer in the comments",
    "say": "What would you store in a HashMap? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

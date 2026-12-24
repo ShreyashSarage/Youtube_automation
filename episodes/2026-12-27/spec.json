@@ -3,7 +3,7 @@
  "topic": "Modules in files",
  "theme": "matrix",
  "style": "clean",
- "mascot": true,
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "files",
  "sources": [
@@ -190,5 +190,8 @@
    "sub": "Answer in the comments",
    "say": "How long is your biggest file? Tell me in the comments, and follow for more Rust."
   }
- ]
+ ],
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }

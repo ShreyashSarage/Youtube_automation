@@ -3,7 +3,7 @@
  "topic": "The ? operator",
  "theme": "ocean",
  "style": "clean",
- "mascot": "oxide",
+ "mascot": "fox",
  "brand": "LEARN  ·  RUST",
  "crate": "question",
  "sources": [
@@ -217,6 +217,7 @@
    "say": "? or match, which reads better? Tell me in the comments, and follow for more Rust."
   }
  ],
- "voice": "bf_emma",
- "voice_fx": "helmet"
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05
 }
