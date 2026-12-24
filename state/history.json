@@ -479,13 +479,19 @@
    "day": 38,
    "topic": "Modules & pub",
    "title": "Rust Modules Explained: mod, pub and Private by Default 🦀 | Rust Day 38 #Shorts",
-   "url": "https://www.youtube.com/watch?v=najI9NucfNM",
+   "url": "https://www.youtube.com/watch?v=DrMW13JU4B0",
    "publishAt": "2026-12-25T10:00:00+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch07-02-defining-modules-to-control-scope-and-privacy.html"
    ],
-   "post_id": "post_889f313073e8a127",
-   "mascot": true
+   "post_id": "post_c65561d2cb49cfa0",
+   "mascot": "fox",
+   "replaced": [
+    {
+     "post_id": "post_889f313073e8a127",
+     "url": "https://www.youtube.com/watch?v=najI9NucfNM"
+    }
+   ]
   },
   {
    "date": "2026-12-26",
