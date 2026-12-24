@@ -518,39 +518,57 @@
    "day": 40,
    "topic": "Modules in files",
    "title": "How to Split Rust Code Into Files (mod, garden.rs, mod.rs) 🦀 | Rust Day 40 #Shorts",
-   "url": "https://www.youtube.com/watch?v=PzEVszsePvI",
+   "url": "https://www.youtube.com/watch?v=O7yjOYqAmHc",
    "publishAt": "2026-12-27T10:00:00+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch07-05-separating-modules-into-different-files.html"
    ],
-   "post_id": "post_148a5531a85c0137",
-   "mascot": true
+   "post_id": "post_4d1ebfb223401c44",
+   "mascot": "fox",
+   "replaced": [
+    {
+     "post_id": "post_148a5531a85c0137",
+     "url": "https://www.youtube.com/watch?v=PzEVszsePvI"
+    }
+   ]
   },
   {
    "date": "2026-12-28",
    "day": 41,
    "topic": "Vec<T>",
    "title": "Rust Vec Explained: vec!, push, get vs [ ] Indexing 🦀 | Rust Day 41 #Shorts",
-   "url": "https://www.youtube.com/watch?v=8-zUmByCLHQ",
+   "url": "https://www.youtube.com/watch?v=TCFLh05AOmI",
    "publishAt": "2026-12-28T10:00:00+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch08-01-vectors.html"
    ],
-   "post_id": "post_b5b5947714af44ba",
-   "mascot": true
+   "post_id": "post_d4bb8c91106280e7",
+   "mascot": "fox",
+   "replaced": [
+    {
+     "post_id": "post_b5b5947714af44ba",
+     "url": "https://www.youtube.com/watch?v=8-zUmByCLHQ"
+    }
+   ]
   },
   {
    "date": "2026-12-29",
    "day": 42,
    "topic": "Iterating & changing a Vec",
    "title": "How to Loop Over and Change a Vec in Rust (&v, &mut v, *x) 🦀 | Rust Day 42 #Shorts",
-   "url": "https://www.youtube.com/watch?v=1ShkaA_mKrw",
+   "url": "https://www.youtube.com/watch?v=J09RYHcz-vA",
    "publishAt": "2026-12-29T10:00:00+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch08-01-vectors.html"
    ],
-   "post_id": "post_7eb8eb9aba7eca9b",
-   "mascot": true
+   "post_id": "post_53b030831cf90ae1",
+   "mascot": "fox",
+   "replaced": [
+    {
+     "post_id": "post_7eb8eb9aba7eca9b",
+     "url": "https://www.youtube.com/watch?v=1ShkaA_mKrw"
+    }
+   ]
   },
   {
    "date": "2026-12-30",
