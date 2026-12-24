@@ -498,14 +498,20 @@
    "day": 39,
    "topic": "use & paths",
    "title": "How to Use use in Rust (crate::, super::, as) 🦀 | Rust Day 39 #Shorts",
-   "url": "https://www.youtube.com/watch?v=JtPEAVbLpDs",
+   "url": "https://www.youtube.com/watch?v=jmGOALn4aW4",
    "publishAt": "2026-12-26T10:00:00+05:30",
    "sources": [
     "https://doc.rust-lang.org/book/ch07-04-bringing-paths-into-scope-with-the-use-keyword.html",
     "https://doc.rust-lang.org/book/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.html"
    ],
-   "post_id": "post_28f3c29ce5e3b34b",
-   "mascot": true
+   "post_id": "post_8ca6b0084b3efa06",
+   "mascot": "fox",
+   "replaced": [
+    {
+     "post_id": "post_28f3c29ce5e3b34b",
+     "url": "https://www.youtube.com/watch?v=JtPEAVbLpDs"
+    }
+   ]
   },
   {
    "date": "2026-12-27",
