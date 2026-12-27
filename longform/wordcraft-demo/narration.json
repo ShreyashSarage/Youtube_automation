@@ -1,0 +1,13 @@
+[
+ {"id":"hook","say":"This looks like Microsoft Word. It isn't. It's called WordCraft. It's free, it's open source, and every single line of it is written in Rust. And here's the strange part. It has almost every button Word has, yet its own makers say it's only about sixty percent ready. Stay to the end, and you'll find out where the missing forty percent went."},
+ {"id":"who","say":"WordCraft is made by the ArtCraft team. The very first commit landed on October fifth, twenty twenty six. And the project's own notes say its pull requests are written by AI agents. They even measure the work that's left in AI agent hours."},
+ {"id":"scale","say":"In about ten weeks, it grew to roughly four hundred and sixty six thousand lines of Rust, with more than seven thousand tests. There's no Electron and no browser wrapper. It draws its entire interface on the GPU, using a Rust library called egui."},
+ {"id":"live","say":"Enough talk. Let's try it live. I built it from source and I'm running it on Linux right now. I'll start a blank document and just type."},
+ {"id":"format","say":"Select the first line, and pick Heading one from the styles gallery. Then bold, and italic. If you've used Word, your hands already know where everything is, because the ribbon is laid out the same way."},
+ {"id":"table","say":"Now a table. Insert three columns, fill in a few rows, and it lays out instantly."},
+ {"id":"review","say":"Next, track changes. I turn it on, delete a word, and type a new one. The deletion gets struck through and the new text is marked, exactly how a reviewer would see it in Word."},
+ {"id":"sample","say":"Dark mode works too. And here's the built in sample document, a two page handbook with headings, a navigation pane, and styled text."},
+ {"id":"files","say":"Now the real test, files. It saves genuine dot docx files, and it exports a PDF with real, selectable text. It even has a command line tool, so one command turns a Word file into a PDF."},
+ {"id":"answer","say":"So, back to the riddle. By the project's own count, it covers about ninety eight percent of Word's ribbon commands. But the team rates it only about sixty three percent ready for real work. Where did the rest go? Buttons are the easy part. The hard part is the long tail. Opening the weird files people send you. Breaking pages exactly where Word does. And never, ever crashing. That's why WordCraft still calls itself alpha."},
+ {"id":"cta","say":"So here's my question for you. If a free Rust version of Word reached ninety percent, would you switch? Tell me in the comments, and subscribe for more."}
+]
