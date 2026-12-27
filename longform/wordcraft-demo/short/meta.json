@@ -1,0 +1,5 @@
+{
+ "title": "Microsoft Word Rebuilt in Rust? WordCraft Live Demo #Shorts",
+ "tags": ["wordcraft", "rust", "microsoft word", "microsoft word alternative", "open source", "rustlang", "rust programming", "ai agents", "word processor", "shorts"],
+ "description": "WordCraft: a free, open-source word processor written entirely in Rust, built to work like Microsoft Word. I built it from source and ran it live.\n\nThe twist: by the project's own count it covers about 98% of Word's ribbon commands, but the team rates it only about 63% ready for real work. The hard part isn't the buttons, it's weird files, exact page breaks and stability.\n\n📌 Facts from the WordCraft repo (README, ROADMAP.md): pull requests written by AI agents, alpha status, MIT OR Apache-2.0.\n🔗 https://github.com/storytold/wordcraft\n🎬 Full live demo on the channel.\n\n💬 Would you switch to a free Rust Word at 90%? Tell me in the comments 👇\n\n#rust #wordcraft #microsoftword #opensource #programming #shorts"
+}

@@ -1,6 +1,6 @@
 # Shared timeline: segment start/end (s) so the live demo driver and compositor stay in sync.
-import json
-LEAD, GAP, TAIL = 0.6, 0.8, 1.5
+import json, os
+LEAD, GAP, TAIL = (0.3, 0.3, 1.2) if os.path.exists("SHORT") else (0.6, 0.8, 1.5)
 def load():
     d = json.load(open("build/seg_durs.json")); segs = json.load(open("narration.json")); t = LEAD; out = []
     for s in segs:

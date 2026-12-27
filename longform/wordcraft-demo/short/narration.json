@@ -1,0 +1,7 @@
+[
+ {"id":"hook","say":"Someone rebuilt Microsoft Word in Rust. It's called WordCraft, it's free, and its code is written by AI agents."},
+ {"id":"demo1","say":"I built it and ran it live. Typing, heading styles, bold, italic, and tables, all working."},
+ {"id":"demo2","say":"Track changes, dark mode, and it saves real Word files and exports PDFs."},
+ {"id":"riddle","say":"But here's the twist. It has ninety eight percent of Word's buttons, yet its own team says it's only sixty three percent ready. Why? Buttons are easy. Weird files, exact page breaks, and never crashing are hard."},
+ {"id":"cta","say":"Would you switch at ninety percent? Tell me in the comments."}
+]
