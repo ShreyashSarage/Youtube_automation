@@ -1,101 +1,120 @@
 {
- "posted": [
-  {
-   "slug": "kiri-mqtt",
-   "date": "2026-11-17",
-   "url": "https://www.youtube.com/watch?v=16lhtq-LCgg",
-   "title": "Docker Desktop Alternative in Rust? Install Kiri on Linux + MQTT Demo (23 MB RAM)"
-  },
-  {
-   "slug": "todo-cli",
-   "date": "2026-11-22",
-   "url": "https://www.youtube.com/watch?v=0zTTX_rqksE",
-   "title": "Rust Project for Beginners: Build a Todo CLI App Step by Step | Rust Projects #1"
-  },
-  {
-   "slug": "rust-speed",
-   "date": "2026-11-23",
-   "url": "https://www.youtube.com/watch?v=fmdfgTWni7k",
-   "title": "I Benchmarked Rust vs 5 Languages: 86x Faster, 14x Less Memory",
-   "publishAt": "2026-11-23T17:00:00+05:30",
-   "special": true,
-   "short": {
-    "url": "https://www.youtube.com/watch?v=T5TuS_sbjVc",
-    "title": "Rust vs Python: Same Code, 86x Faster? 🦀 #Shorts",
-    "spec": "episodes/2026-11-25-speed/spec.json"
-   }
-  },
-  {
-   "slug": "file-organizer",
-   "date": "2026-11-24",
-   "url": "https://www.youtube.com/watch?v=m-C7Me6R_Pw",
-   "title": "Automatically Organize Your Downloads Folder with Rust (Beginner Project) | Rust Projects #2",
-   "publishAt": "2026-11-24T18:00:00+05:30"
-  },
-  {
-   "slug": "web-bench",
-   "date": "2026-11-27",
-   "url": "https://www.youtube.com/watch?v=-QZ5EO1nQs4",
-   "title": "How Many Requests Can Rust Handle? Rust vs Go vs Node vs Python (Real Load Test)",
-   "publishAt": "2026-11-27T18:00:00+05:30",
-   "special": true,
-   "short": {
-    "url": "https://www.youtube.com/watch?v=q22B38cFl6o",
-    "title": "Rust vs Node Web Server: 9x More Requests? (Real Load Test) 🦀 #Shorts",
-    "spec": "episodes/2026-11-27-webbench/spec.json",
-    "publishAt": "2026-11-27T18:00:00+05:30"
-   }
-  },
-  {
-   "slug": "wc-clone",
-   "date": "2026-11-28",
-   "url": "https://www.youtube.com/watch?v=VE5-ck4kwL8",
-   "title": "Rewrite the Linux wc Command in Rust (with Unit Tests) | Rust Projects #3",
-   "publishAt": "2026-11-28T18:00:00+05:30"
-  },
-  {
-   "slug": "gpui-explainer",
-   "date": "2026-12-01",
-   "url": "https://www.youtube.com/watch?v=AVJG3LHFegY",
-   "title": "GPUI Explained: The Rust GUI Framework Behind Zed (GPU-Rendered)",
-   "publishAt": "2026-12-01T18:00:00+05:30",
-   "special": true
-  },
-  {
-   "slug": "rust-robotics",
-   "date": "2026-12-14",
-   "url": "https://www.youtube.com/watch?v=iQ7iaiSpEho",
-   "title": "Why Rust for Robotics? Memory Safety, Real-Time and ROS 2 Explained",
-   "publishAt": "2026-12-14T18:00:00+05:30",
-   "special": true,
-   "post": "post_c8cb929a8cc3a6fd"
-  },
-  {
-   "slug": "rust-tiobe-2027",
-   "date": "2026-12-16",
-   "url": "https://www.youtube.com/watch?v=L3zOYyjQVls",
-   "title": "Rust Is Now Top 10 on TIOBE: Should You Learn Rust in 2027? (The 1.69% Puzzle)",
-   "publishAt": "2026-12-16T18:00:00+05:30",
-   "special": true,
-   "post": "post_8756ccd585cad492"
-  },
-  {
-   "slug": "uv-vs-pip",
-   "date": "2026-12-23",
-   "url": "https://www.youtube.com/watch?v=2uQzmYGtF_Q",
-   "title": "uv vs pip: Is the Rust-Powered Python Installer Really 100x Faster? (Real Test)",
-   "publishAt": "2026-12-23T18:00:00+05:30",
-   "special": true,
-   "post": "post_e34708b71087bc40"
-  },
-  {
-   "slug": "rattle-vs-rust",
-   "date": "2026-12-22",
-   "url": "https://www.youtube.com/watch?v=zIlWUauvqbk",
-   "title": "Rattle vs Rust: Anthropic's New Language That Proves Your Code Correct",
-   "publishAt": "2026-12-22T18:00:00+05:30",
-   "special": true,
-   "post": "post_f4e9ff63c479a69e"
-  }
- ]
+  "posted": [
+    {
+      "slug": "kiri-mqtt",
+      "date": "2026-11-17",
+      "url": "https://www.youtube.com/watch?v=16lhtq-LCgg",
+      "title": "Docker Desktop Alternative in Rust? Install Kiri on Linux + MQTT Demo (23 MB RAM)"
+    },
+    {
+      "slug": "todo-cli",
+      "date": "2026-11-22",
+      "url": "https://www.youtube.com/watch?v=0zTTX_rqksE",
+      "title": "Rust Project for Beginners: Build a Todo CLI App Step by Step | Rust Projects #1"
+    },
+    {
+      "slug": "rust-speed",
+      "date": "2026-11-23",
+      "url": "https://www.youtube.com/watch?v=fmdfgTWni7k",
+      "title": "I Benchmarked Rust vs 5 Languages: 86x Faster, 14x Less Memory",
+      "publishAt": "2026-11-23T17:00:00+05:30",
+      "special": true,
+      "short": {
+        "url": "https://www.youtube.com/watch?v=T5TuS_sbjVc",
+        "title": "Rust vs Python: Same Code, 86x Faster? 🦀 #Shorts",
+        "spec": "episodes/2026-11-25-speed/spec.json"
+      }
+    },
+    {
+      "slug": "file-organizer",
+      "date": "2026-11-24",
+      "url": "https://www.youtube.com/watch?v=m-C7Me6R_Pw",
+      "title": "Automatically Organize Your Downloads Folder with Rust (Beginner Project) | Rust Projects #2",
+      "publishAt": "2026-11-24T18:00:00+05:30"
+    },
+    {
+      "slug": "web-bench",
+      "date": "2026-11-27",
+      "url": "https://www.youtube.com/watch?v=-QZ5EO1nQs4",
+      "title": "How Many Requests Can Rust Handle? Rust vs Go vs Node vs Python (Real Load Test)",
+      "publishAt": "2026-11-27T18:00:00+05:30",
+      "special": true,
+      "short": {
+        "url": "https://www.youtube.com/watch?v=q22B38cFl6o",
+        "title": "Rust vs Node Web Server: 9x More Requests? (Real Load Test) 🦀 #Shorts",
+        "spec": "episodes/2026-11-27-webbench/spec.json",
+        "publishAt": "2026-11-27T18:00:00+05:30"
+      }
+    },
+    {
+      "slug": "wc-clone",
+      "date": "2026-11-28",
+      "url": "https://www.youtube.com/watch?v=VE5-ck4kwL8",
+      "title": "Rewrite the Linux wc Command in Rust (with Unit Tests) | Rust Projects #3",
+      "publishAt": "2026-11-28T18:00:00+05:30"
+    },
+    {
+      "slug": "gpui-explainer",
+      "date": "2026-12-01",
+      "url": "https://www.youtube.com/watch?v=AVJG3LHFegY",
+      "title": "GPUI Explained: The Rust GUI Framework Behind Zed (GPU-Rendered)",
+      "publishAt": "2026-12-01T18:00:00+05:30",
+      "special": true
+    },
+    {
+      "slug": "rust-robotics",
+      "date": "2026-12-14",
+      "url": "https://www.youtube.com/watch?v=iQ7iaiSpEho",
+      "title": "Why Rust for Robotics? Memory Safety, Real-Time and ROS 2 Explained",
+      "publishAt": "2026-12-14T18:00:00+05:30",
+      "special": true,
+      "post": "post_c8cb929a8cc3a6fd"
+    },
+    {
+      "slug": "rust-tiobe-2027",
+      "date": "2026-12-16",
+      "url": "https://www.youtube.com/watch?v=L3zOYyjQVls",
+      "title": "Rust Is Now Top 10 on TIOBE: Should You Learn Rust in 2027? (The 1.69% Puzzle)",
+      "publishAt": "2026-12-16T18:00:00+05:30",
+      "special": true,
+      "post": "post_8756ccd585cad492"
+    },
+    {
+      "slug": "uv-vs-pip",
+      "date": "2026-12-23",
+      "url": "https://www.youtube.com/watch?v=2uQzmYGtF_Q",
+      "title": "uv vs pip: Is the Rust-Powered Python Installer Really 100x Faster? (Real Test)",
+      "publishAt": "2026-12-23T18:00:00+05:30",
+      "special": true,
+      "post": "post_e34708b71087bc40"
+    },
+    {
+      "slug": "rattle-vs-rust",
+      "date": "2026-12-22",
+      "url": "https://www.youtube.com/watch?v=zIlWUauvqbk",
+      "title": "Rattle vs Rust: Anthropic's New Language That Proves Your Code Correct",
+      "publishAt": "2026-12-22T18:00:00+05:30",
+      "special": true,
+      "post": "post_f4e9ff63c479a69e"
+    },
+    {
+      "slug": "wordcraft-demo-short",
+      "date": "2026-12-28",
+      "url": "https://www.youtube.com/watch?v=btpc6Lez1f8",
+      "title": "Microsoft Word Rebuilt in Rust? WordCraft Live Demo #Shorts",
+      "publishAt": "2026-12-28T13:35:52+05:30",
+      "special": true,
+      "short": true,
+      "post": "post_240bbbcc867f7258"
+    },
+    {
+      "slug": "wordcraft-demo",
+      "date": "2026-12-28",
+      "url": "https://www.youtube.com/watch?v=-ciDD5lDwps",
+      "title": "WordCraft: Microsoft Word Rebuilt in Rust (Live Demo)",
+      "publishAt": "2026-12-28T18:00:00+05:30",
+      "special": true,
+      "post": "post_cda953c3d6c67c47"
+    }
+  ]
 }
