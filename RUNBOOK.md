@@ -190,7 +190,8 @@ Run the preflight check again (`python3 .claude/skills/rust-short-preflight/pref
 4. `media_complete`.
 5. `publish` with `wait: true`, `content` = description, `options.youtube` =
    `{ title, tags, privacyStatus: "private", publishAt: "<TODAY>T10:00:00+05:30", categoryId: "27",
-   defaultLanguage: "en", containsSyntheticMedia: false }` (27 = Education). If 10:00 IST is less than
+   defaultLanguage: "en", containsSyntheticMedia: false, madeForKids: false }` (27 = Education;
+   madeForKids false is the owner's standing choice: never leave it out). If 10:00 IST is less than
    5 minutes away or has passed, publish right away instead: `privacyStatus: "public"` and no `publishAt`.
 6. Confirm status `published` (uploaded + scheduled); note permalink and warnings.
 

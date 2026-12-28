@@ -85,7 +85,8 @@ the chapters from `build/chapters.txt`, the commands, versions, "Related Shorts"
 for the concepts used, from `state/history.json`), 8-12 hashtags.
 `media_presign` → `curl -X PUT` (must print 200) → `media_complete` → `publish` with
 `options.youtube = {title, tags, privacyStatus: "private", publishAt: "<TODAY>T18:00:00+05:30",
-categoryId: "28", defaultLanguage: "en", containsSyntheticMedia: false}` (if 18:00 has passed: public now).
+categoryId: "28", defaultLanguage: "en", containsSyntheticMedia: false, madeForKids: false}` (if 18:00 has passed:
+public now). Always send `madeForKids: false`: the owner set every video to "not made for kids".
 
 ## 8. Record and push
 Append `{"slug", "date", "url", "title"}` to `state/longform_history.json`; commit `longform/<slug>/`
