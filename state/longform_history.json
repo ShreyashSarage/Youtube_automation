@@ -115,6 +115,15 @@
    "publishAt": "2026-12-28T18:00:00+05:30",
    "special": true,
    "post": "post_cda953c3d6c67c47"
+  },
+  {
+   "slug": "esp32-explainer",
+   "date": "2026-12-29",
+   "url": "https://www.youtube.com/watch?v=10PPUUMLRiE",
+   "title": "ESP32 Explained: Architecture, Every Model (S3, C3, C6, P4), Pros & Cons",
+   "publishAt": "2026-12-29T13:34:03+05:30",
+   "special": true,
+   "post": "post_9af9efeaea592dd6"
   }
  ]
 }
