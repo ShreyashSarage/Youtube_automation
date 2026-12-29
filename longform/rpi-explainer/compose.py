@@ -177,7 +177,7 @@ def s_intro(img, d, t):
     pi5(d, 120, 300, 5.2, p)
     text(d, (620, 300), "Raspberry Pi", font(FK, 104), mix(TXT, p)); text(d, (625, 430), "explained", font(FB, 56), mix(RED, p))
     items = [("what it is", "🔎", "What it is"), ("inside", "🧠", "What's inside"), ("every generation", "📅", "Every generation"),
-             ("families", "🧬", "The families"), ("build", "🛠️", "What people build"), ("pros and cons", "⚖️", "Pros and cons")]
+             ("families", "🧬", "The families"), ("people build", "🛠️", "What people build"), ("pros and cons", "⚖️", "Pros and cons")]
     for i, (nd, em, lab) in enumerate(items):
         q = app(t, "intro", nd); x = 110 + i * 225; y = 640
         card(d, (x, y + 20 * (1 - q), x + 210, y + 150 + 20 * (1 - q)), q, RED if i == 0 else LINE)
@@ -211,6 +211,7 @@ def s_what(img, d, t):
 def s_board(img, d, t):
     p0 = eout((t - SEG["board"]["t0"] + 0.3) / 0.6); X0, Y0, S = 300, 280, 10.5
     pts = pi5(d, X0, Y0, S, p0, t)
+    if not pts: return
     q = app(t, "board", "eighty five")
     if q > 0: text(d, (X0 + 85 * S / 2, Y0 - 40), "85 mm", font(FB, 26), mix(DIM, q), "mm"); text(d, (X0 - 50, Y0 + 28 * S), "56", font(FB, 26), mix(DIM, q), "mm")
     L = [("blue U S B three", "usb3", (1330, 820), "2 × USB 3", BLUE), ("black U S B two", "usb2", (1330, 530), "2 × USB 2", DIM),
