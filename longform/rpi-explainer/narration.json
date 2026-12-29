@@ -1,0 +1,74 @@
+[
+ {
+  "id": "hook",
+  "say": "This is a Raspberry Pi five. A full computer, the size of a credit card. Its main chip has four cores running at two point four gigahertz. But look closely. Right next to it, there's a second chip, one that Raspberry Pi designed themselves. So here's a riddle. Why would a processor this fast need a helper? Keep that in your head. We'll answer it at the end."
+ },
+ {
+  "id": "intro",
+  "say": "Hi, and welcome to Learn Tech by Building. Today: the Raspberry Pi. What it is, what's inside it, every generation from twenty twelve to today, the different families, what people build with it, and the honest pros and cons. Every number in this video comes from Raspberry Pi's official documentation."
+ },
+ {
+  "id": "what",
+  "say": "First, what is it? A Raspberry Pi is a single board computer. A complete computer, built on one small circuit board. A system on a chip, memory, a row of input and output pins, and ports for a screen, keyboard, and network. It runs a full operating system, usually Raspberry Pi O S, a version of Linux, with a desktop, a web browser, and thousands of apps. That's the big difference from the E S P thirty two in my last video. The E S P thirty two runs one program you write. The Pi runs a whole operating system, and your program is just one app on top."
+ },
+ {
+  "id": "board",
+  "say": "Let's tour a Raspberry Pi five. It's about eighty five by fifty six millimeters. Along one edge, two blue U S B three ports, two black U S B two ports, and gigabit Ethernet. On the other side, two micro H D M I ports, so you can drive two 4K screens at sixty frames per second. A U S B C port for power, and a real power button. Two small connectors for cameras or displays. A P C I express connector for fast storage. And along the top, forty G P I O pins. The operating system lives on a micro S D card, underneath the board."
+ },
+ {
+  "id": "arch",
+  "say": "Now let's look inside the main chip, the Broadcom B C M twenty seven twelve. It has four Arm Cortex A seventy six cores, at up to two point four gigahertz. Each core gets its own five hundred and twelve kilobyte L two cache, and all four share a two megabyte L three cache. Next to them sits the VideoCore seven graphics processor, with Vulkan one point three, and a display system that drives two 4K screens. Then the memory: L P D D R four X, up to sixteen gigabytes, with up to seventeen gigabytes per second of bandwidth. Raspberry Pi says this adds up to two to three times the performance of a Raspberry Pi four."
+ },
+ {
+  "id": "storage",
+  "say": "Where does your stuff live? On most Pis, the whole operating system sits on a micro S D card. Pull it out, put in another, and it's a different computer. On the Pi five, that P C I express connector adds another option. With an M dot two HAT, you can plug in an N V M E solid state drive, which is much faster than a micro S D card. And the same connector can take an A I accelerator."
+ },
+ {
+  "id": "gpio",
+  "say": "Now the pins. The forty pin G P I O header is the part that makes a Pi different from a laptop. It has power pins, ground pins, and general purpose pins you can control from your code: blink L E Ds, read buttons, talk to sensors over I two C, S P I, and U A R T, and drive motors with P W M. But here's the important rule from the documentation. The G P I O pins run at three point three volts, and they are not five volt tolerant. Put five volts on one, and you can permanently damage the chip."
+ },
+ {
+  "id": "power",
+  "say": "And power. Every Pi needs five point one volts. But the current keeps growing. A Pi Zero uses about one hundred milliamps. A Pi three B, about four hundred. A Pi four B, six hundred. A Pi five, about eight hundred milliamps with nothing plugged in. That's why the Pi five's recommended supply is five amps, twenty seven watts. With a weaker three amp supply, it limits the U S B ports to six hundred milliamps. Compare that with the E S P thirty two sleeping at ten microamps. A Pi doesn't really sleep. It's a computer that stays on."
+ },
+ {
+  "id": "history",
+  "say": "Now, the generations. In twenty twelve, the first Raspberry Pi had a single core at seven hundred megahertz, and as little as two hundred fifty six megabytes of memory. In twenty fourteen, the B plus brought the forty pin header that every Pi still uses. In twenty fifteen, the Pi two went quad core. In twenty sixteen, the Pi three went sixty four bit, and added Wi-Fi and Bluetooth on the board. In twenty eighteen, the three B plus pushed to one point four gigahertz. In twenty nineteen, the Pi four brought U S B three, true gigabit Ethernet, two screens, and up to eight gigabytes. And in twenty twenty three, the Pi five, at two point four gigahertz, with up to sixteen."
+ },
+ {
+  "id": "family",
+  "say": "Raspberry Pi is also a family. The classic boards come as Model B, the full size one with Ethernet and more U S B, and Model A, a smaller, cheaper one. Then there's the Zero line, just sixty five by thirty millimeters. The Zero two W packs a quad core chip, Wi-Fi and Bluetooth onto that tiny board. The W means wireless. The keyboard computers, the four hundred, five hundred, and five hundred plus, hide a whole Pi inside a keyboard. The five hundred plus even has a two hundred fifty six gigabyte S S D inside."
+ },
+ {
+  "id": "family2",
+  "say": "And two more. Compute Modules are a Pi with no big connectors, made to plug into a product. The documentation lists digital signage, thin clients, and process automation. Many have built in eMMC storage instead of a micro S D card. And then there's the Pico. That's not a computer at all. It's a microcontroller, like the E S P thirty two. The R P twenty forty has two Cortex M zero plus cores at one hundred thirty three megahertz and two hundred sixty four kilobytes of memory. The newer R P twenty three fifty lets you choose Arm or risk five cores, with five hundred twenty kilobytes."
+ },
+ {
+  "id": "table",
+  "say": "Here they are side by side. Look at the clock speed, from seven hundred megahertz on the first Pi, to two point four gigahertz on the Pi five. Look at the memory, from two hundred fifty six megabytes to sixteen gigabytes. That's sixty four times more. And look at the power column. More speed costs more current, from one hundred milliamps on the Zero to eight hundred on the Pi five."
+ },
+ {
+  "id": "pick",
+  "say": "So which one should you buy? A desktop to learn Linux and code? The Pi five, or the five hundred if you want it inside a keyboard. A home server, or anything that needs speed? The Pi five. A tiny camera or wearable project? The Zero two W. Building a product to sell? A Compute Module. And if you just need to read sensors and blink lights on a battery? You don't need Linux at all. Use a Pico, or an E S P thirty two."
+ },
+ {
+  "id": "uses",
+  "say": "What do people actually build? The documentation itself mentions digital signage, thin clients, process automation, cameras, and A I accelerators. In practice, that's home servers and network ad blockers, media centers, retro gaming consoles, robots that need a camera and real computing power, security cameras with on device A I, weather dashboards, and a first computer for learning to code."
+ },
+ {
+  "id": "pros",
+  "say": "Let's be fair, and start with the pros. It's a real computer, running full Linux, with a desktop and thousands of free apps. It's fast enough for everyday use, two to three times faster than the Pi four. It has G P I O pins, so your code can touch the real world. There's a model for every job, from the tiny Zero to the Compute Module. The Pi five can boot from a fast N V M E drive. And the documentation is huge and official."
+ },
+ {
+  "id": "cons",
+  "say": "Now the cons. It needs real power. The Pi five wants a five amp supply, and with a weaker one, the U S B ports get limited. It gets warm, which is why the Pi five has a dedicated fan header. The G P I O pins are three point three volts only, and there are no analog inputs, so reading many sensors needs an extra chip. It runs an operating system, so you should shut it down properly, and it can't sleep at microamps like a microcontroller. And on the Pi five, only H E V C video is decoded in hardware. H two six four is done in software, on the C P U."
+ },
+ {
+  "id": "answer",
+  "say": "So, back to the riddle. Why does a two point four gigahertz processor need a helper chip? The helper is called R P one, an I O controller designed by Raspberry Pi. It handles most of the outside world: the U S B ports, Ethernet, the G P I O pins, and the camera and display connectors. It talks to the main chip over a four lane P C I express link. The documentation gives two reasons. First, it moves all that input and output off the expensive main chip, so the processor can focus on computing. And second, thanks to R P one, both U S B three ports can run at full speed at the same time. Two chips, each doing what it's best at."
+ },
+ {
+  "id": "outro",
+  "say": "That's the Raspberry Pi. A full Linux computer the size of a credit card, and a whole family to pick from. In the next videos, we'll build real projects with it, wired up, coded, and tested. Which Raspberry Pi do you own, and what should we build first? Tell me in the comments, and subscribe so you don't miss it."
+ }
+]

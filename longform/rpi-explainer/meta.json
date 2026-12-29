@@ -1,0 +1,21 @@
+{
+ "title": "Raspberry Pi Explained: Every Model (Pi 5, Pi 4, Zero 2 W, Pico) and How It Works",
+ "tags": [
+  "raspberry pi",
+  "raspberry pi explained",
+  "raspberry pi 5",
+  "raspberry pi 4",
+  "raspberry pi zero 2 w",
+  "raspberry pi pico",
+  "raspberry pi for beginners",
+  "which raspberry pi to buy",
+  "raspberry pi models",
+  "raspberry pi gpio",
+  "bcm2712",
+  "rp1",
+  "single board computer",
+  "raspberry pi vs esp32",
+  "compute module 5"
+ ],
+ "description": "What is a Raspberry Pi, what's inside it, and which one should you buy? A fully animated, beginner-friendly guide to the Raspberry Pi: a tour of the Pi 5 board, the BCM2712 chip, storage, the 40 GPIO pins, power, every generation from 2012 to today, the Zero, keyboard computers, Compute Modules and Pico, real use cases, and honest pros and cons.\n\n🧩 Riddle: the Raspberry Pi 5's processor runs four cores at 2.4 GHz, so why does it need a second helper chip? The answer is at the end.\n\n⏱️ Chapters\n0:00 The riddle\n0:21 What this video covers\n0:40 What is a Raspberry Pi?\n1:15 Raspberry Pi 5 board tour\n1:52 Inside the BCM2712 chip\n2:32 microSD, NVMe and the PCIe connector\n2:57 The 40 GPIO pins (3.3 V rule)\n3:30 Power: how much current each Pi needs\n4:06 Every generation: Pi 1 to Pi 5 (2012-2023)\n4:47 Model A vs B, Zero 2 W, Pi 400/500\n5:21 Compute Modules and Pico (RP2040, RP2350)\n6:00 All models side by side\n6:23 Which Raspberry Pi should you buy?\n6:47 Use cases\n7:12 Pros\n7:37 Cons\n8:15 The riddle, answered: the RP1 chip\n8:56 What's next\n\n📌 Key facts (from Raspberry Pi's official documentation)\n✅ Raspberry Pi 5: Broadcom BCM2712, 4 × Arm Cortex-A76 at 2.4 GHz, 512 KB L2 per core + 2 MB shared L3\n✅ VideoCore VII GPU (OpenGL ES 3.1, Vulkan 1.3), two 4K displays at 60 Hz, LPDDR4X up to 16 GB, up to 17 GB/s\n✅ 2–3× the performance of a Raspberry Pi 4 · PCIe 2.0 connector for NVMe SSDs and AI accelerators\n✅ RP1 I/O controller: USB, Ethernet, GPIO, cameras and displays, linked to the main chip over PCIe 2.0 ×4\n✅ GPIO pins run at 3.3 V and are not 5 V tolerant\n✅ Typical bare-board current: Zero 100 mA · Pi 3B 400 mA · Pi 4B 600 mA · Pi 5 800 mA (recommended 5 A, 27 W supply)\n✅ 2012 Pi 1 B: 1 core at 700 MHz → 2023 Pi 5: 4 cores at 2.4 GHz, up to 16 GB\n✅ Pico: RP2040 (2 × Cortex-M0+, 133 MHz, 264 KB SRAM) · RP2350 (Arm Cortex-M33 or RISC-V cores, 520 KB SRAM)\n\n📖 Sources\nRaspberry Pi documentation: https://www.raspberrypi.com/documentation/computers/raspberry-pi.html\nProcessors (BCM2835 to BCM2712): https://www.raspberrypi.com/documentation/computers/processors.html\nRaspberry Pi 5 and other boards: https://www.raspberrypi.com/documentation/computers/sbcs.html\nRP1 I/O controller: https://www.raspberrypi.com/documentation/computers/io-controllers.html\nDocumentation source: https://github.com/raspberrypi/documentation\n\n🎬 Previous video, ESP32 explained: https://www.youtube.com/watch?v=10PPUUMLRiE\n\n💬 Which Raspberry Pi do you own, and what should we build first? Tell me in the comments 👇\n🛠️ Next on the channel: real projects, wired up, coded and tested.\n\n#raspberrypi #raspberrypi5 #linux #iot #electronics #sbc #maker #embedded"
+}
