@@ -1,0 +1,22 @@
+{
+ "title": "ESP32 Explained: Architecture, Every Model (S3, C3, C6, P4), Pros & Cons",
+ "tags": [
+  "esp32",
+  "esp32 explained",
+  "esp32 tutorial",
+  "esp32 for beginners",
+  "esp32 architecture",
+  "esp32 vs esp32-s3",
+  "esp32-c3",
+  "esp32-c6",
+  "esp32-p4",
+  "esp32-h2",
+  "which esp32 to buy",
+  "esp32 deep sleep",
+  "microcontroller",
+  "iot",
+  "espressif",
+  "embedded systems"
+ ],
+ "description": "What is an ESP32, what's inside it, and which model should you buy? A fully animated, beginner-friendly guide to the ESP32: the system-on-a-chip architecture, flash and cache, peripherals, power modes, every model in the family (ESP32, S2, S3, C2, C3, C6, C5, H2, P4), real use cases, and honest pros and cons.\n\n🧩 Riddle: when the ESP32 is fast asleep, how does it still notice your front door opening? The answer is at the end.\n\n⏱️ Chapters\n0:00 The riddle\n0:22 What this video covers\n0:38 What is an ESP32?\n1:04 Chip, module and dev board\n1:28 Architecture: inside the chip\n2:09 Where your code lives (flash + cache)\n2:35 Pins and peripherals\n3:14 Power modes: 240 mA to 5 µA\n3:39 The ESP32 family: S2, S3, C2, C3, C6, C5\n4:21 ESP32-H2 and ESP32-P4\n4:47 All models side by side\n5:08 Which ESP32 should you buy?\n5:39 Use cases\n6:02 Pros\n6:32 Cons\n7:08 The riddle, answered\n7:41 What's next\n\n📌 Key facts (from Espressif's official datasheets)\n✅ Original ESP32: 2 × Xtensa LX6 cores up to 240 MHz, 448 KB ROM, 520 KB SRAM, 16 KB RTC SRAM\n✅ Wi-Fi 4 (802.11 b/g/n, 2.4 GHz, up to 150 Mbps) + Bluetooth 4.2 Classic and LE\n✅ 34 programmable GPIOs, 12-bit ADC (up to 18 channels), two 8-bit DACs, 10 touch sensors, Ethernet MAC\n✅ Power: Wi-Fi transmit about 240 mA · light sleep 0.8 mA · deep sleep 10 µA · hibernation 5 µA\n✅ ESP32-S3: 2 × Xtensa LX7, 240 MHz, BLE 5, SIMD instructions · ESP32-C3: RISC-V, 160 MHz\n✅ ESP32-C6: Wi-Fi 6 + Thread/Zigbee · ESP32-C5: Wi-Fi 6 on 2.4 and 5 GHz · ESP32-H2: no Wi-Fi, BLE + Thread/Zigbee, 96 MHz\n✅ ESP32-P4: no radio, 2 × RISC-V up to 400 MHz, USB 2.0 High-Speed, Ethernet, MIPI camera and display\n\n📖 Sources\nESP32 datasheet: https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf\nESP32-S3 datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-s3_datasheet_en.pdf\nESP32-C3 datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf\nESP32-C6 datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-c6_datasheet_en.pdf\nESP32-P4 datasheet: https://www.espressif.com/sites/default/files/documentation/esp32-p4_datasheet_en.pdf\nESP-IDF (Espressif's framework): https://github.com/espressif/esp-idf\n(Plus the ESP32-S2, C2/ESP8684, C5 and H2 datasheets from the same site.)\n\n💬 Which ESP32 do you own, and what should we build first? Tell me in the comments 👇\n🛠️ Next on the channel: real ESP32 projects, wired up, coded and tested.\n\n#esp32 #esp32s3 #iot #embedded #microcontroller #electronics #arduino #espressif"
+}

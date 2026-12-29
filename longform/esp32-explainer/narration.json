@@ -1,0 +1,70 @@
+[
+ {
+  "id": "hook",
+  "say": "This chip is smaller than your fingernail. When its Wi-Fi radio is sending, it pulls about two hundred and forty milliamps. But when it sleeps, it drops to just ten microamps. That's twenty four thousand times less. So here's a riddle for you. If the chip is fast asleep, how does it still notice the moment your front door opens? Keep that question in your head. We'll answer it at the end."
+ },
+ {
+  "id": "intro",
+  "say": "Hi, and welcome to Learn Tech by Building. Today: the E S P thirty two. What it is, what's inside it, all the different models, what people build with it, and the honest pros and cons. Every number in this video comes from Espressif's own datasheets."
+ },
+ {
+  "id": "what",
+  "say": "First, what is it? The E S P thirty two is a microcontroller, a tiny computer that runs one program, made by a company called Espressif. But it's more than a plain microcontroller. It's a system on a chip. The processor, the memory, a Wi-Fi radio, a Bluetooth radio, and dozens of input and output pins, all on one piece of silicon. Before chips like this, adding Wi-Fi to a gadget usually meant a second chip, or a whole extra board."
+ },
+ {
+  "id": "board",
+  "say": "You'll rarely touch the bare chip. Usually it sits inside a module, under a small metal shield, next to its flash memory and an antenna. And the module sits on a development board. The board adds a U S B port for power and programming, a regulator that turns five volts into the three point three volts the chip needs, two buttons called boot and enable, and rows of pins you can plug straight into a breadboard."
+ },
+ {
+  "id": "arch",
+  "say": "Now let's open the original E S P thirty two and look at the architecture. In the middle are two processor cores, Ex-tensa L X six, running at up to two hundred and forty megahertz. Next to them, four hundred and forty eight kilobytes of R O M, and five hundred and twenty kilobytes of S R A M. Off to the side is a separate low power area called the R T C domain, with its own tiny co-processor and sixteen kilobytes of memory. Then the radio: Wi-Fi four, which is eight oh two dot eleven b g n, at two point four gigahertz, plus Bluetooth four point two, both classic and low energy. And around all of that, the peripherals, plus hardware that speeds up encryption."
+ },
+ {
+  "id": "memory",
+  "say": "Here's something surprising. Your program doesn't live inside the chip at all. It's stored in an external flash chip, connected over a fast four wire link called quad S P I. A cache copies the parts the processor needs into fast memory, so the code runs as if it were on chip. The S R A M holds your variables and the Wi-Fi buffers. And the two cores share the work. The radio stack can keep busy on one, while your code runs on the other."
+ },
+ {
+  "id": "periph",
+  "say": "Now the pins. The datasheet lists thirty four programmable G P I O pins, and a switchboard called the G P I O matrix lets you route most signals to almost any pin. You get a twelve bit A D C with up to eighteen channels for reading sensors, two eight bit D A Cs for making voltages, and ten touch sensors, so a simple pad of copper becomes a button. Then the classic buses: U A R T, S P I, I two C, and I two S for audio. P W M for dimming L E Ds and driving motors, a C A N compatible controller for cars and machines, and even an Ethernet interface."
+ },
+ {
+  "id": "power",
+  "say": "And now, power, the part that makes the riddle work. Sending Wi-Fi takes about two hundred and forty milliamps. With the radio off and the processor running, it's roughly twenty to sixty eight. In light sleep, under one milliamp. In deep sleep, the main cores switch off completely, and only the R T C domain stays on. Ten microamps. In hibernation, five. Look at this chart. Every step down is a giant leap, so the scale has to jump by ten each line."
+ },
+ {
+  "id": "family",
+  "say": "So far we've talked about one chip. But E S P thirty two is really a family. The original uses Ex-tensa cores. The S two has a single core and adds native U S B, but drops Bluetooth. The S three goes back to two cores, adds Bluetooth five, and special vector instructions for A I and signal processing. Then come the C chips, built on the open risk five design. The C two is the small one, made for simple, high volume products. The C three is a compact all rounder with Wi-Fi and Bluetooth five. The C six brings Wi-Fi six, plus Thread and Zigbee for smart homes. And the C five adds Wi-Fi six on five gigahertz as well."
+ },
+ {
+  "id": "family2",
+  "say": "Two models break the pattern. The H two has no Wi-Fi at all. It's built for battery powered sensors that talk Bluetooth low energy, Thread, or Zigbee. And the P four has no radio either. Instead, it's the powerhouse: two risk five cores at up to four hundred megahertz, high speed U S B, Ethernet, and M I P I connectors for cameras and displays. When it needs Wi-Fi, Espressif pairs it with a C five or a C six."
+ },
+ {
+  "id": "table",
+  "say": "Here they are side by side. Look at the clock speeds, from ninety six megahertz on the H two to four hundred on the P four. Look at the cores: Ex-tensa on the original and the S chips, risk five on everything newer. And look at the radios. Only the original E S P thirty two has classic Bluetooth, the kind many wireless speakers use."
+ },
+ {
+  "id": "pick",
+  "say": "So which one should you buy? Here's a simple way to choose. Just learning, and want the most tutorials? The original E S P thirty two or the S three. Camera, voice, or a bit of A I? The S three. A cheap Wi-Fi sensor? The C three, or the C two. A smart home device on Thread or Zigbee? The C six, or the H two if it runs on a battery. Need five gigahertz Wi-Fi? The C five. And a touch screen or a camera that needs real horsepower? The P four."
+ },
+ {
+  "id": "uses",
+  "say": "What do people actually build? Espressif's own datasheet lists the areas: smart homes, industrial automation, health care, smart agriculture, audio devices, cameras for video streaming, speech and image recognition, service robots, and low power data loggers. In practice, that's smart plugs and lights, weather stations, plant monitors, door alarms, robot controllers, and Wi-Fi cameras."
+ },
+ {
+  "id": "pros",
+  "say": "Let's be fair, and start with the pros. Wi-Fi and Bluetooth are built in, no extra chips. It's fast for a microcontroller, up to two hundred and forty megahertz on two cores. The deep sleep is tiny, so batteries can last a long time. There's hardware for security, like encryption, secure boot and flash encryption. There's a huge choice of models for every job. And you can program it in many ways: Espressif's own framework, Arduino, MicroPython, and even Rust."
+ },
+ {
+  "id": "cons",
+  "say": "Now the cons. The radio is hungry. Those two hundred and forty milliamp peaks can reset a board with a weak power supply. It runs on three point three volts, and the datasheet's absolute limit is three point six, so five volt sensors need a level shifter. Some pins are tricky. Five are strapping pins that decide how the chip boots, and six can only be inputs. The A D C needs calibration if you want accurate readings. Most models only do two point four gigahertz Wi-Fi. And it's a microcontroller, not a Raspberry Pi. It won't run a desktop operating system."
+ },
+ {
+  "id": "answer",
+  "say": "So, back to the riddle. How does a sleeping chip notice your door opening? Because it never fully sleeps. In deep sleep, the big cores are off, but the R T C domain stays awake: its tiny co-processor, its timer, and a few special pins. The datasheet says it plainly. The co-processor can check sensors while the chip sleeps, and wake the main cores on an external event or a timer. The door opens, a pin changes, and in a moment the chip is awake, on Wi-Fi, and sending you a message. Then it goes straight back to sleep."
+ },
+ {
+  "id": "outro",
+  "say": "That's the E S P thirty two. A tiny, cheap, power sipping chip with Wi-Fi, Bluetooth, and a whole family to pick from. In the next videos, we'll build real projects with it, wired up, coded, and tested. Which model do you own, and what should we build first? Tell me in the comments, and subscribe so you don't miss it."
+ }
+]
