@@ -38,6 +38,7 @@ THEMES = {
     "ocean":  dict(A=(40, 200, 255), A2=(120, 110, 255), b1=(5, 50, 85),  b2=(30, 20, 80), b3=(0, 45, 55)),
     "matrix": dict(A=(60, 235, 130), A2=(40, 170, 255),  b1=(5, 60, 30),  b2=(5, 30, 60),  b3=(20, 50, 20)),
     "neon":   dict(A=(255, 70, 190), A2=(140, 100, 255), b1=(80, 10, 60), b2=(30, 15, 90), b3=(70, 10, 30)),
+    "pyrust": dict(A=(255, 212, 59), A2=(75, 139, 190), b1=(10, 30, 60), b2=(40, 34, 6), b3=(8, 24, 44)),
     "gold":   dict(A=(255, 190, 40), A2=(255, 110, 60),  b1=(80, 55, 5),  b2=(60, 20, 10), b3=(50, 35, 0)),
     # brown and beige (owner, Dec 22): warm dark-brown ground and panels instead of blue-black
     "rattle": dict(A=(214, 150, 86), A2=(236, 214, 178), b1=(70, 40, 20), b2=(50, 32, 20), b3=(60, 36, 18),
@@ -101,6 +102,7 @@ def sc_visual(d, t, s, dur):
     if s.get("heading"):
         a, dy = appear(t, 0.0); y = cblock(d, 290, s["heading"], B, 80, WHITE, a, dy, maxlines=2)
         if s.get("sub"): a, dy = appear(t, 0.3); cblock(d, y + 5, s["sub"], R, 44, DIM, a, dy, maxlines=2)
+    if s.get("steps") and "_times" not in s: s["_times"] = step_times(s, dur)  # voice-synced events for animated visuals
     VIS.VISUALS[s["visual"]](d, t, dur, s)
     if s.get("caption"):
         a, dy = appear(t, dur * 0.62); cblock(d, 1365, s["caption"], B, 56, RUST, a, dy, maxlines=1)
@@ -463,7 +465,7 @@ def render(idx):
     layer = Image.new("RGB", (W, H)); sc = SCENES[si]
     if CLEAN:
         # finished state of the scene; code scenes keep real time so the explained line is highlighted with the voice
-        TYPES[sc["type"]](ImageDraw.Draw(layer), t if sc["type"] == "code" else max(dur - 0.05, 0.0), sc, dur)
+        TYPES[sc["type"]](ImageDraw.Draw(layer), t if sc["type"] == "code" or sc.get("animate") else max(dur - 0.05, 0.0), sc, dur)
         if MASCOT and sc["type"] not in HERO:  # the mascot teaches from a board: content scales to fit it
             out = out + CLOUD_ARR + np.asarray(into_cloud(layer, si, dur), np.float32) + hud(T)
         else: out = out + np.asarray(layer, np.float32) + hud(T)

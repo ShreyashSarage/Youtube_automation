@@ -438,5 +438,55 @@ def pipeline(d, t, dur, s):
                 ph = (t * 1.5 + q / 5) % 1.0; py = y + 95 + ph * (gap - 100)
                 d.ellipse((140 - 6, py - 6, 140 + 6, py + 6), fill=C("A", 1 - ph))
 
-VISUALS = dict(vars=vars, flow=flow, pipeline=pipeline, containers=containers, race=race, gauge=gauge, ownership=ownership, shield=shield,
+# ------------------------------------------------------------------ scan (array walk + hash map, synced to the voice)
+def scan(d, t, dur, s):
+    """Animated array walk with a lookup map. cells, target, map (label), events [{at, ptr|need|look+ok|add[k,v]|found[j,i]}].
+    Event times come from render (s["_times"], when each 'at' phrase is spoken)."""
+    cells = [str(c) for c in s.get("cells", [2, 7, 11, 15])][:6]; n = len(cells)
+    ev = s.get("steps", []); times = s.get("_times") or [0.6 + k * (dur - 1.2) / max(1, len(ev)) for k in range(len(ev))]
+    cw, gap = 170, 26; x0 = W / 2 - (n * cw + (n - 1) * gap) / 2; cy = 760
+    done = [(e, tt) for e, tt in zip(ev, times) if t >= tt]
+    # pointer position: eased between ptr events
+    ptrs = [(e["ptr"], tt) for e, tt in zip(ev, times) if "ptr" in e]; px = None; pa = 0.0
+    for k, (i, tt) in enumerate(ptrs):
+        if t >= tt:
+            prev = ptrs[k - 1][0] if k else i; f = inout((t - tt) / 0.45)
+            px = x0 + (prev + (i - prev) * f) * (cw + gap) + cw / 2; pa = ease((t - tt) / 0.3) if k == 0 else 1.0
+    found = next((e["found"] for e, _ in done if "found" in e), None); ft = next((tt for e, tt in done if "found" in e), 0)
+    tg = s.get("target")
+    if tg is not None: text_c(d, W / 2, cy - 290, f"target = {tg}", B(60), C("WH"))
+    for i, c in enumerate(cells):
+        x = x0 + i * (cw + gap); hit = found and i in found
+        fp = ease((t - ft) / 0.4) if hit else 0
+        col = mix((60, 220, 120), 1) if hit else C("A2", 0.9)
+        d.rounded_rectangle((x, cy - 85, x + cw, cy + 85), 26, fill=mix((30, 38, 52), 1) if not hit else mix((20, 70, 40), fp + 0.01), outline=col, width=5)
+        text_c(d, x + cw / 2, cy - 40, c, B(74), C("WH"))
+        text_c(d, x + cw / 2, cy + 100, f"i={i}", MB(34), C("DIM"))
+        if hit: ring(d, x + cw / 2, cy, 95 + 40 * clamp((t - ft) / 0.5), mix((60, 220, 120), 1 - clamp((t - ft) / 0.5)), 6)
+    if px is not None:  # arrow pointer above the current cell
+        y = cy - 120; d.polygon([(px - 34, y - 50), (px + 34, y - 50), (px, y)], fill=C("A", pa))
+    # current step text: the latest need / look line
+    need = next((e for e, _ in reversed(done) if "need" in e), None); look = next((e for e, _ in reversed(done) if "look" in e), None)
+    lastp = max([tt for e, tt in done if "ptr" in e], default=-1)
+    nt = next((tt for e, tt in reversed(done) if "need" in e), 0); lt = next((tt for e, tt in reversed(done) if "look" in e), 0)
+    if need and nt >= lastp:
+        a = ease((t - nt) / 0.35); text_c(d, W / 2, 940 + 20 * (1 - a), need["need"], B(64), C("A", a))
+    if look and lt >= lastp:
+        a = ease((t - lt) / 0.35); ok = look.get("ok"); col = (60, 220, 120) if ok else (255, 90, 90)
+        text_c(d, W / 2, 1035 + 20 * (1 - a), look["look"] + ("   ✓ yes" if ok else "   ✗ no"), B(54), mix(col, a))
+    # the map
+    mx0, mx1, my = 190, W - 190, 1150
+    d.rounded_rectangle((mx0, my, mx1, my + 300), 28, fill=C("PANEL"), outline=C("DIM", 0.6), width=3)
+    d.text((mx0 + 34, my + 22), s.get("map", "seen  (number → index)"), font=MB(38), fill=C("DIM"))
+    adds = [(e["add"], tt) for e, tt in done if "add" in e]
+    for k, ((key, val), tt) in enumerate(adds[:3]):
+        a = backout((t - tt) / 0.45); y = my + 100 + k * 64; x = mx0 + 60 + 40 * (1 - clamp(a))
+        d.text((x, y), f"{key}  →  {val}", font=MB(int(50 * (0.6 + 0.4 * clamp(a)))), fill=C("WH", clamp(a * 1.4)))
+    if found:
+        a = backout((t - ft) / 0.5); lab = s.get("answer", f"answer: ({found[0]}, {found[1]})"); f = B(int(64 * (0.6 + 0.4 * clamp(a))))
+        tw = d.textlength(lab, font=f); y = 1500
+        d.rounded_rectangle((W / 2 - tw / 2 - 40, y - 12, W / 2 + tw / 2 + 40, y + 86), 44, fill=mix((20, 70, 40), clamp(a)), outline=mix((60, 220, 120), clamp(a)), width=4)
+        text_c(d, W / 2, y + 4, lab, f, mix((235, 255, 240), clamp(a)))
+
+VISUALS = dict(scan=scan, vars=vars, flow=flow, pipeline=pipeline, containers=containers, race=race, gauge=gauge, ownership=ownership, shield=shield,
                lanes=lanes, compiler=compiler, network=network, layers=layers, tree=tree)
