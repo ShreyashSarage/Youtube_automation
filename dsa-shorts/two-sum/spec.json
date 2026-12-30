@@ -1,0 +1,252 @@
+{
+ "topic": "Two Sum (hash map, one pass)",
+ "theme": "ocean",
+ "style": "clean",
+ "mascot": "fox",
+ "voice": "af_heart",
+ "voice_fx": "fox",
+ "speed": 1.05,
+ "brand": "PYTHON  ·  RUST",
+ "crate": "two_sum",
+ "sources": [
+  "https://docs.python.org/3/library/stdtypes.html#mapping-types-dict",
+  "https://doc.rust-lang.org/std/collections/struct.HashMap.html"
+ ],
+ "thumbnail": {
+  "lines": [
+   "TWO SUM",
+   "IN ONE PASS"
+  ],
+  "visual": "vars",
+  "tag": "PYTHON + RUST",
+  "series": "ONE PROBLEM  ·  TWO LANGUAGES",
+  "params": {
+   "items": [
+    {
+     "name": "x = 2",
+     "value": "need 7: save 2",
+     "plain": true
+    },
+    {
+     "name": "x = 7",
+     "value": "need 2: found!",
+     "plain": true
+    }
+   ]
+  }
+ },
+ "youtube": {
+  "title": "Two Sum in Python and Rust (One-Pass Hash Map Trick) 🐍🦀 #Shorts",
+  "description": "Two Sum in Python and Rust: find the two numbers that add up to a target in ONE pass with a hash map, O(n) instead of checking every pair.\n\n📌 In this short:\n✅ Why checking every pair is slow (O(n²))\n✅ The one-pass trick: remember what you've seen, look up the partner you need\n✅ The same solution in Python (dict) and Rust (HashMap + Option)\n\n💻 Python:\ndef two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return seen[need], i\n        seen[x] = i\n\n🦀 Rust:\nfn two_sum(nums: &[i32], target: i32) → Option‹(usize, usize)›\n(same loop with HashMap, seen.get and seen.insert, None if no pair)\n\n⏱️ Both: O(n) time, O(n) extra space\n\n📖 Python dict: https://docs.python.org/3/library/stdtypes.html#mapping-types-dict\n📖 Rust HashMap: https://doc.rust-lang.org/std/collections/struct.HashMap.html\n\nFollow for a new coding problem every day, solved in Python and Rust 🐍🦀\n💬 Which version reads better to you? Tell me in the comments 👇\n\n#python #rust #rustlang #coding #programming #leetcode #dsa #codinginterview #algorithms #learntocode #shorts",
+  "tags": [
+   "two sum",
+   "two sum python",
+   "two sum rust",
+   "python",
+   "rust",
+   "rust programming",
+   "hash map",
+   "coding interview",
+   "dsa",
+   "algorithms",
+   "leetcode",
+   "python vs rust",
+   "coding problems",
+   "programming"
+  ]
+ },
+ "scenes": [
+  {
+   "type": "hook",
+   "visual": "vars",
+   "top": "Python vs Rust",
+   "big": "Two Sum",
+   "sub": [
+    "[2, 7, 11, 15] → 9"
+   ],
+   "items": [
+    {
+     "name": "nums",
+     "value": "[2, 7, 11, 15]",
+     "plain": true
+    },
+    {
+     "name": "target",
+     "value": "9",
+     "plain": true
+    }
+   ],
+   "say": "Two numbers that add to nine. Checking every pair is slow. One pass is enough."
+  },
+  {
+   "type": "visual",
+   "visual": "race",
+   "heading": "Pairs vs one pass",
+   "sub": "checks for 10,000 numbers",
+   "lanes": [
+    {
+     "label": "One pass",
+     "value": 10000
+    },
+    {
+     "label": "Every pair",
+     "value": 49995000
+    }
+   ],
+   "say": "Checking every pair of ten thousand numbers is almost fifty million checks. One pass: ten thousand.",
+   "captions": "Every pair of 10,000 numbers: almost 50 million checks. One pass: 10,000."
+  },
+  {
+   "type": "visual",
+   "visual": "vars",
+   "heading": "The trick",
+   "sub": "ask: which partner do I need?",
+   "items": [
+    {
+     "name": "x = 2",
+     "value": "need 7: save 2",
+     "plain": true
+    },
+    {
+     "name": "x = 7",
+     "value": "need 2: found!",
+     "plain": true
+    }
+   ],
+   "say": "For each number, ask which partner you need. Two needs seven: not seen, so remember two. Seven needs two: seen. Done."
+  },
+  {
+   "type": "code",
+   "lang": "python",
+   "heading": "Python",
+   "sub": "dict: number → index",
+   "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return seen[need], i\n        seen[x] = i\n\nprint(two_sum([2, 7, 11, 15], 9))",
+   "expect": "(0, 1)",
+   "steps": [
+    {
+     "lines": [
+      2
+     ],
+     "note": "seen: number → index",
+     "at": "seen maps"
+    },
+    {
+     "lines": [
+      3
+     ],
+     "note": "index and value",
+     "at": "Enumerate gives"
+    },
+    {
+     "lines": [
+      4
+     ],
+     "note": "the partner we need",
+     "at": "Need is target"
+    },
+    {
+     "lines": [
+      5,
+      6
+     ],
+     "note": "found it: return both",
+     "at": "If need is in seen"
+    },
+    {
+     "lines": [
+      7
+     ],
+     "note": "remember x for later",
+     "at": "Otherwise, store"
+    }
+   ],
+   "say": "In Python, seen maps number to index. Enumerate gives index and value. Need is target minus x. If need is in seen, return both indexes. Otherwise, store x."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 3,
+   "say": "Run it: zero and one, because two plus seven is nine.",
+   "captions": "Run it: (0, 1), because 2 + 7 = 9."
+  },
+  {
+   "type": "code",
+   "heading": "Rust",
+   "sub": "inside fn two_sum(nums, target)",
+   "code": "let mut seen = HashMap::new();\nfor (i, &x) in nums.iter()\n    .enumerate() {\n    let need = target - x;\n    if let Some(&j) =\n        seen.get(&need) {\n        return Some((j, i));\n    }\n    seen.insert(x, i);\n}\nNone",
+   "check": "use std::collections::HashMap;\n\nfn two_sum(nums: &[i32], target: i32) -> Option<(usize, usize)> {\n    let mut seen = HashMap::new();\n    for (i, &x) in nums.iter()\n        .enumerate() {\n        let need = target - x;\n        if let Some(&j) =\n            seen.get(&need) {\n            return Some((j, i));\n        }\n        seen.insert(x, i);\n    }\n    None\n}\n\nfn main() {\n    println!(\"{:?}\", two_sum(&[2, 7, 11, 15], 9));\n}\n",
+   "steps": [
+    {
+     "lines": [
+      1
+     ],
+     "note": "HashMap: number → index",
+     "at": "with a HashMap"
+    },
+    {
+     "lines": [
+      2,
+      3
+     ],
+     "note": "index and value",
+     "at": "Enumerate gives"
+    },
+    {
+     "lines": [
+      5,
+      6,
+      7
+     ],
+     "note": "get → Option",
+     "at": "seen dot get"
+    },
+    {
+     "lines": [
+      9
+     ],
+     "note": "remember x",
+     "at": "Otherwise insert"
+    },
+    {
+     "lines": [
+      11
+     ],
+     "note": "no pair: None",
+     "at": "No pair"
+    }
+   ],
+   "say": "Rust, same idea with a HashMap. Enumerate gives index and value. seen dot get returns an Option, so if let Some catches a match. Otherwise insert. No pair? Return None.",
+   "captions": "Rust, same idea with a HashMap. Enumerate gives index and value. seen.get returns an Option, so if let Some catches a match. Otherwise insert. No pair? Return None."
+  },
+  {
+   "type": "run",
+   "heading": "Run it",
+   "from_code": 5,
+   "quiet": true,
+   "say": "Rust prints Some zero one. The Option makes you handle the not found case.",
+   "captions": "Rust prints Some((0, 1)). The Option makes you handle the not-found case."
+  },
+  {
+   "type": "bullets",
+   "heading": "Python vs Rust",
+   "items": [
+    "Both: O(n) time and space",
+    "dict ↔ HashMap",
+    "Python: None if no pair",
+    "Rust: Option in the type"
+   ],
+   "say": "Both are O of n time and space. Python quietly returns None. Rust puts not found right in the type.",
+   "captions": "Both are O(n) time and space. Python quietly returns None. Rust puts not-found right in the type."
+  },
+  {
+   "type": "cta",
+   "heading": "Your turn",
+   "question": [
+    "Python or Rust:",
+    "which reads better?"
+   ],
+   "sub": "Answer in the comments",
+   "say": "Python or Rust, which one reads better to you? Tell me in the comments, and follow for a new problem every day."
+  }
+ ]
+}
