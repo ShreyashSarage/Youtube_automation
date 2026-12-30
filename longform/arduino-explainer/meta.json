@@ -1,0 +1,24 @@
+{
+ "title": "Arduino Explained: Every Board (UNO R4, Nano, Mega, GIGA, UNO Q) and How It Works",
+ "tags": [
+  "arduino",
+  "arduino uno",
+  "arduino explained",
+  "arduino uno r4",
+  "arduino nano",
+  "arduino mega",
+  "arduino giga",
+  "arduino uno q",
+  "arduino boards",
+  "which arduino to buy",
+  "arduino for beginners",
+  "microcontroller",
+  "atmega328p",
+  "nano esp32",
+  "electronics for beginners",
+  "iot",
+  "embedded systems",
+  "arduino tutorial"
+ ],
+ "description": "Arduino explained from zero: what an Arduino is, a tour of the UNO R3 board, the ATmega328P brain, digital and analog pins, PWM, sketches with setup() and loop(), and every major board family: UNO R3, UNO R4 Minima, UNO R4 WiFi, UNO Q, Nano, Nano ESP32, Mega 2560, GIGA R1 WiFi, Portenta, Nicla and Opta. Plus which one to buy, what people build, and honest pros and cons.\n\n🧩 The riddle: turn a knob from 0 to 5 volts and the UNO reads 0 to 1023. Why 1023? The answer is at the end.\n\n⏱️ Chapters\n0:00 The 1023 riddle\n0:21 What's in this video\n0:41 What is Arduino?\n1:14 Tour of the UNO R3\n1:51 The brain: ATmega328P and memory\n2:20 Digital, analog, PWM, UART, SPI, I2C\n2:59 Sketches, setup and loop, the IDE\n3:31 UNO R4 Minima, R4 WiFi, UNO Q\n4:08 The Nano family\n4:44 Mega 2560, GIGA R1 and Arduino Pro\n5:16 All boards side by side\n5:36 Which Arduino should you buy?\n5:59 What people build\n6:23 Pros\n6:51 Cons\n7:24 Riddle answer: why 1023?\n8:03 What's next\n\n📋 Key specs (from Arduino's official tech specs)\n✅ UNO R3: ATmega328P, 16 MHz, 32 KB flash, 2 KB SRAM, 1 KB EEPROM, 14 digital pins (6 PWM), 6 analog inputs, 5 V\n✅ UNO R4 Minima: Renesas RA4M1 (Arm Cortex-M4), 48 MHz, 256 KB flash, 32 KB RAM, USB-C, DAC, CAN, up to 14-bit ADC\n✅ UNO R4 WiFi: RA4M1 + ESP32-S3 for Wi-Fi and Bluetooth\n✅ UNO Q: Qualcomm QRB2210 (4 × Cortex-A53, Debian Linux) + STM32U585 microcontroller\n✅ Nano: 45 × 18 mm · Nano Every: ATmega4809, 20 MHz · Nano ESP32: ESP32-S3, 240 MHz · Nano 33 BLE Sense Rev2: nRF52840, 64 MHz\n✅ Mega 2560: 54 digital pins, 16 analog inputs, 8 KB SRAM\n✅ GIGA R1 WiFi: STM32H747 dual core (480 MHz + 240 MHz), 1 MB RAM, 76 digital pins, 3.3 V\n\n📖 Sources\nGetting Started with Arduino: https://docs.arduino.cc/learn/starting-guide/getting-started-arduino/\nUNO R3: https://docs.arduino.cc/hardware/uno-rev3/\nUNO R4 Minima: https://docs.arduino.cc/hardware/uno-r4-minima/\nUNO R4 Minima ADC resolution: https://docs.arduino.cc/tutorials/uno-r4-minima/adc-resolution/\nUNO Q: https://docs.arduino.cc/hardware/uno-q/\nMega 2560: https://docs.arduino.cc/hardware/mega-2560/\nGIGA R1 WiFi: https://docs.arduino.cc/hardware/giga-r1-wifi/\nAll boards: https://docs.arduino.cc/hardware/\nDocumentation source: https://github.com/arduino/docs-content\n\n🎬 Also on the channel\nESP32 explained: https://www.youtube.com/watch?v=10PPUUMLRiE\n\n💬 Which Arduino do you own, and what should we build first? Tell me in the comments 👇\n🛠️ Next on the channel: real projects, wired up, coded and tested.\n\n#arduino #arduinouno #electronics #microcontroller #iot #maker #embedded #stem"
+}

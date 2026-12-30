@@ -1,0 +1,70 @@
+[
+ {
+  "id": "hook",
+  "say": "Connect a knob to an Arduino UNO. Turn it all the way down, and the board reads zero. Turn it all the way up, to five volts, and it reads one thousand and twenty three. Not one thousand. Not five thousand. One thousand and twenty three. So here's a riddle. Where does that strange number come from? Keep it in your head. We'll answer it at the end."
+ },
+ {
+  "id": "intro",
+  "say": "Hi, and welcome to Learn Tech by Building. Today: Arduino. What it is, what's on the board, how you program it, the different families of boards, from the classic UNO to the Nano, the Mega, and the pro boards, what people build with it, and the honest pros and cons. Every number in this video comes from Arduino's official documentation."
+ },
+ {
+  "id": "what",
+  "say": "First, what is Arduino? It's not just one board. Since it started in two thousand five, Arduino has been a whole platform: boards, free software to program them, and a simple programming language based on C plus plus. Arduino has released hundreds of board designs. At the heart of each one is a microcontroller, a tiny computer that runs one program. Plug it in, and that program starts straight away. No operating system, no desktop. That makes it a cousin of the E S P thirty two, and very different from a Raspberry Pi."
+ },
+ {
+  "id": "board",
+  "say": "Let's look at the classic, the Arduino UNO R three. It's about sixty nine by fifty three millimeters. In the middle is the microcontroller, the brain. On one edge, a U S B port to connect it to your computer, and next to it, a second chip that translates U S B into serial, so your computer can program the board. A barrel jack takes seven to twelve volts. Along the top, fourteen digital pins, six of them with P W M. Along the bottom, six analog input pins, plus five volt, three point three volt, ground, and V in pins. And pin thirteen has a built in L E D."
+ },
+ {
+  "id": "brain",
+  "say": "The brain of the UNO R three is an A T mega three twenty eight P, running at sixteen megahertz. It has thirty two kilobytes of flash memory, where your program lives, and it stays there when the power goes off. Two kilobytes of S R A M, for your variables, which reset when the power goes off. And one kilobyte of E E PROM for small settings you want to keep. Two kilobytes is about two thousand characters of text. And yet, it's enough to run thousands of projects."
+ },
+ {
+  "id": "signals",
+  "say": "So how does it talk to the world? With signals. A digital pin is either high or low, one or zero. That's how you read a button or switch on an L E D. An analog input pin measures a voltage between zero and five volts, and turns it into a number. To fake an analog output, the board uses P W M, switching a pin on and off very fast, with a value from zero to two hundred and fifty five. To talk to other chips, it uses serial protocols: U A R T, S P I, and I two C. One more number to remember: each pin on the UNO R three can supply about twenty milliamps. Enough for an L E D, not for a motor."
+ },
+ {
+  "id": "software",
+  "say": "Now the software. An Arduino program is called a sketch. Every sketch has two parts. Setup runs once, when the board powers on. Loop runs over and over, forever, often thousands of times a second. You write the sketch in the free Arduino I D E, press upload, and it travels over U S B into the flash memory. Need a sensor or a display? There are thousands of libraries, all open source and free, so one line can read a sensor. And the serial monitor lets your board send messages back to your computer."
+ },
+ {
+  "id": "uno",
+  "say": "The UNO itself has grown up. The UNO R four Minima keeps the same shape, but swaps the brain for a Renesas chip with an Arm Cortex M four core at forty eight megahertz. That's thirty two kilobytes of RAM, sixteen times more, plus U S B C, a real analog output, and CAN bus. The UNO R four WiFi adds an E S P thirty two S three for Wi-Fi and Bluetooth. And the newest, the UNO Q, released in twenty twenty five, puts two brains on one board: a quad core processor running Debian Linux, next to a microcontroller for real time control."
+ },
+ {
+  "id": "nano",
+  "say": "Next, the Nano family, just forty five by eighteen millimeters, built to plug straight into a breadboard. The original Nano has the same chip as the UNO. The Nano Every steps up to twenty megahertz. The Nano thirty three B L E Sense has Bluetooth and built in sensors. The Nano E S P thirty two brings Wi-Fi and Bluetooth with an E S P thirty two S three at up to two hundred and forty megahertz. The Nano R four uses the same chip as the UNO R four. And the Nano Matter speaks Matter and Zigbee, two popular smart home standards."
+ },
+ {
+  "id": "big",
+  "say": "Need more pins? The Mega twenty five sixty has fifty four digital pins and sixteen analog inputs, with eight kilobytes of S R A M. The Giga R one WiFi is the powerhouse: a dual core chip running at four hundred and eighty and two hundred and forty megahertz, with one megabyte of RAM and seventy six digital pins. And for industry, the Pro family: the Portenta boards for professional products, the tiny Nicla boards for vision and sensing, and Opta, a programmable logic controller for factories."
+ },
+ {
+  "id": "table",
+  "say": "Here they are side by side. Look at the clock speed, from sixteen megahertz on the UNO R three, to four hundred and eighty on the Giga. Look at the memory, from two kilobytes to one megabyte. And look at the voltage column. Some boards run at five volts, and some at three point three. That difference matters, as you'll see in the cons."
+ },
+ {
+  "id": "pick",
+  "say": "So which one should you buy? Just starting out? The UNO R four Minima, or the classic UNO, because almost every tutorial is written for it. Want Wi-Fi? The UNO R four WiFi or the Nano E S P thirty two. A small project on a breadboard? A Nano. Lots of pins, for a big robot or a lighting rig? The Mega or the Giga. And if you need Linux as well? The UNO Q."
+ },
+ {
+  "id": "uses",
+  "say": "What do people build with it? The documentation's own examples start simple: blink an L E D, read a button, read a sensor, drive a motor. Add a radio, and it joins the Internet of Things, over Wi-Fi, Bluetooth, LoRa, or cellular. In practice, that's plant watering systems, weather stations, line following robots, smart lights, door alarms, M I D I music controllers, and science experiments in classrooms."
+ },
+ {
+  "id": "pros",
+  "say": "Let's be fair, and start with the pros. It's the easiest way into electronics. The software is free, and the libraries are open source. It starts instantly, with no operating system to boot or shut down. Its pins are simple to use, with analog inputs built in. The classic UNO's five volt pins work with lots of older sensors and modules. There's a board for every size of project. And the community is enormous, so almost every question already has an answer."
+ },
+ {
+  "id": "cons",
+  "say": "Now the cons. The classic boards are small. Two kilobytes of S R A M fills up fast. Sixteen megahertz is slow for audio, video, or heavy math. The UNO R three has no Wi-Fi or Bluetooth. Each pin gives only about twenty milliamps, and on the UNO R four just eight, so motors and strips of lights need a driver. And watch the voltage. Many newer boards run their pins at three point three volts, not five. So before you connect a five volt sensor, check the board's I O voltage in its documentation."
+ },
+ {
+  "id": "answer",
+  "say": "So, back to the riddle. Why one thousand and twenty three? Because the UNO's analog input has a ten bit resolution. Ten bits is like ten tiny switches, each on or off. Ten switches give two to the power of ten combinations: one thousand and twenty four. Count them from zero, and the biggest number is one thousand and twenty three. So zero to five volts is cut into one thousand and twenty four steps, about five millivolts each. And here's the twist. The UNO R four can read with up to fourteen bits. That's sixteen thousand three hundred and eighty four steps, sixteen times finer. Same knob, much more detail."
+ },
+ {
+  "id": "outro",
+  "say": "That's Arduino. A tiny board that runs one program, and a whole family to pick from. In the next videos, we'll build real projects with it, wired up, coded, and tested. Which Arduino do you own, and what should we build first? Tell me in the comments, and subscribe so you don't miss it."
+ }
+]
