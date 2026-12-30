@@ -280,7 +280,7 @@ def sc_code(d, t, s, dur):
     note = cur.get("note") if cur else s.get("caption")
     if note:
         a2 = 1.0 if cur else appear(t, dur * 0.7)[0]
-        ny = min(top + hgt + 50, 1380)
+        ny = top + hgt + 50 if MASCOT else min(top + hgt + 50, 1380)  # on the board the scene is scaled to fit, so never cover the code
         lines_, f2, sz = wrap(d, note, B, 54, W - 200, 1, 34); tw = d.textlength(lines_[0], font=f2)
         d.rounded_rectangle((W / 2 - tw / 2 - 30, ny - 14, W / 2 + tw / 2 + 30, ny + sz + 18), 26, fill=mix(NOTE_BG, a2), outline=mix(RUST, a2), width=3)
         ctext(d, ny, lines_[0], f2, RUST, a2)

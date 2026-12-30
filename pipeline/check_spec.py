@@ -25,7 +25,8 @@ for i, x in enumerate(sc):
         if not x.get(f): errs.append(f"scene {i} ({x['type']}): missing '{f}'")
     if x.get("type") == "code":
         cl = x.get("code", "").rstrip("\n").split("\n")
-        if len(cl) > 12: errs.append(f"scene {i}: code has {len(cl)} lines (max 12)")
+        ml = min(16, x.get("max_lines", 12))  # a full, paste-ready function may need a few more lines
+        if len(cl) > ml: errs.append(f"scene {i}: code has {len(cl)} lines (max {ml})")
         lw = max(len(l) for l in cl) if cl else 0
         if lw > 34: errs.append(f"scene {i}: code line {lw} chars (max 34, phones need big text)")
     if len(x.get("say", "").split()) > 55: errs.append(f"scene {i}: narration over 55 words")
