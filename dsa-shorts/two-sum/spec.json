@@ -58,32 +58,38 @@
  "scenes": [
   {
    "type": "hook",
-   "visual": "vars",
+   "visual": "pairs",
    "top": "Python vs Rust",
    "big": "Two Sum",
-   "sub": [
-    "[2, 7, 11, 15] → 9"
+   "sub": [],
+   "say": "Two numbers that add to nine. Checking every pair is slow. One pass is enough.",
+   "animate": true,
+   "cells": [
+    2,
+    7,
+    11,
+    15
    ],
-   "items": [
+   "steps": [
     {
-     "name": "nums",
-     "value": "[2, 7, 11, 15]",
-     "plain": true
+     "at": "Two numbers",
+     "drop": true
     },
     {
-     "name": "target",
-     "value": "9",
-     "plain": true
+     "at": "Checking every pair",
+     "pairs": true
+    },
+    {
+     "at": "One pass",
+     "sweep": true
     }
-   ],
-   "say": "Two numbers that add to nine. Checking every pair is slow. One pass is enough."
+   ]
   },
   {
    "type": "visual",
    "visual": "scan",
    "animate": true,
    "heading": "The one-pass trick",
-   "sub": "remember what you've seen",
    "cells": [
     2,
     7,
