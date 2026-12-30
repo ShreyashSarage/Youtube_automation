@@ -121,6 +121,9 @@ def sc_hook(d, t, s, dur):
         sc = backout((t - 0.5) / 0.5)
         lines, f, sz = wrap(d, big, B, int(140 * (0.7 + 0.3 * sc)), 960, 2)
         for i, l in enumerate(lines): ctext(d, ybig + (1 - sc) * 40 + i * sz * 1.05, l, f, RUST, clamp(sc))
+        if MASCOT and s.get("animate"):  # animated hook: the visual plays below the mascot
+            if s.get("steps") and "_times" not in s: s["_times"] = step_times(s, dur)
+            VIS.VISUALS[s["visual"]](d, t, dur, s); return
         a, dy = appear(t, 1.9); y = 1340
         for l in s.get("sub", [])[:1]: y = cblock(d, y, l, B, 54, WHITE, a, dy, maxlines=1)
         return
@@ -561,7 +564,7 @@ def into_cloud(layer, si, dur):
     if si not in _BBOX:
         sc = SCENES[si]; box = None
         for f in (0.05, 0.3, 0.55, 0.8, 0.99):
-            tmp = Image.new("RGB", (W, H)); TYPES[sc["type"]](ImageDraw.Draw(tmp), dur * f if sc["type"] == "code" else max(dur - 0.05, 0.0), sc, dur)
+            tmp = Image.new("RGB", (W, H)); TYPES[sc["type"]](ImageDraw.Draw(tmp), dur * f if sc["type"] == "code" or sc.get("animate") else max(dur - 0.05, 0.0), sc, dur)
             b = tmp.crop((0, 150, W, H)).getbbox()
             if b: b = (b[0], b[1] + 150, b[2], b[3] + 150); box = b if not box else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
         _BBOX[si] = box or (0, 150, W, 1450)
@@ -586,7 +589,7 @@ def bolt_pose(sc, t):
     return pose, o.get("face", pf[1])
 def burn_bolt(frame, T, sc, t):
     pose, face = bolt_pose(sc, t); i = int(T * FPS); talk = float(TALK[min(i, len(TALK) - 1)])
-    if sc["type"] == "hook": size, y = 470, 665
+    if sc["type"] == "hook": size, y = (380, 640) if sc.get("animate") else (470, 665)
     elif sc["type"] == "cta": size, y = 330, 712
     else: size, y = BOLT_SIZE, BOLT_Y
     img = Image.fromarray(frame)

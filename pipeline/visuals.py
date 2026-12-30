@@ -438,55 +438,123 @@ def pipeline(d, t, dur, s):
                 ph = (t * 1.5 + q / 5) % 1.0; py = y + 95 + ph * (gap - 100)
                 d.ellipse((140 - 6, py - 6, 140 + 6, py + 6), fill=C("A", 1 - ph))
 
-# ------------------------------------------------------------------ scan (array walk + hash map, synced to the voice)
+# ------------------------------------------------------------------ scan (moving blocks, synced to the voice)
+GREEN_ = (60, 220, 120); RED_ = (255, 90, 90)
+def _blk(d, x, y, lab, sz, col, a=1.0, fill=(30, 38, 52), fs=None):
+    if a <= 0.01: return
+    h = sz / 2; d.rounded_rectangle((x - h, y - h, x + h, y + h), int(sz * 0.18), fill=mix(fill, max(a, 0.02)), outline=mix(col, a), width=max(3, int(sz * 0.035)))
+    f = B(fs or int(sz * 0.44)); text_c(d, x, y - f.size * 0.62, lab, f, C("WH", a))
+def _lerp(p, q, f): return (p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f)
+def _arc(p, q, f, h=160):
+    x, y = _lerp(p, q, f); return (x, y - h * 4 * f * (1 - f))
+def _ev_times(s, dur):
+    ev = s.get("steps", []); return ev, (s.get("_times") or [0.6 + k * (dur - 1.2) / max(1, len(ev)) for k in range(len(ev))])
 def scan(d, t, dur, s):
-    """Animated array walk with a lookup map. cells, target, map (label), events [{at, ptr|need|look+ok|add[k,v]|found[j,i]}].
-    Event times come from render (s["_times"], when each 'at' phrase is spoken)."""
-    cells = [str(c) for c in s.get("cells", [2, 7, 11, 15])][:6]; n = len(cells)
-    ev = s.get("steps", []); times = s.get("_times") or [0.6 + k * (dur - 1.2) / max(1, len(ev)) for k in range(len(ev))]
-    cw, gap = 170, 26; x0 = W / 2 - (n * cw + (n - 1) * gap) / 2; cy = 760
-    done = [(e, tt) for e, tt in zip(ev, times) if t >= tt]
-    # pointer position: eased between ptr events
-    ptrs = [(e["ptr"], tt) for e, tt in zip(ev, times) if "ptr" in e]; px = None; pa = 0.0
-    for k, (i, tt) in enumerate(ptrs):
-        if t >= tt:
-            prev = ptrs[k - 1][0] if k else i; f = inout((t - tt) / 0.45)
-            px = x0 + (prev + (i - prev) * f) * (cw + gap) + cw / 2; pa = ease((t - tt) / 0.3) if k == 0 else 1.0
-    found = next((e["found"] for e, _ in done if "found" in e), None); ft = next((tt for e, tt in done if "found" in e), 0)
-    tg = s.get("target")
-    if tg is not None: text_c(d, W / 2, cy - 290, f"target = {tg}", B(60), C("WH"))
+    """Array walk with moving blocks and a lookup map. cells, target, events [{at, ptr|need|look+ok|add[k,v]|found[j,i]}]."""
+    cells = [str(c) for c in s.get("cells", [2, 7, 11, 15])][:5]; n = len(cells); tg = str(s.get("target", ""))
+    ev, times = _ev_times(s, dur); E = list(zip(ev, times))
+    cs, gap = 190, 30; x0 = W / 2 - (n * cs + (n - 1) * gap) / 2 + cs / 2; cy = 690
+    cx = lambda i: x0 + i * (cs + gap)
+    ptrs = [(e["ptr"], tt) for e, tt in E if "ptr" in e]
+    cur, ct = None, -1
+    for i, tt in ptrs:
+        if t >= tt: cur, ct = i, tt
+    fe = next(((e, tt) for e, tt in E if "found" in e), None); ft = fe[1] if fe else 1e9; found = fe[0]["found"] if fe else []
+    text_c(d, W / 2, cy - 275, f"target = {tg}", B(58), C("WH"))
+    # map box
+    mx0, mx1, my0, my1 = 150, W - 150, 1075, 1315
+    d.rounded_rectangle((mx0, my0, mx1, my1), 30, fill=C("PANEL"), outline=C("DIM", 0.6), width=3)
+    d.text((mx0 + 30, my0 + 16), s.get("map", "seen"), font=MB(40), fill=C("DIM"))
+    slot = lambda k: (mx0 + 120 + k * 300, my0 + 140)
+    # array cells (the current one lifts and glows)
     for i, c in enumerate(cells):
-        x = x0 + i * (cw + gap); hit = found and i in found
-        fp = ease((t - ft) / 0.4) if hit else 0
-        col = mix((60, 220, 120), 1) if hit else C("A2", 0.9)
-        d.rounded_rectangle((x, cy - 85, x + cw, cy + 85), 26, fill=mix((30, 38, 52), 1) if not hit else mix((20, 70, 40), fp + 0.01), outline=col, width=5)
-        text_c(d, x + cw / 2, cy - 40, c, B(74), C("WH"))
-        text_c(d, x + cw / 2, cy + 100, f"i={i}", MB(34), C("DIM"))
-        if hit: ring(d, x + cw / 2, cy, 95 + 40 * clamp((t - ft) / 0.5), mix((60, 220, 120), 1 - clamp((t - ft) / 0.5)), 6)
-    if px is not None:  # arrow pointer above the current cell
-        y = cy - 120; d.polygon([(px - 34, y - 50), (px + 34, y - 50), (px, y)], fill=C("A", pa))
-    # current step text: the latest need / look line
-    need = next((e for e, _ in reversed(done) if "need" in e), None); look = next((e for e, _ in reversed(done) if "look" in e), None)
-    lastp = max([tt for e, tt in done if "ptr" in e], default=-1)
-    nt = next((tt for e, tt in reversed(done) if "need" in e), 0); lt = next((tt for e, tt in reversed(done) if "look" in e), 0)
-    if need and nt >= lastp:
-        a = ease((t - nt) / 0.35); text_c(d, W / 2, 940 + 20 * (1 - a), need["need"], B(64), C("A", a))
-    if look and lt >= lastp:
-        a = ease((t - lt) / 0.35); ok = look.get("ok"); col = (60, 220, 120) if ok else (255, 90, 90)
-        text_c(d, W / 2, 1035 + 20 * (1 - a), look["look"] + ("   ✓ yes" if ok else "   ✗ no"), B(54), mix(col, a))
-    # the map
-    mx0, mx1, my = 190, W - 190, 1150
-    d.rounded_rectangle((mx0, my, mx1, my + 300), 28, fill=C("PANEL"), outline=C("DIM", 0.6), width=3)
-    d.text((mx0 + 34, my + 22), s.get("map", "seen  (number → index)"), font=MB(38), fill=C("DIM"))
-    adds = [(e["add"], tt) for e, tt in done if "add" in e]
-    for k, ((key, val), tt) in enumerate(adds[:3]):
-        a = backout((t - tt) / 0.45); y = my + 100 + k * 64; x = mx0 + 60 + 40 * (1 - clamp(a))
-        d.text((x, y), f"{key}  →  {val}", font=MB(int(50 * (0.6 + 0.4 * clamp(a)))), fill=C("WH", clamp(a * 1.4)))
+        lift = 0.0
+        if i == cur: lift = ease((t - ct) / 0.3)
+        else:
+            prev = [tt for j, tt in ptrs if j == i and tt <= ct]
+            if prev: lift = 1 - ease((t - ct) / 0.3)
+        gw = ease((t - ft - 0.6) / 0.4) if i in found else 0
+        bounce = -40 * math.sin(math.pi * clamp((t - ft - 0.6) / 0.45)) if i in found else 0
+        col = GREEN_ if gw > 0.5 else (PAL["A"] if i == cur else PAL["A2"])
+        _blk(d, cx(i), cy - 55 * lift + bounce, c, cs + 14 * lift, col, 1.0, fill=mix((20, 80, 45), gw) if gw > 0 else (30, 38, 52))
+        text_c(d, cx(i), cy + 118, f"i={i}", MB(38), C("DIM"))
+        if gw > 0: ring(d, cx(i), cy, 100 + 70 * clamp((t - ft - 0.6) / 0.6), mix(GREEN_, 1 - clamp((t - ft - 0.6) / 0.6)), 7)
+    if cur is not None:
+        y = cy - 150 - 10 * math.sin(t * 6); px = cx(cur)
+        d.polygon([(px - 30, y - 44), (px + 30, y - 44), (px, y)], fill=C("A", ease((t - ct) / 0.3)))
+    # equation row for the current step: [tg] - [x] = [need]
+    ey = 945; eqx = dict(t=W / 2 - 300, m=W / 2 - 190, x=W / 2 - 80, e=W / 2 + 40, r=W / 2 + 170)
+    ne = next(((e, tt) for e, tt in reversed(E) if "need" in e and ct <= tt <= t), None)
+    le = next(((e, tt) for e, tt in reversed(E) if "look" in e and ct <= tt <= t), None)
+    if ne and cur is not None:
+        e, nt = ne; f = inout((t - nt) / 0.55); xv = cells[cur]; rv = e.get("value") or str(int(tg) - int(xv)) if tg.lstrip("-").isdigit() and xv.lstrip("-").isdigit() else e.get("value", "?")
+        fade = 1 - ease((t - (le[1] + 0.25)) / 0.3) if le and not le[0].get("ok") is None else 1
+        _blk(d, *_lerp((W / 2, cy - 250), (eqx["t"], ey), f), tg, 130, PAL["A2"], f)
+        _blk(d, *_arc((cx(cur), cy - 55), (eqx["x"], ey), f, 120), xv, 130, PAL["A"], 1.0)
+        a2 = ease((t - nt - 0.45) / 0.3); text_c(d, eqx["m"], ey - 40, "−", B(80), C("WH", a2)); text_c(d, eqx["e"], ey - 40, "=", B(80), C("WH", a2))
+        # result block pops, then (on look) flies into the map
+        pr = backout((t - nt - 0.6) / 0.4)
+        if pr > 0:
+            pos = (eqx["r"], ey); sz = 130 * (0.4 + 0.6 * clamp(pr)); col = PAL["A"]; a = 1.0
+            if le:
+                lt = le[1]; ok = le[0].get("ok"); fl = inout((t - lt) / 0.55)
+                adds = [x for x, tt in E if "add" in x and tt <= lt]
+                tgt = slot(next((k for k, x in enumerate(adds) if x["add"][0] == rv), 0)) if ok else ((mx0 + mx1) / 2 + 120, my0 + 150)
+                pos = _arc(pos, (tgt[0], tgt[1] - (0 if ok else 0)), fl, 140)
+                if fl >= 1:
+                    k = clamp((t - lt - 0.55) / 0.6)
+                    if ok: col = GREEN_
+                    else: col = RED_; pos = (pos[0] + 22 * math.sin(k * 30) * (1 - k), pos[1]); a = 1 - ease((t - lt - 1.2) / 0.3)
+                    if not ok: text_c(d, pos[0] + 120, pos[1] - 40, "✗", B(70), mix(RED_, a))
+                    else: text_c(d, pos[0] + 120, pos[1] - 40, "✓", B(70), mix(GREEN_, ease(k * 3)))
+                if ok and t >= ft: a = 1 - ease((t - ft) / 0.3)
+            _blk(d, pos[0], pos[1], rv, sz, col, a)
+    # map entries: a copy of the cell drops into the map
+    adds = [(e, tt) for e, tt in E if "add" in e]
+    for k, (e, tt) in enumerate(adds[:3]):
+        if t < tt: continue
+        key, val = e["add"]; src = next((i for i, c in enumerate(cells) if c == key), 0)
+        f = inout((t - tt) / 0.6); p = _arc((cx(src), cy - 55), slot(k), f, 160)
+        if found and key == cells[found[0]] and t >= ft:  # flies back up to its cell
+            g = inout((t - ft) / 0.6); p = _arc(slot(k), (cx(found[0]), cy), g, 200)
+            if g >= 1: continue
+        lk = next((tt2 for x, tt2 in E if "look" in x and x.get("ok") and tt2 <= t), None)
+        col = GREEN_ if lk is not None and t > lk + 0.55 else PAL["A2"]
+        _blk(d, p[0], p[1], key, 120, col, 1.0)
+        a = ease((t - tt - 0.6) / 0.3); text_c(d, slot(k)[0] + 120, slot(k)[1] - 24, f"→ i={val}", MB(40), C("DIM", a))
     if found:
-        a = backout((t - ft) / 0.5); lab = s.get("answer", f"answer: ({found[0]}, {found[1]})"); f = B(int(64 * (0.6 + 0.4 * clamp(a))))
-        tw = d.textlength(lab, font=f); y = 1500
-        d.rounded_rectangle((W / 2 - tw / 2 - 40, y - 12, W / 2 + tw / 2 + 40, y + 86), 44, fill=mix((20, 70, 40), clamp(a)), outline=mix((60, 220, 120), clamp(a)), width=4)
-        text_c(d, W / 2, y + 4, lab, f, mix((235, 255, 240), clamp(a)))
+        a = backout((t - ft - 0.9) / 0.5)
+        if a > 0:
+            lab = s.get("answer", f"answer: ({found[0]}, {found[1]})"); f = B(int(64 * (0.6 + 0.4 * clamp(a)))); tw = d.textlength(lab, font=f); y = 1345
+            d.rounded_rectangle((W / 2 - tw / 2 - 40, y - 12, W / 2 + tw / 2 + 40, y + 86), 44, fill=mix((20, 80, 45), clamp(a)), outline=mix(GREEN_, clamp(a)), width=4)
+            text_c(d, W / 2, y + 4, lab, f, mix((235, 255, 240), clamp(a)))
 
-VISUALS = dict(scan=scan, vars=vars, flow=flow, pipeline=pipeline, containers=containers, race=race, gauge=gauge, ownership=ownership, shield=shield,
+# ------------------------------------------------------------------ pairs (hook: blocks drop in, every pair flashes, then one sweep)
+def pairs(d, t, dur, s, y0=1240):
+    cells = [str(c) for c in s.get("cells", [2, 7, 11, 15])][:5]; n = len(cells)
+    ev, times = _ev_times(s, dur); T = {k: tt for e, tt in zip(ev, times) for k in e if k != "at"}
+    cs, gap = 150, 34; x0 = W / 2 - (n * cs + (n - 1) * gap) / 2 + cs / 2; cx = lambda i: x0 + i * (cs + gap)
+    td, tp, tsw = min(T.get("drop", 0.1), 0.1), T.get("pairs", dur * 0.35), T.get("sweep", dur * 0.7)
+    P = [(i, j) for i in range(n) for j in range(i + 1, n)]; per = max(0.12, (tsw - tp - 0.2) / max(1, len(P)))
+    k = int((t - tp) / per) if tp <= t < tsw else (len(P) if t >= tsw else -1)
+    for i, c in enumerate(cells):
+        f = clamp((t - td - i * 0.14) / 0.55); side = -1 if i < n / 2 else 1
+        xo = side * (W * 0.75) * (1 - backout(f)) if f < 1 else 0; y = y0 - (40 * math.sin(math.pi * clamp((f - 0.6) / 0.4)) if f > 0.6 else 0)
+        hot = t < tsw and 0 <= k < len(P) and i in P[k]
+        sw = clamp((t - tsw) / 0.8); lit = t >= tsw and cx(i) <= x0 - cs + sw * ((n - 1) * (cs + gap) + cs * 1.6)
+        col = (255, 90, 90) if hot else (PAL["A"] if lit else PAL["A2"])
+        if f > 0: _blk(d, cx(i) + xo, y, c, cs, col, clamp(f * 3))
+    if 0 <= k < len(P) and t < tsw:  # the pair being checked: an arc between them
+        i, j = P[k]; pts = [_arc((cx(i), y0 - 80), (cx(j), y0 - 80), q / 20, 35 + 18 * (j - i)) for q in range(21)]
+        d.line(pts, fill=(255, 90, 90), width=7)
+    if t >= tp:
+        cnt = min(len(P), k + 1) if t < tsw else len(P); lab = f"pair checks: {cnt}"
+        a = 1 - ease((t - tsw) / 0.4) if t >= tsw else ease((t - tp) / 0.3)
+        text_c(d, W / 2, y0 + 150, lab, B(48), mix((255, 120, 120), a))
+    if t >= tsw:
+        sw = clamp((t - tsw) / 0.8); x = x0 - cs + sw * ((n - 1) * (cs + gap) + cs * 1.6)
+        d.line((x0 - cs, y0 + 105, x, y0 + 105), fill=C("A"), width=10); d.polygon([(x, y0 + 85), (x + 34, y0 + 105), (x, y0 + 125)], fill=C("A"))
+        a = ease((t - tsw - 0.3) / 0.4); text_c(d, W / 2, y0 + 150, "one pass", B(52), C("A", a))
+
+VISUALS = dict(scan=scan, pairs=pairs, vars=vars, flow=flow, pipeline=pipeline, containers=containers, race=race, gauge=gauge, ownership=ownership, shield=shield,
                lanes=lanes, compiler=compiler, network=network, layers=layers, tree=tree)
