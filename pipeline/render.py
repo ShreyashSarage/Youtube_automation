@@ -215,13 +215,22 @@ def sc_terminal(d, t, s, dur):
             ctext(d, 1250 + i * 88 + (1 - sc) * 20, lines[0], f, GREEN, clamp(sc * 1.5))
 
 KW = set("fn let mut pub struct enum impl trait use mod match if else for while loop return async await move ref where as in const static type unsafe dyn self Self crate super true false Some None Ok Err".split())
-def hl_line(line):
-    """Tiny Rust syntax highlighter -> list of (text, color)."""
-    out = []
-    for m in re.finditer(r'(//.*$)|("(?:[^"\\]|\\.)*")|([A-Za-z_][A-Za-z0-9_]*!?)|(\d[\d_\.]*)|(\s+)|(.)', line):
+PY_KW = set("def return if elif else for while in not and or is None True False class import from as with lambda pass break continue try except finally raise yield global nonlocal".split())
+PY_BI = set("print len range enumerate dict list set tuple int str float sorted min max sum abs zip map input".split())
+def hl_line(line, lang="rust"):
+    """Tiny Rust / Python syntax highlighter -> list of (text, color)."""
+    out = []; py = lang == "python"
+    com = r'(#.*$)' if py else r'(//.*$)'
+    for m in re.finditer(com + r'|("(?:[^"\\]|\\.)*"|\'(?:[^\'\\]|\\.)*\')|([A-Za-z_][A-Za-z0-9_]*!?)|(\d[\d_\.]*)|(\s+)|(.)' if py else
+                         com + r'|("(?:[^"\\]|\\.)*")|([A-Za-z_][A-Za-z0-9_]*!?)|(\d[\d_\.]*)|(\s+)|(.)', line):
         tok = m.group(0)
         if m.group(1): out.append((tok, (110, 120, 135)))
         elif m.group(2): out.append((tok, (152, 195, 121)))
+        elif m.group(3) and py:
+            if tok in PY_KW: out.append((tok, RUST))
+            elif tok in PY_BI: out.append((tok, PURPLE))
+            elif tok[0].isupper(): out.append((tok, YELLOW))
+            else: out.append((tok, WHITE))
         elif m.group(3):
             if tok.endswith("!"): out.append((tok, PURPLE))
             elif tok in KW: out.append((tok, RUST))
@@ -244,7 +253,7 @@ def sc_code(d, t, s, dur):
     reveal = min(1.6, dur * 0.25) if steps else dur * 0.6
     if e > 0.02:
         d.rounded_rectangle((x0, top, x1, top + hgt * e), 26, fill=PANEL, outline=EDGE, width=3)
-        d.text((x0 + 40, top + 25), s.get("file", "main.rs"), font=MB(32), fill=mix(DIM, e))
+        d.text((x0 + 40, top + 25), s.get("file", "main.py" if s.get("lang") == "python" else "main.rs"), font=MB(32), fill=mix(DIM, e))
     # which step is active: steps share the time after the code is revealed
     cur = None
     if steps:
@@ -261,7 +270,7 @@ def sc_code(d, t, s, dur):
             hi = (i + 1 in cur["lines"]) if cur else (i + 1 in s.get("highlight", []))
             dim = 0.45 if (cur and not hi) else 1.0
             if hi: d.rectangle((x0 + 6, yy - 6, x1 - 6, yy + lh - 8), fill=mix((70, 35, 15), la))
-            for tok, col in hl_line(l):
+            for tok, col in hl_line(l, s.get("lang", "rust")):
                 d.text((x, yy), tok, font=f, fill=mix(col, la * dim)); x += d.textlength(tok, font=f)
     note = cur.get("note") if cur else s.get("caption")
     if note:
