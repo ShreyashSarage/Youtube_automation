@@ -133,6 +133,15 @@
    "publishAt": "2026-12-30T13:34:22+05:30",
    "special": true,
    "post": "post_d2d1e8076e5d1bab"
+  },
+  {
+   "slug": "arduino-explainer",
+   "date": "2026-12-31",
+   "url": "https://www.youtube.com/watch?v=XqYnRCogl84",
+   "title": "Arduino Explained: Every Board (UNO R4, Nano, Mega, GIGA, UNO Q) and How It Works",
+   "publishAt": "2026-12-31T10:00:00+05:30",
+   "special": true,
+   "post": "post_d001a3c8064550eb"
   }
  ]
 }
