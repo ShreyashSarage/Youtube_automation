@@ -1,6 +1,6 @@
 {
  "topic": "Two Sum (hash map, one pass)",
- "theme": "ocean",
+ "theme": "pyrust",
  "style": "clean",
  "mascot": "fox",
  "voice": "af_heart",
@@ -80,46 +80,69 @@
   },
   {
    "type": "visual",
-   "visual": "race",
-   "heading": "Pairs vs one pass",
-   "sub": "checks for 10,000 numbers",
-   "lanes": [
+   "visual": "scan",
+   "animate": true,
+   "heading": "The one-pass trick",
+   "sub": "remember what you've seen",
+   "cells": [
+    2,
+    7,
+    11,
+    15
+   ],
+   "target": 9,
+   "map": "seen  (number → index)",
+   "answer": "answer: (0, 1)",
+   "steps": [
     {
-     "label": "One pass",
-     "value": 10000
+     "at": "Start at two",
+     "ptr": 0
     },
     {
-     "label": "Every pair",
-     "value": 49995000
-    }
-   ],
-   "say": "Checking every pair of ten thousand numbers is almost fifty million checks. One pass: ten thousand.",
-   "captions": "Every pair of 10,000 numbers: almost 50 million checks. One pass: 10,000."
-  },
-  {
-   "type": "visual",
-   "visual": "vars",
-   "heading": "The trick",
-   "sub": "ask: which partner do I need?",
-   "items": [
-    {
-     "name": "x = 2",
-     "value": "need 7: save 2",
-     "plain": true
+     "at": "nine minus two",
+     "need": "need = 9 − 2 = 7"
     },
     {
-     "name": "x = 7",
-     "value": "need 2: found!",
-     "plain": true
+     "at": "Is seven in seen",
+     "look": "7 in seen?",
+     "ok": false
+    },
+    {
+     "at": "save two",
+     "add": [
+      "2",
+      "0"
+     ]
+    },
+    {
+     "at": "Next, seven",
+     "ptr": 1
+    },
+    {
+     "at": "We need two",
+     "need": "need = 9 − 7 = 2"
+    },
+    {
+     "at": "Is two in seen",
+     "look": "2 in seen?",
+     "ok": true
+    },
+    {
+     "at": "Answer",
+     "found": [
+      0,
+      1
+     ]
     }
    ],
-   "say": "For each number, ask which partner you need. Two needs seven: not seen, so remember two. Seven needs two: seen. Done."
+   "say": "Target nine. Start at two. We need nine minus two, seven. Is seven in seen? No, so save two at index zero. Next, seven. We need two. Is two in seen? Yes, index zero. Answer: zero and one.",
+   "captions": "Target 9. Start at 2. We need 9 − 2 = 7. Is 7 in seen? No, so save 2 at index 0. Next, 7. We need 2. Is 2 in seen? Yes, index 0. Answer: 0 and 1."
   },
   {
    "type": "code",
    "lang": "python",
    "heading": "Python",
-   "sub": "dict: number → index",
+   "sub": "same idea, with a dict",
    "code": "def two_sum(nums, target):\n    seen = {}\n    for i, x in enumerate(nums):\n        need = target - x\n        if need in seen:\n            return seen[need], i\n        seen[x] = i\n\nprint(two_sum([2, 7, 11, 15], 9))",
    "expect": "(0, 1)",
    "steps": [
@@ -165,7 +188,7 @@
   {
    "type": "run",
    "heading": "Run it",
-   "from_code": 3,
+   "from_code": 2,
    "say": "Run it: zero and one, because two plus seven is nine.",
    "captions": "Run it: (0, 1), because 2 + 7 = 9."
   },
@@ -221,10 +244,28 @@
   {
    "type": "run",
    "heading": "Run it",
-   "from_code": 5,
+   "from_code": 4,
    "quiet": true,
    "say": "Rust prints Some zero one. The Option makes you handle the not found case.",
    "captions": "Rust prints Some((0, 1)). The Option makes you handle the not-found case."
+  },
+  {
+   "type": "visual",
+   "visual": "race",
+   "heading": "Why it's fast",
+   "sub": "checks for 10,000 numbers",
+   "lanes": [
+    {
+     "label": "One pass",
+     "value": 10000
+    },
+    {
+     "label": "Every pair",
+     "value": 49995000
+    }
+   ],
+   "say": "Every pair: fifty million checks for ten thousand numbers. One pass: ten thousand.",
+   "captions": "Every pair: 50 million checks for 10,000 numbers. One pass: 10,000."
   },
   {
    "type": "bullets",
@@ -235,8 +276,8 @@
     "Python: None if no pair",
     "Rust: Option in the type"
    ],
-   "say": "Both are O of n time and space. Python quietly returns None. Rust puts not found right in the type.",
-   "captions": "Both are O(n) time and space. Python quietly returns None. Rust puts not-found right in the type."
+   "say": "Both are O of n. Python returns None quietly. Rust puts not found in the type.",
+   "captions": "Both are O(n). Python returns None quietly. Rust puts not-found in the type."
   },
   {
    "type": "cta",
@@ -246,7 +287,8 @@
     "which reads better?"
    ],
    "sub": "Answer in the comments",
-   "say": "Python or Rust, which one reads better to you? Tell me in the comments, and follow for a new problem every day."
+   "say": "Python or Rust: which reads better? Tell me in the comments, and follow for more."
   }
- ]
+ ],
+ "music_volume": 0.3
 }
