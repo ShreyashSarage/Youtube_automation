@@ -131,6 +131,11 @@ YouTube does not accept uploaded thumbnails for Shorts, so the pipeline renders 
 for the owner to upload by hand in YouTube Studio. Check `thumbnail.png` (it is
 also the first tile of `preview.png`) before rendering.
 
+### Titles: short and eye-catching (owner, Dec 31; overrides the length rules below)
+Shorts ≤ 40 characters, long videos ≤ 60: the search word first, then a hook. No "#Shorts" (YouTube detects Shorts
+by format) and no keyword lists in parentheses; those go in the description and tags.
+Examples: "ESP32 Explained in 10 Minutes", "Arduino Explained: Why 1023?", "Two Sum in ONE Pass 🐍🦀".
+
 ### Title, description, tags (search phrase first)
 From Day 9 on (enforced by the spec check):
 - **Title = what a learner would type into YouTube search, then the series tag:**

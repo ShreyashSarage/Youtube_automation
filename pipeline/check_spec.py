@@ -42,7 +42,9 @@ if th and th.get("visual") and th["visual"] not in VIS: errs.append(f"thumbnail.
 words = sum(len(x.get("say", "").split()) for x in sc)
 if words > 190: errs.append(f"narration is {words} words; keep it <= 185 so the Short stays under 1:20")
 if words < 120: errs.append(f"narration is only {words} words; explain the topic in detail (140-185 words)")
-if "#shorts" not in yt.get("title", "").lower(): errs.append("youtube.title must end with #Shorts")
+if s.get("day"):  # the old Rust series keeps its "| Rust Day N #Shorts" suffix
+    if "#shorts" not in yt.get("title", "").lower(): errs.append("youtube.title must end with #Shorts")
+elif len(yt.get("title", "")) > 40: errs.append(f"youtube.title is {len(yt['title'])} chars; keep Shorts titles short and eye-catching (<= 40, owner Dec 31)")
 if s.get("day", 0) >= 9:  # hook + title rules (owner, Nov 22): search phrase first, payoff in the first second
     title = yt.get("title", "")
     if re.match(r"\s*rust day", title, re.I): errs.append("title must START with the search phrase, not 'Rust Day N' (put '| Rust Day N' at the end)")
