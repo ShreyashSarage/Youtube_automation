@@ -120,7 +120,7 @@
    "slug": "esp32-explainer",
    "date": "2026-12-29",
    "url": "https://www.youtube.com/watch?v=10PPUUMLRiE",
-   "title": "ESP32 Explained: Architecture, Every Model (S3, C3, C6, P4), Pros & Cons",
+   "title": "ESP32 Explained in 10 Minutes",
    "publishAt": "2026-12-29T13:34:03+05:30",
    "special": true,
    "post": "post_9af9efeaea592dd6"
@@ -129,7 +129,7 @@
    "slug": "rpi-explainer",
    "date": "2026-12-30",
    "url": "https://www.youtube.com/watch?v=UYtHxVGdLH4",
-   "title": "Raspberry Pi Explained: Every Model (Pi 5, Pi 4, Zero 2 W, Pico) and How It Works",
+   "title": "Raspberry Pi Explained: Every Model",
    "publishAt": "2026-12-30T13:34:22+05:30",
    "special": true,
    "post": "post_d2d1e8076e5d1bab"
@@ -138,7 +138,7 @@
    "slug": "arduino-explainer",
    "date": "2026-12-31",
    "url": "https://www.youtube.com/watch?v=XqYnRCogl84",
-   "title": "Arduino Explained: Every Board (UNO R4, Nano, Mega, GIGA, UNO Q) and How It Works",
+   "title": "Arduino Explained: Why 1023?",
    "publishAt": "2026-12-31T10:00:00+05:30",
    "special": true,
    "post": "post_d001a3c8064550eb"
